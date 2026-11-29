@@ -349,6 +349,20 @@ export const SOURCES: SignalSource[] = [
 		topics: ['LGPD', 'Privacidade'],
 	},
 	{
+		name: 'piauí',
+		url: 'https://piaui.uol.com.br/',
+		tier: 2,
+		kind: 'jornalismo',
+		cats: ['brasil', 'politica'],
+		desc: 'Revista mensal de reportagens longas, perfis e ensaios sobre política, cultura e sociedade brasileiras. As reportagens ajudam a entender quem toma as decisões públicas e como elas afetam a vida das pessoas.',
+		cadence: 'Mensal',
+		access: 'assinatura',
+		feed: 'https://piaui.uol.com.br/feed/',
+		region: 'Brasil',
+		deep: true,
+		topics: ['Política brasileira', 'Cultura', 'Reportagem'],
+	},
+	{
 		name: 'Porvir',
 		url: 'https://porvir.org',
 		tier: 1,
@@ -762,6 +776,20 @@ export const SOURCES: SignalSource[] = [
 		deep: true,
 		themes: ['regulacao'],
 		topics: ['Regulação', 'Governança'],
+	},
+	{
+		name: 'Vox',
+		url: 'https://www.vox.com/',
+		tier: 2,
+		kind: 'jornalismo',
+		cats: ['politica', 'geral'],
+		desc: 'Jornalismo explicativo sobre política, ciência, cultura e tecnologia. Ajuda a entender como temas como IA e redes sociais afetam o trabalho, a vida cotidiana e o debate público, sobretudo nos Estados Unidos.',
+		cadence: 'Diária',
+		access: 'aberto',
+		feed: 'https://www.vox.com/rss/index.xml',
+		region: 'Global',
+		themes: ['ia-sociedade', 'plataformas'],
+		topics: ['Política', 'Ciência', 'Redes sociais'],
 	},
 	{
 		name: 'NYT Technology',
@@ -1598,7 +1626,7 @@ export const SOURCES: SignalSource[] = [
  * Data da última revisão da curadoria (AAAA-MM-DD). É a única data a manter:
  * alimenta o structured data, o OPML, o aviso do check:feeds e o rótulo abaixo.
  */
-export const CURATED_AT = '2026-11-24';
+export const CURATED_AT = '2026-11-29';
 
 /** "novembro de 2026", calculado de CURATED_AT para os dois nunca divergirem. */
 export const CURATED_LABEL = new Intl.DateTimeFormat('pt-BR', {
