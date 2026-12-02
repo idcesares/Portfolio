@@ -67,6 +67,7 @@ const featuredTheme = await getEntry('themes', 'ia-na-educacao');
 				</div>
 			</div>
 			<div class="home-hero__frame">
+				<div class="membrane-artwork home-hero__artwork" aria-hidden="true"></div>
 				<div class="home-hero__crop">
 					<Image
 						class="home-hero__portrait"
@@ -77,7 +78,7 @@ const featuredTheme = await getEntry('themes', 'ia-na-educacao');
 						width={480}
 						height={600}
 						widths={[240, 360, 480, 720, 960]}
-						sizes="(min-width: 80em) 456px, (min-width: 48em) 36vw, clamp(5.5rem, 26vw, 8rem)"
+						sizes="(min-width: 80em) 280px, (min-width: 48em) 22vw, clamp(5.5rem, 26vw, 8rem)"
 					/>
 				</div>
 			</div>
@@ -164,15 +165,49 @@ const featuredTheme = await getEntry('themes', 'ia-na-educacao');
 
 	.home-hero__frame {
 		width: 100%;
-		max-width: 30rem;
+		max-width: 32rem;
 		justify-self: end;
 		border-radius: var(--photo-border-radius);
-		box-shadow: var(--photo-shadow);
 	}
 
 	.home-hero__crop {
 		overflow: hidden;
 		border-radius: inherit;
+		box-shadow: var(--photo-shadow);
+	}
+
+	.home-hero__artwork {
+		display: none;
+	}
+
+	@media (width >= 48rem) {
+		.home-hero__frame {
+			display: grid;
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			align-items: start;
+			isolation: isolate;
+		}
+
+		.home-hero__crop {
+			grid-area: 1 / 1 / 2 / 8;
+		}
+
+		.home-hero__artwork {
+			--artwork-light: url('/assets/membrane-visuals/passage-website-left-light.svg');
+			--artwork-dark: url('/assets/membrane-visuals/passage-website-left-dark.svg');
+			display: block;
+			grid-area: 1 / 6 / 2 / -1;
+			align-self: end;
+			z-index: 1;
+			aspect-ratio: 5 / 4;
+			margin-block-end: calc(-1 * var(--space-4));
+			border: var(--border-default);
+			border-radius: inherit;
+			background-color: var(--color-bg-secondary);
+			background-position: right center;
+			background-repeat: no-repeat;
+			background-size: auto 92%;
+		}
 	}
 
 	.home-hero__portrait {

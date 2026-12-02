@@ -106,6 +106,21 @@
 	flex: 1;
 }
 
+/* Standalone Membrane illustrations follow the site's theme control and OS fallback. */
+.membrane-artwork {
+	background-image: var(--artwork-light);
+}
+
+html[data-theme='dark'] .membrane-artwork {
+	background-image: var(--artwork-dark);
+}
+
+@media (prefers-color-scheme: dark) {
+	html:not([data-theme]) .membrane-artwork {
+		background-image: var(--artwork-dark);
+	}
+}
+
 @media (forced-colors: active) {
 	.site-backdrop {
 		background: Canvas;

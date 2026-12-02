@@ -37,7 +37,7 @@ const artworkPath = `/assets/membrane-visuals/${project.artwork ?? categoryArtwo
 		</div>
 	) : (
 		<div
-			class="mp-card__media dev-card__artwork"
+			class="mp-card__media membrane-artwork dev-card__artwork"
 			aria-hidden="true"
 			style={`--artwork-light: url("${artworkPath}-light.svg"); --artwork-dark: url("${artworkPath}-dark.svg")`}
 		></div>
@@ -104,17 +104,10 @@ const artworkPath = `/assets/membrane-visuals/${project.artwork ?? categoryArtwo
 	}
 
 	.dev-card__artwork {
-		background: var(--color-bg-primary) var(--artwork-light) center / cover no-repeat;
-	}
-
-	:global(html[data-theme='dark']) .dev-card__artwork {
-		background-image: var(--artwork-dark);
-	}
-
-	@media (prefers-color-scheme: dark) {
-		:global(html:not([data-theme])) .dev-card__artwork {
-			background-image: var(--artwork-dark);
-		}
+		background-color: var(--color-bg-primary);
+		background-position: center;
+		background-repeat: no-repeat;
+		background-size: cover;
 	}
 
 	.dev-card__tech {

@@ -26,7 +26,7 @@ test.beforeEach(async ({ context }) => {
 
 async function open(page: Page, path: string) {
   await page.goto(path, { waitUntil: 'domcontentloaded' });
-  await page.evaluate(() => document.fonts.ready);
+  await page.waitForFunction(() => document.fonts.status === 'loaded');
 }
 
 for (const theme of ['light', 'dark'] as const) {
@@ -111,6 +111,37 @@ test('project artwork follows the theme and real covers take precedence', async 
   const cover = page.locator('#project-membrane-design-system .mp-card__media');
   await expect(cover).toHaveCSS('background-image', 'none');
   await expect(cover.locator('img')).toHaveAttribute('src', '/assets/blog_imgs/membrane-palette.webp');
+});
+
+test('the homepage Passage artwork follows the theme and keeps the portrait separate', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await open(page, '/');
+
+  const artwork = page.locator('.home-hero__artwork');
+  await expect(artwork).toBeVisible();
+  await expect(artwork).toHaveAttribute('aria-hidden', 'true');
+  await expect(artwork).toHaveCSS('background-image', /passage-website-left-dark\.svg/);
+  await expect(page.getByRole('img', { name: "Retrato de Isaac D'Césares" })).toBeVisible();
+
+  await page.getByRole('button', { name: 'Tema escuro', exact: true }).click();
+  await expect(artwork).toHaveCSS('background-image', /passage-website-left-light\.svg/);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(artwork).toBeHidden();
+});
+
+test('the project index jumps to highlights and category sections', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await open(page, '/dev/');
+
+  const index = page.getByRole('navigation', { name: 'Trilhas de projetos' });
+  await index.getByRole('link', { name: /Em destaque/ }).press('Enter');
+  await expect(page).toHaveURL(/#destaques$/);
+  await expect(page.locator('#featured-title')).toBeInViewport();
+
+  await index.getByRole('link', { name: /Produtos e ferramentas/ }).press('Enter');
+  await expect(page).toHaveURL(/#product$/);
+  await expect(page.locator('#product-title')).toBeInViewport();
 });
 
 test('search opens with "/", closes with Escape and returns focus', async ({ page }) => {
