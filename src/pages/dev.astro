@@ -26,6 +26,11 @@ const groups = projectCategories
 	}))
 	.filter((group) => group.projects.length > 0);
 
+const projectSections = [
+	...(featured.length ? [{ id: 'destaques', title: 'Em destaque', count: featured.length }] : []),
+	...groups.map(({ meta, projects }) => ({ id: meta.id, title: meta.title, count: projects.length })),
+];
+
 const repositoryCount = new Set(
 	devProjects.flatMap((project) => (project.repoUrl ? [project.repoUrl] : []))
 ).size;
@@ -66,23 +71,21 @@ const coreTechnologies = [...technologyFrequency.entries()]
 			</ul>
 		</Hero>
 
-		<nav class="mp-card project-index" data-variant="flat" aria-label="Trilhas de projetos" data-animate>
-			<p class="mp-card__overline">Mapa do laboratório</p>
-			<p class="type-h4">{featured.length} destaques + {devProjects.length - featured.length} projetos em {groups.length} trilhas</p>
-			<ul class="mp-cluster plain-list" data-gap="2">
-				{groups.map(({ meta, projects }) => (
-					<li>
-						<a class="mp-button" data-variant="ghost" data-size="sm" href={`#${meta.id}`}>
-							{meta.title}
-							<span class="mp-badge" data-tone="digital">{projects.length}</span>
-						</a>
+		<nav class="mp-stack" data-gap="4" aria-labelledby="project-index-title">
+			<h2 class="type-h3" id="project-index-title">Trilhas de projetos</h2>
+			<ul class="mp-grid plain-list project-index-grid" data-min="sm" data-gap="2">
+				{projectSections.map(({ id, title, count }) => (
+					<li class="mp-card project-index-item" data-variant="flat">
+						<a class="mp-card__link" href={`#${id}`}>{title}</a>
+						<span class="project-index-item__count type-small">{count} {count === 1 ? 'projeto' : 'projetos'}</span>
+						<Icon icon="arrow-down" />
 					</li>
 				))}
 			</ul>
 		</nav>
 
 		{featured.length > 0 && (
-			<section class="mp-stack" data-gap="8" aria-labelledby="featured-title" data-animate>
+			<section class="mp-stack project-section" data-gap="8" id="destaques" aria-labelledby="featured-title" tabindex="-1" data-animate>
 				<SectionHeader
 					id="featured-title"
 					overline="Agora em foco"
@@ -97,11 +100,10 @@ const coreTechnologies = [...technologyFrequency.entries()]
 			</section>
 		)}
 
-		{groups.map(({ meta, projects }, index) => (
-			<section class="mp-stack" data-gap="8" id={meta.id} aria-labelledby={`${meta.id}-title`} data-animate>
+		{groups.map(({ meta, projects }) => (
+			<section class="mp-stack project-section" data-gap="8" id={meta.id} aria-labelledby={`${meta.id}-title`} tabindex="-1" data-animate>
 				<SectionHeader
 					id={`${meta.id}-title`}
-					overline={`Trilha ${(index + 1).toString().padStart(2, '0')} · ${projects.length} ${projects.length === 1 ? 'projeto' : 'projetos'}`}
 					title={meta.title}
 					lede={meta.description}
 				/>
@@ -149,9 +151,40 @@ const coreTechnologies = [...technologyFrequency.entries()]
 		list-style: none;
 	}
 
-	.project-index {
-		--mp-card-padding: var(--space-5);
-		gap: var(--space-3);
+	.project-index-item {
+		--mp-card-padding: var(--space-4);
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-rows: 1fr auto;
+		gap: var(--space-1) var(--space-3);
+	}
+
+	.project-index-item .mp-card__link {
+		grid-column: 1 / -1;
+		font-weight: var(--weight-semibold);
+		line-height: var(--leading-subheading);
+	}
+
+	.project-index-item__count {
+		grid-row: 2;
+		color: var(--color-text-secondary);
+	}
+
+	.project-index-item :global(.mp-icon) {
+		grid-column: 2;
+		grid-row: 2;
+		align-self: end;
+		color: var(--color-digital-text);
+	}
+
+	@media (width < 40rem) {
+		.project-index-grid {
+			--mp-grid-min: 9rem;
+		}
+	}
+
+	.project-section {
+		scroll-margin-block-start: var(--space-24);
 	}
 
 	/* Two columns; the first featured project spans the row. */

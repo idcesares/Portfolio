@@ -3,8 +3,8 @@
 //
 // The site is an execution of the Membrane, so it ships the library as is:
 // membrane.css (fonts + tokens + base + components), membrane.js (behaviors),
-// the Tailwind v4 theme, the self-hosted fonts and the brand marks. Nothing in
-// design-system/ is edited by hand; run this script to update it.
+// the Tailwind v4 theme, the self-hosted fonts and the brand marks. The site’s
+// artwork is copied from the same upstream revision into public/assets/.
 //
 //   node scripts/sync-membrane.mjs --from ../The-Membrane-Palette
 //   node scripts/sync-membrane.mjs --ref <tag or commit>     (via jsDelivr)
@@ -17,6 +17,7 @@ import { fileURLToPath } from 'node:url';
 
 const repoRoot = fileURLToPath(new URL('..', import.meta.url));
 const target = join(repoRoot, 'design-system');
+const artworkTarget = join(repoRoot, 'public/assets/membrane-visuals');
 const REPO = 'idcesares/The-Membrane-Palette';
 
 const FONTS = ['fraunces', 'instrument-sans', 'jetbrains-mono'].flatMap((family) =>
@@ -32,7 +33,7 @@ const FILES = [
 	'membrane.css',
 	'llms.txt',
 	'DESIGN-SYSTEM.md',
-	'PROFILE.md',
+	// PROFILE.md is maintained by the portfolio as its approved factual source.
 	'VOICE.md',
 	'BRAND-VOICE.md',
 	'CHANGELOG.md',
@@ -53,6 +54,15 @@ const FILES = [
 	'brand/idcesares-logo-monogram-primary.svg',
 	'brand/idcesares-icon-monogram-light.svg',
 	'brand/idcesares-icon-monogram-dark.svg',
+];
+
+const ARTWORK = ['passage', 'passage-website-left', 'confluence', 'field-notes', 'learning-loop'];
+const ARTWORK_FILES = [
+	['LICENSE', 'LICENSE.txt'],
+	...ARTWORK.flatMap((name) => ['light', 'dark'].map((theme) => {
+		const file = `${name}-${theme}.svg`;
+		return [`brand/visuals/${file}`, file];
+	})),
 ];
 
 function parseArgs(argv) {
@@ -87,14 +97,17 @@ if (args.from && !existsSync(join(args.from, 'membrane.css'))) {
 	process.exit(1);
 }
 
-const sources = await Promise.all(FILES.map(async (path) => [path, await readSource(args, path)]));
+const sources = await Promise.all([
+	...FILES.map(async (path) => [join(target, path), await readSource(args, path)]),
+	...ARTWORK_FILES.map(async ([path, file]) => [join(artworkTarget, file), await readSource(args, path)]),
+]);
 
 // Replace the managed folders wholesale so files removed upstream disappear here.
 for (const dir of ['components', 'tokens', 'fonts', 'brand']) {
 	rmSync(join(target, dir), { recursive: true, force: true });
 }
-for (const [path, contents] of sources) {
-	const out = join(target, path);
+rmSync(artworkTarget, { recursive: true, force: true });
+for (const [out, contents] of sources) {
 	mkdirSync(dirname(out), { recursive: true });
 	writeFileSync(out, contents);
 }
@@ -105,7 +118,7 @@ const lock = {
 	version: manifest.version,
 	repository: `https://github.com/${REPO}`,
 	ref: args.ref ?? gitCommit(args.from),
-	files: FILES.length,
+	files: sources.length,
 };
 writeFileSync(join(target, 'membrane.lock.json'), `${JSON.stringify(lock, null, '\t')}\n`);
-console.log(`Membrane ${lock.version} (${lock.ref ?? 'local'}) → design-system/ (${FILES.length} files)`);
+console.log(`Membrane ${lock.version} (${lock.ref ?? 'local'}) → design-system/ and public artwork (${lock.files} files)`);

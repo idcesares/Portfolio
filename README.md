@@ -129,6 +129,9 @@ O site é uma execução do **[Membrane Palette](https://github.com/idcesares/Th
 - `components/manifest.json`: catálogo de componentes, usado também por `pnpm check:membrane`;
 - `brand/`: marcas outline usadas no cabeçalho, rodapé e favicon.
 
+O mesmo comando atualiza as ilustrações usadas na abertura e nos projetos em `public/assets/membrane-visuals/`, com arquivos claros e escuros da mesma revisão.
+O portfólio mantém a versão aprovada de `design-system/PROFILE.md` para as informações biográficas e o SEO.
+
 Documentação:
 
 - [`design-system/DESIGN-SYSTEM.md`](./design-system/DESIGN-SYSTEM.md)
