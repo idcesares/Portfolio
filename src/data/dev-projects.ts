@@ -1,3 +1,5 @@
+import type { MembraneArtwork } from '../utils/membrane-artwork';
+
 export interface TechItem {
 	name: string;
 }
@@ -16,7 +18,7 @@ export type DevProjectStatus =
 	| 'reference'
 	| 'archived';
 
-export type DevProjectArtwork = 'passage' | 'confluence' | 'field-notes' | 'learning-loop';
+export type DevProjectArtwork = MembraneArtwork;
 
 export interface DevProject {
 	id: string;
