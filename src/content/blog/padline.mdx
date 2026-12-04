@@ -12,11 +12,15 @@ tags:
   - Cloudflare Workers
 ---
 
+import PadlineDemo from "../../components/PadlineDemo.astro";
+
 Na graduação, quando alguém precisava me passar um trecho de código durante a aula, muitas vezes a gente resolvia com o Dontpad. Bastava combinar um endereço, abrir no navegador e colar o código. Quem abria o mesmo endereço conseguia ver o texto e editar ali mesmo. Descobri o Dontpad nessa época e acabei usando bastante. Para uma troca tão pequena, fazia todo sentido que a ferramenta também fosse simples.
 
 Com o tempo, comecei a sentir falta de algumas coisas. Queria poder organizar uma nota com títulos, listas e blocos de código em Markdown. Também queria continuar escrevendo se a conexão caísse e ter um jeito de lidar com abuso em um espaço aberto. Quando comecei a experimentar com agentes de código, voltei a essa ideia. Dava para revisitar o que eu gostava no Dontpad com as ferramentas que tenho hoje?
 
-Foi dessa pergunta que nasceu o **Padline**, um bloco de notas colaborativo de código aberto. Você abre um endereço, começa a escrever e quem estiver ali vê o texto mudar em tempo real. Sem conta, sem configuração. [Conheça o Padline](https://padline.page/).
+Foi dessa pergunta que nasceu o **Padline**, um bloco de notas colaborativo de código aberto. Você abre um endereço, começa a escrever e quem estiver ali vê o texto mudar em tempo real. Sem conta, sem configuração.
+
+<p><a className="mp-button" href="https://padline.page/">Experimentar o Padline</a></p>
 
 ## O endereço já é o bloco de notas
 
@@ -34,19 +38,13 @@ Escolhi a Cloudflare porque a arquitetura se encaixava bem na ideia de que cada 
 
 No navegador, a aplicação usa TypeScript e Vite, com CodeMirror 6 no editor e Yjs na sincronização. Quando duas pessoas digitam ao mesmo tempo, o Yjs combina as alterações. Na gravação abaixo, abri o mesmo pad em duas janelas de uma instância local. Primeiro, escrevi “Testar em dupla” na janela da esquerda. Depois, acrescentei “Comparar resultados” na da direita. Em ambos os casos, o texto apareceu do outro lado enquanto eu escrevia.
 
-<figure>
-  <video controls playsinline preload="none" width="1440" height="432" poster="/assets/blog_imgs/padline-video-poster.webp" aria-label="Demonstração do Padline com edição sincronizada entre duas janelas">
-    <source src="/assets/blog_imgs/padline-edicao-ao-vivo.mp4" type="video/mp4">
-    <a href="/assets/blog_imgs/padline-edicao-ao-vivo.mp4">Baixar o vídeo da edição ao vivo</a>
-  </video>
-  <figcaption>Edição ao vivo em duas janelas do Padline. Vídeo sem áudio.</figcaption>
-</figure>
+<PadlineDemo />
 
 Cada pad visitado também fica em uma cópia local no IndexedDB. Se a conexão cair enquanto você está escrevendo, dá para continuar. Quando ela volta, o Yjs integra o que ficou no seu navegador com as alterações que chegaram à sala nesse intervalo. [Arquitetura do Padline](https://github.com/idcesares/padline/blob/main/docs/architecture.md).
 
 
 <figure>
-  <img src="/assets/blog_imgs/padline-offline.webp" alt="Editor com o aviso Sem conexão e a nova linha Revisar quando a conexão voltar no final da nota." width="1160" height="460" loading="lazy" decoding="async">
+  <img src="/assets/blog_imgs/padline-offline.webp" alt="Editor com o aviso Sem conexão e a nova linha Revisar quando a conexão voltar no final da nota." width="1160" height="460" loading="lazy" decoding="async" />
   <figcaption>O aviso de conexão aparece enquanto acrescento uma nova linha à anotação.</figcaption>
 </figure>
 
