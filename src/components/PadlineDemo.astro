@@ -1,0 +1,84 @@
+<figure data-padline-demo>
+	<button class="video-toggle" type="button" aria-label="Reproduzir demonstração" disabled>
+		<video
+			loop
+			muted
+			playsinline
+			preload="none"
+			width="1440"
+			height="432"
+			poster="/assets/blog_imgs/padline-video-poster.webp"
+			aria-hidden="true"
+		>
+			<source src="/assets/blog_imgs/padline-edicao-ao-vivo.mp4" type="video/mp4" />
+		</video>
+	</button>
+	<figcaption>
+		Edição ao vivo em duas janelas do Padline. Vídeo sem áudio.
+		<span data-video-hint hidden>Clique ou toque no vídeo para pausar ou retomar.</span>
+	</figcaption>
+</figure>
+
+<script>
+	const demo = document.querySelector<HTMLElement>('[data-padline-demo]');
+	const button = demo?.querySelector('button');
+	const video = demo?.querySelector('video');
+	const hint = demo?.querySelector<HTMLElement>('[data-video-hint]');
+
+	if (button && video && hint) {
+		const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+		const play = () => video.play().catch(() => {});
+		const updateLabel = () => {
+			const label = video.paused ? 'Reproduzir demonstração' : 'Pausar demonstração';
+			button.setAttribute('aria-label', label);
+			button.title = label;
+		};
+
+		button.disabled = false;
+		hint.hidden = false;
+		updateLabel();
+		video.addEventListener('play', updateLabel);
+		video.addEventListener('pause', updateLabel);
+		const autoplay = new IntersectionObserver(([entry]) => {
+			if (!entry?.isIntersecting) return;
+			autoplay.disconnect();
+			if (!motion.matches) void play();
+		}, { threshold: 0.25 });
+
+		autoplay.observe(video);
+		button.addEventListener('click', () => {
+			autoplay.disconnect();
+			if (video.paused) void play();
+			else video.pause();
+		});
+		motion.addEventListener('change', ({ matches }) => {
+			if (matches) video.pause();
+		});
+	}
+</script>
+
+<style>
+	.video-toggle {
+		display: block;
+		width: 100%;
+		padding: 0;
+		border: 0;
+		border-radius: var(--radius-lg);
+		background: transparent;
+	}
+
+	.video-toggle:enabled {
+		cursor: pointer;
+	}
+
+	.video-toggle:focus-visible {
+		outline: var(--focus-ring);
+		outline-offset: var(--focus-ring-offset);
+	}
+
+	video {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+</style>
