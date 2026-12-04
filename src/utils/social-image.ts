@@ -4,6 +4,7 @@ import { parseFrontmatter } from '@astrojs/markdown-remark';
 import { imageConfig } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import sharp from 'sharp';
+import { getMembraneCoverArtwork } from './membrane-artwork';
 import { SOCIAL_IMAGE_HEIGHT, SOCIAL_IMAGE_WIDTH, type SocialImage } from './seo';
 
 export type ShareableEntry = CollectionEntry<'blog'> | CollectionEntry<'work'>;
@@ -59,7 +60,7 @@ function getRemoteCover(src: string) {
 
 export async function getArticleSocialImage(entry: ShareableEntry): Promise<SocialImage | undefined> {
 	const { img, img_alt, title } = entry.data;
-	if (typeof img === 'string' && !(await getRemoteCover(img))) return undefined;
+	if (typeof img === 'string' && !getMembraneCoverArtwork(img) && !(await getRemoteCover(img))) return undefined;
 	return {
 		src: `/social/${entry.collection}/${entry.id}.jpg`,
 		alt: img_alt || `Imagem de capa de ${title}`,
@@ -68,7 +69,12 @@ export async function getArticleSocialImage(entry: ShareableEntry): Promise<Soci
 }
 
 export async function renderArticleSocialImage(entry: ShareableEntry) {
-	if (typeof entry.data.img === 'string') return getRemoteCover(entry.data.img);
+	const { img } = entry.data;
+	if (typeof img === 'string') {
+		return getMembraneCoverArtwork(img)
+			? normalizeCover(resolve('public', `.${img}`))
+			: getRemoteCover(img);
+	}
 
 	// The image schema exposes a public URL. Use the Markdown source to resolve
 	// the local file without relying on Astro's internal asset fields.

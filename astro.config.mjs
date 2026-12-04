@@ -125,7 +125,6 @@ export default defineConfig({
       'i.scdn.co',
       'github.com',
       'raw.githubusercontent.com',
-      'www.pe.senac.br',
     ],
   },
 
