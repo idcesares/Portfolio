@@ -2,10 +2,10 @@ import { glob } from 'astro/loaders';
 import { defineCollection, reference } from 'astro:content';
 import type { SchemaContext } from 'astro:content';
 import { z } from 'astro/zod';
+import { getMembraneCoverArtwork } from './utils/membrane-artwork';
 
-// Covers are local (go through the image() helper for Sharp optimization —
-// srcset, AVIF/WebP, no CLS) or remote URLs (YouTube thumbnails, Spotify,
-// GitHub-hosted screenshots) that stay as plain strings.
+// Covers can be Membrane artwork in public/, local images optimized by Astro,
+// or remote URLs.
 const entrySchema = ({ image }: SchemaContext) =>
 	z
 		.object({
@@ -14,7 +14,7 @@ const entrySchema = ({ image }: SchemaContext) =>
 			publishDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),
 			tags: z.array(z.string()),
-			img: z.union([image(), z.url()]),
+			img: z.union([z.string().refine((src) => Boolean(getMembraneCoverArtwork(src))), image(), z.url()]),
 			img_alt: z.string().optional(),
 			draft: z.boolean().default(false),
 			// Perguntas frequentes para o JSON-LD de FAQPage. Opcional: entradas sem
