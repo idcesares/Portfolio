@@ -6,6 +6,8 @@ Portfólio profissional, blog técnico e vitrine de projetos de Isaac D'Césares
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-isaacdcesares-0077B5?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/isaacdcesares)
 [![GitHub](https://img.shields.io/badge/GitHub-idcesares-181717?style=for-the-badge&logo=github)](https://github.com/idcesares)
 
+[Projetos e pesquisas](https://www.dcesares.dev/work/) · [Blog](https://www.dcesares.dev/blog/) · [Software e design system](https://www.dcesares.dev/dev/)
+
 ## Visão Geral
 
 O projeto está atualmente em **Astro 7** com `output: 'server'`, deploy na **Vercel** e páginas públicas prerenderizadas no build. A navegação é MPA, com prefetch nativo do Astro e superfícies interativas pontuais para filtros, busca, toggle de visualização, troca de tema e cards com microinterações.
@@ -29,12 +31,6 @@ No snapshot atual do projeto, o site expõe:
 - feed RSS em `/rss.xml`;
 - índice de busca em `/search-data.json`.
 
-Conteúdo incluído hoje no repositório:
-
-- **12 posts** em `src/content/blog/`;
-- **18 entries** em `src/content/work/`;
-- **6 projetos de desenvolvimento** em `src/data/dev-projects.ts`.
-
 Principais entregas já implementadas:
 
 - listagens de blog e work com filtros por tags, busca textual, ordenação e toggle de visualização;
@@ -42,7 +38,7 @@ Principais entregas já implementadas:
 - Membrane Palette aplicado em toda a interface;
 - animações CSS com scroll reveal e respeito a `prefers-reduced-motion`;
 - SEO com `astro-seo`, sitemap, JSON-LD e RSS;
-- analytics e speed insights via Vercel;
+- Google Analytics via Partytown e Speed Insights da Vercel;
 - busca global com Fuse.js carregado sob demanda.
 
 ## Stack Atual
@@ -68,7 +64,6 @@ Principais entregas já implementadas:
 - **@astrojs/rss**
 - **@astrojs/sitemap**
 - **@astrojs/partytown**
-- **@vercel/analytics**
 - **@vercel/speed-insights**
 
 ### Infraestrutura
@@ -209,7 +204,7 @@ pnpm build        # Build de produção
 pnpm build:preview # Build Node standalone em dist-preview/
 pnpm preview      # Servir o build Node local (após build:preview)
 pnpm astro check  # TypeScript + content collections
-pnpm check        # astro check + validação de assets + build
+pnpm check        # Astro, assets, Membrane, testes unitários e build
 pnpm audit        # Auditoria high/critical
 pnpm audit:full   # Auditoria moderate+
 pnpm test:browser # Regressão de consentimento e Analytics no Chromium
@@ -337,6 +332,9 @@ O workflow em [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) executa:
 - `pnpm install --frozen-lockfile`
 - `pnpm run audit` (gate obrigatório para high/critical)
 - `pnpm astro check`
+- `pnpm run check:assets` e `pnpm run check:membrane`
+- `pnpm run test:unit`
+- `pnpm run test:browser` com Chromium
 - `pnpm build`
 
 ### Vercel
@@ -367,6 +365,3 @@ O código está sob a licença MIT. Consulte [`LICENSE`](./LICENSE).
 - GitHub: [@idcesares](https://github.com/idcesares)
 - RSS: [www.dcesares.dev/rss.xml](https://www.dcesares.dev/rss.xml)
 
----
-
-**Última atualização**: 2 de abril de 2026
