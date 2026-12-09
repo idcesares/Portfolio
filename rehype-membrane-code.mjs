@@ -63,7 +63,8 @@ export function rehypeMembraneCode() {
 
 			const languageClass = code.properties.className?.find((name) => name.startsWith('language-'));
 			const language = String(prop(code, 'data-language') ?? prop(pre, 'data-language') ?? languageClass?.slice(9) ?? 'plaintext');
-			const plainText = language === 'plaintext' || language === 'text';
+			// Explicit language fences keep the existing source-code presentation.
+			const plainText = bare && !languageClass && language === 'plaintext';
 			const label = LANGUAGE_LABELS[language] ?? language;
 			const figure = highlighted ? node : { type: 'element', tagName: 'figure', properties: {}, children: [pre] };
 
