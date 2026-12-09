@@ -149,7 +149,7 @@ Por fim, as ferramentas mudam de nome, de interface e de preço com frequência,
 
 ## Planos gratuitos e descontos para estudantes no Brasil
 
-Conferi as condições e os valores abaixo em 8 de dezembro de 2026. Antes de assinar, confirme na página oficial de cada serviço, porque eles mudam com frequência.
+As condições e os valores abaixo foram conferidos em 8 de dezembro de 2026. Como eles mudam com frequência, confirme na página oficial de cada serviço antes de assinar.
 
 | Ferramenta | O que existe para estudante | Observação |
 | --- | --- | --- |
