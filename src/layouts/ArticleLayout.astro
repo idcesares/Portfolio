@@ -102,6 +102,10 @@ const article = {
 	.article :global(.content-image) {
 		width: 100%;
 		max-width: var(--container-md);
+		/* Grid items default to min-width: auto, so a wide table or prompt
+		   stretches the column and the rest of the page. Let them shrink
+		   to the reading measure; prose tables and code scroll or wrap inside. */
+		min-width: 0;
 	}
 
 
