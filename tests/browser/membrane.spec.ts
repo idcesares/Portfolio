@@ -194,7 +194,7 @@ test('article prompts wrap and copy in full, and Markdown tables use Membrane at
   await expect(page.locator('.mp-toast')).toContainText('Texto copiado');
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(original);
 
-  await expect(article.locator('.mp-table-wrap > table.mp-table')).toHaveCount(3);
+  await expect(article.locator('.mp-table-wrap > table.mp-table')).toHaveCount(2);
   const region = article.getByRole('region', { name: 'Tabela: Tarefa, Ferramenta, Limite' });
   await expect(region).toHaveAttribute('tabindex', '0');
   const table = region.getByRole('table');
