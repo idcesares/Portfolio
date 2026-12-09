@@ -75,9 +75,9 @@ As instituições têm doze meses para se adequar (art. 46), mas as vedações d
 
 ### ChatGPT, Gemini ou Claude: o assistente que você já usa
 
-Para entender um conceito, simular uma prova oral ou revisar um texto seu, minha recomendação é começar pelo assistente que você já usa e contar a ele o que já sabe sobre o tema.
+Testei ChatGPT, Gemini e Claude. Para entender um conceito, simular uma prova oral ou revisar um texto seu, eu começaria pelo assistente que você já usa. Diga o que você já sabe e peça que ele adapte a explicação a partir daí.
 
-Os três têm um modo pensado para estudo. O ChatGPT tem o [modo de estudo](https://help.openai.com/en/articles/11780217-chatgpt-study-mode-faq), o Gemini oferece aprendizado guiado e o Claude tem um modo de aprendizado. Para praticar antes de uma prova, o pedido abaixo funciona em qualquer um deles. A ideia é receber uma pergunta por vez e responder antes de ver a explicação, porque é aí que aparecem as dúvidas que você ainda não sabia que tinha.
+Os três têm um modo pensado para estudo. O ChatGPT tem o [modo de estudo](https://help.openai.com/en/articles/11780217-chatgpt-study-mode-faq), o Gemini oferece aprendizado guiado e o Claude tem um modo de aprendizado. Para praticar antes de uma prova, você pode usar o pedido abaixo nos três. Responda uma pergunta por vez, antes de ler a explicação. O retorno ajuda a perceber onde seu raciocínio ainda precisa de revisão.
 
 ```
 Estou na graduação e vou ter prova de [disciplina] sobre [tema]. Faça uma pergunta por vez, espere a minha resposta e, depois, diga o que acertei, o que faltou e o que devo rever.
@@ -99,7 +99,7 @@ As citações apontam os trechos de onde saiu cada resposta. Abra alguns e veja 
 
 ### Perplexity: quando você precisa de resposta com fonte rastreável
 
-O Perplexity é útil para levantar as primeiras fontes quando você ainda está delimitando um tema. Na demonstração, usei a pergunta abaixo para buscar evidências sobre prática espaçada, e ela se adapta bem a outras áreas:
+O Perplexity é útil para levantar as primeiras fontes quando você ainda está delimitando um tema. Na apresentação que deu origem a este guia, usei a pergunta abaixo para buscar evidências sobre prática espaçada. Você pode adaptá-la à sua área.
 
 ```
 Quais são as evidências sobre o efeito da prática espaçada na retenção de longo prazo? Priorize revisões sistemáticas e me dê as fontes.
