@@ -1,173 +1,213 @@
 ---
-title: "5 IAs que todo universitário precisa usar: do TCC à rotina de estudos"
+title: "Melhores IAs para estudar e fazer TCC em 2027"
 publishDate: 2025-01-23 19:00:00
-updatedDate: 2026-09-18 00:00:00
+updatedDate: 2026-12-08 00:00:00
 img: https://i.ytimg.com/vi/q4E5oi0qAb4/sddefault.jpg
-img_alt: Capa da transmissão ao vivo "5 IAs que todo universitário precisa usar - Do TCC à rotina de estudos" da Descomplica Faculdade Digital
-description: "As cinco IAs que uso com universitários: pesquisa com fonte, leitura de artigos, plano de estudos e apoio ao TCC. O que cada uma resolve e onde cada uma falha."
+img_alt: 'Duas estudantes olhando o celular, com o texto "5 I.As que todo universitário precisa ter!".'
+description: "IAs para estudar e apoiar o TCC em 2027: o que cada uma faz, planos gratuitos e de estudante no Brasil e como usar com integridade acadêmica."
 tags:
     - Inteligência Artificial
     - Estudos
     - Universitários
     - TCC
     - Pesquisa Acadêmica
-    - Descomplica
 faq:
+    - question: Quais as melhores IAs para estudar?
+      answer: "Depende do que você precisa resolver. Para conversar sobre um assunto até entender, serve um assistente de uso geral, como ChatGPT, Gemini ou Claude. Para trabalhar com o seu material de aula, o Gemini Notebook (antigo NotebookLM). Para pesquisar com fonte, o Perplexity e, se a pergunta pede literatura científica, o Consensus. A tabela no início do texto resume quando usar cada uma."
+    - question: Qual a melhor IA para fazer TCC?
+      answer: "Acho que não existe uma só, porque o TCC passa por etapas bem diferentes. Na revisão de literatura, Consensus, Perplexity, SciELO e o Catálogo de Teses da CAPES se complementam. Na leitura dos artigos, o Gemini Notebook ajuda a fazer perguntas ao material. Na escrita, um assistente geral serve para revisar a clareza e testar argumentos. A autoria e a conferência das fontes continuam sendo suas do começo ao fim."
     - question: Posso usar IA no TCC?
-      answer: "Na maior parte das universidades brasileiras, sim, desde que você declare o uso. A regra muda por instituição e às vezes por departamento, então procure a norma do seu curso antes de entregar. Onde não existe norma escrita, pergunte ao orientador por e-mail e guarde a resposta. O que costuma ser vetado é entregar texto gerado como escrita própria, sem revisão e sem declaração."
+      answer: "Depende da regra do seu curso, então procure por ela antes. Em pesquisa científica, o art. 28 da Resolução CNE/CP nº 1/2026 exige declarar as contribuições relevantes da IA. A forma de registrar esse uso é algo para combinar com quem orienta o trabalho."
+    - question: Existem IAs gratuitas para estudantes?
+      answer: "Sim. ChatGPT, Gemini, Claude, Perplexity, Consensus, Gemini Notebook, Notion e v0 têm plano gratuito, cada um com os seus limites. Para o uso típico de uma disciplina, ele costuma bastar. Como esses limites mudam com frequência, vale olhar o site de cada uma antes de depender dela num prazo curto."
+    - question: Quais IAs têm plano para estudantes?
+      answer: "Google, Perplexity, Consensus e Notion têm ofertas para estudantes. A tabela de planos mostra o que cada oferta inclui, quem pode assinar e onde conferir os valores."
     - question: Usar IA para estudar conta como plágio?
-      answer: "Não, quando a IA apoia o processo: resumir leitura, montar cronograma, testar o seu entendimento, sugerir contra-argumento. Conta como plágio quando o texto final é da máquina e a assinatura é sua. A linha prática é simples: você precisa conseguir explicar e defender cada frase que entregou."
+      answer: "Praticar exercícios ou montar um cronograma com IA é apoio ao estudo. O problema aparece quando um texto gerado é entregue como trabalho próprio, o que pode violar as regras de integridade acadêmica. Siga a norma do seu curso, verifique as fontes e registre o uso quando ele for relevante."
+    - question: Posso usar IA para avaliar TCC?
+      answer: "Se o curso permitir, você pode usar IA para receber comentários sobre o seu texto antes da entrega. Na avaliação formal, a Resolução CNE/CP nº 1/2026 admite a pré-correção automatizada só como apoio à correção humana e exige que a pessoa avaliadora leia o trabalho inteiro."
     - question: Qual IA cita as fontes das respostas?
-      answer: "Perplexity cita as páginas e artigos que encontrou na busca. Consensus cita artigos científicos revisados por pares. NotebookLM aponta o trecho exato dos arquivos que você mesmo subiu. Notion AI e v0 não são ferramentas de pesquisa e não citam fonte."
-    - question: Qual a diferença entre Perplexity e Consensus?
-      answer: "Perplexity busca na web aberta e serve para entender um tema rápido, com fonte conferível. Consensus busca dentro de literatura revisada por pares e serve para sustentar afirmação em trabalho acadêmico. O caminho normal usa os dois: Perplexity para mapear o assunto, Consensus para achar a referência que aguenta uma banca."
-    - question: Existe IA gratuita para estudar?
-      answer: "As cinco ferramentas deste texto têm camada gratuita. Os limites dela (número de buscas, tamanho de arquivo, quantidade de gerações) mudam com frequência, então confirme no site de cada uma antes de depender dela num prazo curto. Para o uso típico de uma disciplina, a camada gratuita costuma bastar."
+      answer: "O Perplexity cita as páginas e os artigos que encontrou na busca, e o Consensus cita artigos científicos revisados por pares. O Gemini Notebook aponta trechos das fontes do próprio caderno. Os assistentes de uso geral também citam fontes quando buscam na web. Em qualquer caso, abra a fonte e veja se ela sustenta a resposta."
     - question: A IA consegue ler meus PDFs e artigos?
-      answer: "Sim. O NotebookLM foi feito para isso: você sobe PDFs, apostilas, slides e transcrições, e ele responde apenas com base nesse material, apontando de onde tirou cada afirmação. Como ele não busca fora do que você forneceu, o risco de resposta inventada cai bastante."
-    - question: Como usar IA para organizar a rotina de estudos?
-      answer: "Descreva a restrição real antes de pedir o plano: quantas horas por dia, quais dias da semana, qual o prazo e o que já ocupa o seu calendário. O Notion AI devolve o cronograma em tabela dentro do mesmo espaço onde você acompanha as tarefas. Depois ajuste à mão, porque a primeira versão não conhece o seu ritmo."
+      answer: "Sim. O Gemini Notebook foi feito para isso: você sobe PDFs, apostilas, slides e transcrições, e ele responde com base nesse material. ChatGPT, Gemini e Claude também aceitam arquivos, dentro dos limites de cada plano."
     - question: Preciso avisar meu orientador que usei IA?
-      answer: "Sim, e é do seu interesse. Avisar antes transforma o assunto em combinado; descobrir depois transforma em problema de integridade acadêmica. Leve a conversa com detalhe: em que etapa usou, qual ferramenta e o que você fez com o que ela devolveu."
+      answer: "Sim, e o ideal é conversar antes de usar. Assim vocês combinam o que é permitido e como registrar. Se você já usou alguma ferramenta, conte em que etapa ela entrou e o que você fez com o resultado."
 ---
-Cinco ferramentas cobrem quase tudo o que um universitário faz com IA: **Perplexity** para pesquisar com fonte rastreável, **Consensus** para consultar literatura revisada por pares, **NotebookLM** para interrogar o material que já está com você, **Notion AI** para transformar matéria em rotina e **v0** para ver código funcionando enquanto aprende. A tabela abaixo diz quando cada uma serve. O resto do texto diz onde cada uma falha.
 
-| Ferramenta | Serve para | Use quando | O limite que você precisa saber |
-| --- | --- | --- | --- |
-| **Perplexity** | Busca que responde e mostra a fonte | A pergunta é aberta e você precisa chegar rápido a material confiável | Cita o que encontrou na web, que nem sempre é o que a área considera consolidado |
-| **Consensus** | Busca dentro de artigos revisados por pares | O trabalho pede referência que sobreviva a uma banca | Cobre bem o que está indexado em inglês; produção brasileira aparece pouco |
-| **NotebookLM** | Ler, resumir e responder sobre os seus próprios arquivos | Você já tem o PDF, a apostila, a gravação, e precisa extrair deles | Só sabe o que você subiu. Fora dos arquivos, não responde |
-| **Notion AI** | Planejar a rotina e organizar o material | O problema é tempo e organização, não conteúdo | Gera um plano plausível, nunca calibrado pelo seu ritmo real |
-| **v0** | Gerar interface e código a partir de uma descrição | Você quer ver funcionando para entender, ou prototipar rápido | O código sai rodando e às vezes errado. Sem revisar, não é seu |
+Toda vez que apresento ferramentas de IA para universitários, a primeira pergunta é se pode usar. Quando o curso permite, vem a segunda, que é mais interessante: qual ferramenta faz sentido para o que eu preciso fazer agora?
 
-## Antes de abrir qualquer ferramenta: o que o seu curso permite
+Testei as ferramentas deste guia pensando nessa segunda pergunta. O critério foi o que cada uma ajuda você a fazer com o material de estudo, seja entender um conceito, confrontar duas fontes ou testar um protótipo. A tabela abaixo é um ponto de partida. Se você está no TCC, a seção logo depois dela trata das regras e de como registrar o uso.
 
-Antes da ferramenta vem a regra da sua instituição. As universidades brasileiras publicaram políticas de uso de IA em ritmos bem diferentes: algumas já exigem declaração de uso no TCC, outras proíbem em avaliações específicas, e muitas ainda resolvem caso a caso no colegiado. Procure a norma do seu departamento antes de entregar qualquer coisa. Onde não houver norma escrita, pergunte ao orientador por e-mail, porque a resposta arquivada é o seu resguardo.
+| Tarefa | Ferramenta | Limite |
+| --- | --- | --- |
+| Entender um conceito, praticar para uma prova ou revisar um texto seu | ChatGPT, Gemini ou Claude | Fatos e referências precisam ser conferidos na fonte |
+| Fazer perguntas sobre artigos, apostilas ou slides | Gemini Notebook (antigo NotebookLM) | Pode interpretar mal um trecho, por isso vale abrir as citações |
+| Mapear um assunto e encontrar fontes na web | Perplexity | A resposta é tão boa quanto as fontes que ele encontrou |
+| Buscar evidências em artigos científicos | Consensus | Cobre pouco da produção brasileira |
+| Organizar anotações, tarefas e cronogramas | Notion | O plano não conhece o seu ritmo, você ajusta |
+| Prototipar uma interface ou praticar programação | v0 | O código pode rodar e ainda assim estar errado |
 
-A UNESCO publicou um [guia para IA generativa na educação e na pesquisa](https://www.unesco.org/pt/articles/guia-para-ia-generativa-na-educacao-e-na-pesquisa) que serve de base quando a sua instituição ainda não tem texto próprio, e a revista Pesquisa FAPESP reuniu [um panorama de como as universidades vêm formulando essas regras](https://revistapesquisa.fapesp.br/wp-content/uploads/2024/08/034-037_IA_342.pdf).
+## Como usar IA no TCC
 
-Guarde o processo, não só o resultado. Salve os prompts que usou, o que a ferramenta devolveu e o que você mudou depois. Isso responde a qualquer questionamento sobre autoria e, de quebra, te obriga a olhar com atenção para o que a máquina escreveu. Como montar esses prompts é assunto de outro texto: [Prompts que vão potencializar o seu estudo](/blog/prompts-para-potencializar-estudo/).
+O primeiro passo é saber o que o seu curso permite. Se a orientação não estiver clara, pergunte por escrito a quem orienta o trabalho se você pode usar a ferramenta, em quais etapas e como declarar esse uso. A resposta registrada também protege você.
 
-## As cinco ferramentas, uma a uma
+No Brasil, a [Resolução CNE/CP nº 1/2026](https://www.gov.br/mec/pt-br/cne/2026/novembro-2026/rcp001_26.pdf) prevê que as instituições de ensino superior definam as próprias políticas de uso de IA. Na pesquisa científica, o art. 28 exige declarar as contribuições relevantes da IA, por exemplo na escrita, na análise de dados, na revisão bibliográfica ou na programação. A autoria e a responsabilidade pelos resultados continuam com quem pesquisa.
+
+Na prática, a IA ajuda mais nas etapas em que você ainda está pensando: mapear um tema, testar um argumento, revisar a clareza de um parágrafo que você já escreveu. Qualquer referência que ela sugerir precisa ser aberta no original, para ver se o artigo existe, se os autores, o ano e o DOI batem e, principalmente, se ele sustenta mesmo a afirmação.
+
+Vale guardar os prompts relevantes, as respostas que influenciaram o trabalho e o que você revisou a partir delas. Esse registro facilita a declaração de uso e ajuda numa conversa com a banca. Escrevi mais sobre como montar esses pedidos em [Prompts que vão potencializar o seu estudo](/blog/prompts-para-potencializar-estudo/).
+
+Um cuidado à parte são os dados da pesquisa. Entrevistas, dados de participantes e documentos de terceiros não devem ir para uma ferramenta antes de você consultar as regras da instituição e, quando for o caso, as orientações do comitê de ética. O [guia da UNESCO sobre IA generativa na educação e na pesquisa](https://www.unesco.org/pt/articles/guia-para-ia-generativa-na-educacao-e-na-pesquisa) traz orientações complementares.
+
+### Revisar o próprio TCC antes da entrega
+
+Se as regras do curso permitirem, uma leitura crítica feita pela IA com base nos critérios de avaliação pode ser útil. Por exemplo, peça que ela aponte onde falta evidência ou onde a conclusão vai além dos resultados. A decisão sobre o que mudar continua sendo sua.
+
+### Uso de IA pela banca avaliadora
+
+A resolução também trata do outro lado. Ela admite a pré-correção automatizada de textos dissertativos e autorais como etapa preparatória da correção humana, mas a classifica como uso de alto risco (art. 40, § 1º, X). Nesse caso, a pessoa avaliadora precisa ler o trabalho inteiro e apreciá-lo diretamente, e o estudante mantém o direito à revisão por um avaliador humano. Ficam vedadas a homologação tácita, a validação em bloco e a mera ratificação do resultado sugerido pelo sistema (art. 40, § 4º).
+
+O art. 41 vai além e proíbe atribuir nota, conceito ou mérito a produções textuais autorais exclusivamente por sistema de IA ou sem essa correção humana (inciso IX). Também proíbe decisões exclusivamente automatizadas com efeitos relevantes sobre promoção, retenção ou certificação (inciso V). Ferramentas que tentam detectar texto gerado por IA podem ser usadas como elemento auxiliar, mas nenhuma sanção acadêmica ou disciplinar pode se basear só no resultado delas (inciso X).
+
+As instituições têm doze meses para se adequar (art. 46), mas as vedações do art. 41 valem desde já. Para quem avalia, isso significa que a IA pode ajudar a organizar a leitura, enquanto a nota e a decisão ficam com uma pessoa, com registro. Como cada instituição ainda vai definir a aplicação, acompanhe a norma interna do seu curso.
+
+## Quais as melhores IAs para estudar em 2027
+
+### ChatGPT, Gemini ou Claude: o assistente que você já usa
+
+Testei ChatGPT, Gemini e Claude. Para entender um conceito, simular uma prova oral ou revisar um texto seu, eu começaria pelo assistente que você já usa. Diga o que você já sabe e peça que ele adapte a explicação a partir daí.
+
+Os três têm um modo pensado para estudo. O ChatGPT tem o [modo de estudo](https://help.openai.com/en/articles/11780217-chatgpt-study-mode-faq), o Gemini oferece aprendizado guiado e o Claude tem um modo de aprendizado. Para praticar antes de uma prova, você pode usar o pedido abaixo nos três. Responda uma pergunta por vez, antes de ler a explicação. O retorno ajuda a perceber onde seu raciocínio ainda precisa de revisão.
+
+```
+Estou na graduação e vou ter prova de [disciplina] sobre [tema]. Faça uma pergunta por vez, espere a minha resposta e, depois, diga o que acertei, o que faltou e o que devo rever.
+```
+
+Referências, dados e citações que surgirem na conversa ainda precisam ser conferidos na fonte.
+
+### Gemini Notebook (antigo NotebookLM): quando o material já está com você
+
+Em julho de 2026, o Google [renomeou o NotebookLM para Gemini Notebook](https://workspaceupdates.googleblog.com/2026/07/notebooklm-now-gemini-notebook.html). Os links dos cadernos antigos continuam funcionando.
+
+A lógica aqui é diferente das outras ferramentas. Em vez de buscar no mundo, ele trabalha com o que você reunir num caderno, como artigos em PDF, apostilas, slides e transcrições. Também dá para [buscar e importar fontes da web ou do Drive](https://support.google.com/gemininotebook/answer/16215270?co=GENIE.Platform%3DDesktop&hl=pt-br). Um uso que rende bastante é juntar as leituras obrigatórias de uma disciplina e perguntar onde os autores discordam:
+
+```
+Em quais pontos os autores discordam? Para cada divergência, cite um trecho de cada autor e indique em qual documento ele aparece.
+```
+
+As citações apontam os trechos de onde saiu cada resposta. Abra alguns e veja se a interpretação faz sentido no contexto original.
 
 ### Perplexity: quando você precisa de resposta com fonte rastreável
 
-O [Perplexity](https://www.perplexity.ai/) responde como um buscador que escreve, e cada afirmação vem com o link de onde saiu. A diferença prática em relação a um chatbot comum é que dá para conferir. Na live testei com uma pergunta que qualquer estudante pode adaptar para a própria área:
+O Perplexity é útil para levantar as primeiras fontes quando você ainda está delimitando um tema. Na apresentação que deu origem a este guia, usei a pergunta abaixo para buscar evidências sobre prática espaçada. Você pode adaptá-la à sua área.
 
 ```
 Quais são as evidências sobre o efeito da prática espaçada na retenção de longo prazo? Priorize revisões sistemáticas e me dê as fontes.
 ```
 
-A resposta chega organizada por fonte, e você direciona o foco da busca para web, artigos acadêmicos, vídeos ou discussões sociais. O foco em "Social" é o menos óbvio e o mais útil: serve para ver como uma comunidade discute o tema antes de você ler o que a literatura formal diz. Se a pergunta acima te interessou pelo conteúdo, e não só pelo método, escrevi um levantamento longo sobre [a ciência da aprendizagem humana](/blog/pesquisa-definitiva-sobre-aprendizagem/).
+Ele cita o que encontrou na web, que nem sempre é o que a sua área considera consolidado. Se o trabalho pede evidência científica, use esse primeiro mapa para formular uma pergunta mais específica e leve a busca para as bases da sua área. Detalhei esse uso em [Perplexity: uma nova abordagem de busca com IA](/blog/perplexity-busca-com-ia/).
 
-O cuidado é um só: o Perplexity cita o que encontrou na web. Para um trabalho que vai a banca, ele é o ponto de partida e o Consensus é o passo seguinte. Detalhei a ferramenta em [Perplexity: uma nova abordagem de busca com IA](/blog/perplexity-busca-com-ia/).
+### Consensus e a literatura revisada por pares
 
-### Consensus: quando a pergunta pede literatura revisada por pares
+O Consensus parte de uma pergunta específica e localiza estudos que tratam dela. A síntese inicial ajuda a decidir quais artigos abrir. No original, olhe quem participou do estudo, como ele foi conduzido e até onde os resultados sustentam a sua conclusão. As referências podem ser exportadas para um gerenciador como o Zotero.
 
-O [Consensus](https://consensus.app/) busca dentro de artigos científicos e devolve o que o conjunto dos trabalhos diz sobre a sua pergunta, com os papers listados logo abaixo. Testei ao vivo com a pergunta mais simples possível:
+A cobertura acompanha o que está indexado, em boa parte em inglês. Para incluir produção brasileira e em português, complemente a busca com a [SciELO](https://www.scielo.org/), o Portal de Periódicos da CAPES e o [Catálogo de Teses e Dissertações da CAPES](https://catalogodeteses.capes.gov.br/). Numa revisão sistemática, o Elicit é outra opção de apoio.
 
-```
-Por que o céu é azul?
-```
+### Notion para organizar a rotina de estudos
 
-Simples de propósito: o que interessava era o formato da resposta, que mostra o grau de acordo entre os estudos e lista os artigos que sustentam cada posição, dos clássicos aos recentes. Quando a sua pergunta é "existe evidência de que isso funciona?", esse formato economiza horas de leitura de resumo.
-
-A cobertura acompanha o que está indexado, majoritariamente em inglês. Produção brasileira e literatura em português aparecem pouco, então o Consensus não substitui uma busca no SciELO nem no catálogo de teses da CAPES. Use os três.
-
-### NotebookLM: quando o material já está com você
-
-O [NotebookLM](https://notebooklm.google.com/) inverte a lógica das outras quatro. Em vez de procurar no mundo, ele lê o que você subir: PDF de artigo, apostila, slide da aula, transcrição de gravação. A partir daí responde perguntas, resume e monta guia de estudo, sempre apontando o trecho do seu material de onde tirou cada afirmação.
-
-Na demonstração, subi o paper original do Bitcoin e pedi:
+O Notion ajuda quando a dificuldade não é o conteúdo, e sim juntar anotações, tarefas e prazos num lugar só. Para começar uma rotina, peça um plano com uma atividade concreta por dia:
 
 ```
-Vamos aprender sobre Blockchain?
+Monte um plano para estudar conceitos básicos de Python de segunda a sexta, com duas horas por dia. Organize em uma tabela com o assunto, um exercício e o tempo previsto de cada etapa.
 ```
 
-Em segundos saiu um guia de estudo com as perguntas centrais do documento e respostas ancoradas no texto. Mas o uso que mais rende no dia a dia é outro: jogue as cinco referências obrigatórias da disciplina no mesmo caderno e pergunte onde os autores discordam entre si. O que aparece ali é o mapa do que você precisa ler com atenção e do que dá para atravessar.
+Se o seu plano do Notion tem acesso limitado à IA, dá para pedir o rascunho ao assistente que você já usa e montar o cronograma no Notion. Os [modelos para estudo](https://www.notion.com/pt/templates/category/school) também são um bom ponto de partida.
 
-Ele só sabe o que está nos arquivos. Essa é a garantia contra resposta inventada e também o teto da ferramenta: pergunta fora do material, resposta vazia.
+A primeira versão é só um rascunho. Ela não sabe que terça é dia de estágio, que você rende mais de manhã ou que uma disciplina pede o dobro do tempo. Esses ajustes ficam com você.
 
-### Notion AI: quando o problema é rotina, não conteúdo
+### v0: para quem estuda programação
 
-O [Notion AI](https://www.notion.com/product/ai) mora dentro do espaço onde você já guarda anotação, tarefa e projeto, e é daí que vem a utilidade: o plano nasce no mesmo lugar onde você vai executá-lo. Pedi um plano de estudos ao vivo:
-
-```
-Crie um plano de estudos da semana com 2 horas diárias de segunda a sexta. Coloque em uma tabela. A temática será sobre "Conceitos Básicos de Python".
-```
-
-Voltou uma tabela com tópicos por dia, distribuição de horas e um diagrama ligando os assuntos que dependem uns dos outros. Dá para pedir refinamento, resumo, tradução e brainstorming sem sair da página. Para pular a etapa de montar estrutura do zero, os [modelos para estudo do Notion](https://www.notion.com/pt/templates/category/school) já vêm organizados.
-
-O plano que sai é plausível, e plausível não é calibrado. Ele não sabe que você rende mais de manhã, que terça é dia de estágio, nem que aquela disciplina te custa o dobro do tempo. Trate a primeira versão como rascunho e ajuste com o que só você sabe sobre si.
-
-### v0: quando ver funcionando ensina mais rápido que ler
-
-O [v0](https://v0.dev/) gera interface e código a partir de uma descrição em texto. Para quem estuda programação, o valor não está no atalho: está em ver a distância entre o que você pediu e o que voltou. Desafiei a ferramenta com uma calculadora:
+O v0 gera interface e código a partir de uma descrição em texto. Para quem estuda programação, o valor está em ver a distância entre o que você pediu e o que voltou. Na versão anterior do guia, testei a ferramenta com uma calculadora:
 
 ```
 Crie uma calculadora básica que permita realizar as quatro operações matemáticas fundamentais: adição, subtração, multiplicação e divisão. A interface deve ser intuitiva e simples, com botões representando os números de 0 a 9, os operadores (+, -, *, /) e um botão de igual (=) para exibir o resultado. Adicione um botão 'C' para limpar os cálculos. A calculadora deve exibir os números e resultados em uma tela pequena na parte superior da interface.
 ```
 
-O código apareceu em segundos, com a interface exatamente como descrita, e com um bug na lógica dos cálculos. Esse bug é a aula. A ferramenta acerta a aparência antes de acertar o comportamento, e quem não sabe ler o código não tem como perceber a diferença. Para estudante de ADS, Ciência da Computação ou qualquer curso com disciplina de programação, o v0 funciona como um gerador infinito de exercício de depuração que ninguém precisou escrever.
+O protótipo veio com a interface que eu pedi e com um bug na lógica dos cálculos. A ferramenta acertou a aparência antes do comportamento, e quem não lê o código não percebe a diferença. Por isso, ele funciona bem como exercício de depuração: defina o resultado esperado de cada operação, teste e leia o código até encontrar onde o comportamento se desvia.
 
 ## O que a IA não faz por você
 
-Toda vez que apresento essas ferramentas aparecem as mesmas cinco objeções. Elas merecem resposta direta, porque quase todas estão certas pela metade.
+Quando apresento essas ferramentas, algumas preocupações sempre voltam. Quase todas têm uma parte de razão.
 
-| O que se diz | O que acontece na prática |
-| --- | --- |
-| **A IA vai substituir o professor** | Ela assume tarefa repetitiva e devolve tempo. O que não se automatiza é a mediação: perceber que você travou, entender por quê e mudar o caminho. Aquela live aconteceu porque alguém desenhou o percurso. |
-| **A IA é neutra** | Ela reproduz o que estava nos dados de treino, com as desigualdades daquele recorte. Em trabalho acadêmico isso chega até você como bibliografia enviesada para o inglês e para o Norte global. |
-| **Usar IA enfraquece o pensamento crítico** | Depende do pedido. Pedir a resposta pronta enfraquece. Pedir contra-argumento, pedir onde o seu raciocínio falha, pedir a literatura que contradiz a sua tese: isso exercita. |
-| **É moda passageira** | A tecnologia não vai embora, mas a lista de ferramentas muda todo ano. Aprenda o critério de escolha em vez do menu de um produto. |
-| **Só funciona pagando** | As cinco têm camada gratuita, com limites que mudam com frequência. A assinatura compra volume e velocidade, não capacidade diferente. |
+A ideia de que a IA vai substituir o professor é a mais comum. Ela consegue assumir tarefas repetitivas e devolver tempo, mas a mediação continua humana: perceber que alguém travou, entender por quê e propor outro caminho.
 
-O critério que eu uso, e que vale muito além dessas cinco: a ferramenta precisa te deixar mais perto do material, nunca mais longe. Perplexity e Consensus te levam às fontes. NotebookLM te faz voltar aos seus próprios arquivos. Notion AI te devolve as horas que a desorganização comia. v0 te mostra código para você ler. Nenhuma delas entrega algo pronto para assinar, e essa é a parte boa.
+Também não dá para tratar a IA como neutra. Ela reproduz o que estava nos dados de treino, com as desigualdades desse recorte, e no trabalho acadêmico isso costuma aparecer como uma bibliografia puxada para o inglês e para o Norte global.
+
+Sobre o pensamento crítico, acho que tudo depende do pedido. Quem pede a resposta pronta pensa menos. Quem pede um contra-argumento, ou a literatura que contradiz a própria tese, acaba exercitando justamente o que tinha medo de perder.
+
+Por fim, as ferramentas mudam de nome, de interface e de preço com frequência, como o próprio NotebookLM mostrou este ano. Formular uma boa pergunta, conferir fontes e testar resultados continua útil depois dessas mudanças. E todas as ferramentas deste guia têm algum uso gratuito, com limites que variam por plano, como mostra a tabela abaixo.
+
+## Planos gratuitos e descontos para estudantes no Brasil
+
+As condições e os valores abaixo foram conferidos em 8 de dezembro de 2026. Como eles mudam com frequência, confirme na página oficial de cada serviço antes de assinar.
+
+| Ferramenta | O que existe para estudante | Observação |
+| --- | --- | --- |
+| Google (Gemini e Gemini Notebook) | Planos para estudantes universitários elegíveis | Preço, prazo e elegibilidade variam. O Gemini Notebook tem [plano gratuito com até 100 cadernos e 50 fontes por caderno](https://support.google.com/gemininotebook/answer/16213268?hl=pt-br) |
+| ChatGPT | Plano gratuito. O Go custa cerca de R$ 40 por mês e o Plus R$ 99,90 | Não encontrei plano oficial para estudantes brasileiros |
+| Claude | Plano gratuito. O Pro custa US$ 20 por mês, ou o equivalente a US$ 17 por mês no plano anual | O plano Education depende de contratação pela instituição |
+| Perplexity | Plano gratuito e [Education Pro a US$ 10 por mês](https://www.perplexity.ai/help-center/pt-BR/articles/12590157-o-que-e-o-education-pro) | A assinatura com desconto é feita pelo site e exige verificação pela SheerID |
+| Consensus | Plano gratuito e [40% de desconto no Pro](https://help.consensus.app/en/articles/10064359-how-to-get-a-student-or-clinician-discount) com e-mail acadêmico verificado | Preço do Pro antes do desconto: US$ 20 por mês ou US$ 144 no plano anual |
+| Notion | Plano Education gratuito para um membro com e-mail institucional | A IA tem teste limitado. A [página de preços](https://www.notion.com/pricing) mostra os planos com acesso contínuo |
+| v0 | [Plano gratuito](https://v0.app/docs/pricing) com limite de sete mensagens por dia | Não encontrei confirmação de que o programa estudantil aceite instituições brasileiras |
+| Elicit | [Plano gratuito](https://elicit.com/pricing) com busca e resumos ilimitados | O Pro, voltado a revisões sistemáticas, custa o equivalente a US$ 49 por mês no plano anual |
+
+Se você estuda em Angola, Portugal ou Moçambique, as ofertas podem ser diferentes. Vale conferir as condições para o seu país e as regras da sua instituição sobre uso de IA.
 
 ## Perguntas frequentes
 
+### Quais as melhores IAs para estudar?
+
+Depende do que você precisa resolver. Para conversar sobre um assunto até entender, serve um assistente de uso geral, como ChatGPT, Gemini ou Claude. Para trabalhar com o seu material de aula, o Gemini Notebook (antigo NotebookLM). Para pesquisar com fonte, o Perplexity e, se a pergunta pede literatura científica, o Consensus. A tabela no início do texto resume quando usar cada uma.
+
+### Qual a melhor IA para fazer TCC?
+
+Acho que não existe uma só, porque o TCC passa por etapas bem diferentes. Na revisão de literatura, Consensus, Perplexity, SciELO e o Catálogo de Teses da CAPES se complementam. Na leitura dos artigos, o Gemini Notebook ajuda a fazer perguntas ao material. Na escrita, um assistente geral serve para revisar a clareza e testar argumentos. A autoria e a conferência das fontes continuam sendo suas do começo ao fim.
+
 ### Posso usar IA no TCC?
 
-Na maior parte das universidades brasileiras, sim, desde que você declare o uso. A regra muda por instituição e às vezes por departamento, então procure a norma do seu curso antes de entregar. Onde não existe norma escrita, pergunte ao orientador por e-mail e guarde a resposta. O que costuma ser vetado é entregar texto gerado como escrita própria, sem revisão e sem declaração.
+Depende da regra do seu curso, então procure por ela antes. Em pesquisa científica, o art. 28 da Resolução CNE/CP nº 1/2026 exige declarar as contribuições relevantes da IA. A forma de registrar esse uso é algo para combinar com quem orienta o trabalho.
+
+### Existem IAs gratuitas para estudantes?
+
+Sim. ChatGPT, Gemini, Claude, Perplexity, Consensus, Gemini Notebook, Notion e v0 têm plano gratuito, cada um com os seus limites. Para o uso típico de uma disciplina, ele costuma bastar. Como esses limites mudam com frequência, vale olhar o site de cada uma antes de depender dela num prazo curto.
+
+### Quais IAs têm plano para estudantes?
+
+Google, Perplexity, Consensus e Notion têm ofertas para estudantes. A tabela de planos mostra o que cada oferta inclui, quem pode assinar e onde conferir os valores.
 
 ### Usar IA para estudar conta como plágio?
 
-Não, quando a IA apoia o processo: resumir leitura, montar cronograma, testar o seu entendimento, sugerir contra-argumento. Conta como plágio quando o texto final é da máquina e a assinatura é sua. A linha prática é simples: você precisa conseguir explicar e defender cada frase que entregou.
+Praticar exercícios ou montar um cronograma com IA é apoio ao estudo. O problema aparece quando um texto gerado é entregue como trabalho próprio, o que pode violar as regras de integridade acadêmica. Siga a norma do seu curso, verifique as fontes e registre o uso quando ele for relevante.
+
+### Posso usar IA para avaliar TCC?
+
+Se o curso permitir, você pode usar IA para receber comentários sobre o seu texto antes da entrega. Na avaliação formal, a Resolução CNE/CP nº 1/2026 admite a pré-correção automatizada só como apoio à correção humana e exige que a pessoa avaliadora leia o trabalho inteiro.
 
 ### Qual IA cita as fontes das respostas?
 
-Perplexity cita as páginas e artigos que encontrou na busca. Consensus cita artigos científicos revisados por pares. NotebookLM aponta o trecho exato dos arquivos que você mesmo subiu. Notion AI e v0 não são ferramentas de pesquisa e não citam fonte.
-
-### Qual a diferença entre Perplexity e Consensus?
-
-Perplexity busca na web aberta e serve para entender um tema rápido, com fonte conferível. Consensus busca dentro de literatura revisada por pares e serve para sustentar afirmação em trabalho acadêmico. O caminho normal usa os dois: Perplexity para mapear o assunto, Consensus para achar a referência que aguenta uma banca.
-
-### Existe IA gratuita para estudar?
-
-As cinco ferramentas deste texto têm camada gratuita. Os limites dela (número de buscas, tamanho de arquivo, quantidade de gerações) mudam com frequência, então confirme no site de cada uma antes de depender dela num prazo curto. Para o uso típico de uma disciplina, a camada gratuita costuma bastar.
+O Perplexity cita as páginas e os artigos que encontrou na busca, e o Consensus cita artigos científicos revisados por pares. O Gemini Notebook aponta trechos das fontes do próprio caderno. Os assistentes de uso geral também citam fontes quando buscam na web. Em qualquer caso, abra a fonte e veja se ela sustenta a resposta.
 
 ### A IA consegue ler meus PDFs e artigos?
 
-Sim. O NotebookLM foi feito para isso: você sobe PDFs, apostilas, slides e transcrições, e ele responde apenas com base nesse material, apontando de onde tirou cada afirmação. Como ele não busca fora do que você forneceu, o risco de resposta inventada cai bastante.
-
-### Como usar IA para organizar a rotina de estudos?
-
-Descreva a restrição real antes de pedir o plano: quantas horas por dia, quais dias da semana, qual o prazo e o que já ocupa o seu calendário. O Notion AI devolve o cronograma em tabela dentro do mesmo espaço onde você acompanha as tarefas. Depois ajuste à mão, porque a primeira versão não conhece o seu ritmo.
+Sim. O Gemini Notebook foi feito para isso: você sobe PDFs, apostilas, slides e transcrições, e ele responde com base nesse material. ChatGPT, Gemini e Claude também aceitam arquivos, dentro dos limites de cada plano.
 
 ### Preciso avisar meu orientador que usei IA?
 
-Sim, e é do seu interesse. Avisar antes transforma o assunto em combinado; descobrir depois transforma em problema de integridade acadêmica. Leve a conversa com detalhe: em que etapa usou, qual ferramenta e o que você fez com o que ela devolveu.
+Sim, e o ideal é conversar antes de usar. Assim vocês combinam o que é permitido e como registrar. Se você já usou alguma ferramenta, conte em que etapa ela entrou e o que você fez com o resultado.
 
-## Um desafio para levar daqui
+## Por onde começar
 
-Pegue um problema concreto da sua semana: um artigo que você não consegue atravessar, um cronograma que nunca fecha, uma dúvida que o material da disciplina não responde. Escolha uma das cinco pela tabela lá de cima e resolva esse problema hoje, não semana que vem. Depois me conte o que funcionou e o que falhou, porque a parte interessante costuma estar no que falhou.
+Escolha um problema real da sua semana, como um artigo difícil ou um cronograma que nunca fecha, e uma ferramenta da tabela para tentar resolvê-lo. Antes de abrir a ferramenta, defina o que você quer conseguir fazer depois. No caso de um artigo, por exemplo, explicar o argumento com as suas palavras e apontar o trecho que sustenta a sua leitura. É esse o critério que uso para decidir se vale voltar a uma ferramenta.
 
-Se o seu interesse vai além da faculdade, o uso estratégico dessas mesmas ferramentas na transição para o mercado é tema de [O segredo dos universitários que usam IA para sair na frente](/work/segredo-universitarios-ia-mercado-trabalho/). E se você quer ampliar o repertório de comandos, reuni os melhores acervos públicos em [onde encontrar os melhores prompts de IA](/blog/guia-repositorios-prompts/).
-
-## A live completa
-
-As cinco ferramentas em funcionamento, com os prompts rodando ao vivo, na transmissão que fiz para a Descomplica Faculdade Digital.
-
-<div class="video-container">
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/q4E5oi0qAb4?si=ww9z_Jog3rJVza6H" title="5 IAs que todo universitário precisa usar - Do TCC à rotina de estudos" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
-</div>
+Se você quer ampliar o repertório de comandos, reuni os melhores acervos públicos em [onde encontrar os melhores prompts de IA](/blog/guia-repositorios-prompts/). E se o seu interesse vai além da faculdade, o uso dessas mesmas ferramentas na transição para o mercado é tema de [O segredo dos universitários que usam IA para sair na frente](/work/segredo-universitarios-ia-mercado-trabalho/).

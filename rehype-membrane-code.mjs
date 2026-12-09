@@ -1,4 +1,4 @@
-// Turns rehype-pretty-code output into the Membrane code block:
+// Turns highlighted code and plain Markdown fences into Membrane code blocks:
 //
 //   <figure class="mp-code-block" data-theme="dark">
 //     <div class="mp-code-block__header"><span>ts</span><button …>copy</button></div>
@@ -31,9 +31,9 @@ const LANGUAGE_LABELS = {
 	md: 'markdown',
 };
 
-function walk(node, visit) {
-	visit(node);
-	for (const child of node.children ?? []) walk(child, visit);
+function walk(node, visit, parent, index) {
+	visit(node, parent, index);
+	node.children?.forEach((child, childIndex) => walk(child, visit, node, childIndex));
 }
 
 // rehype-pretty-code writes attribute names literally ('data-language'), other
@@ -50,25 +50,37 @@ function findChild(node, tagName) {
 
 export function rehypeMembraneCode() {
 	return (tree) => {
-		walk(tree, (node) => {
-			if (node.type !== 'element' || node.tagName !== 'figure') return;
-			if (prop(node, 'data-rehype-pretty-code-figure') === undefined) return;
+		walk(tree, (node, parent, index) => {
+			if (node.type !== 'element') return;
+			const highlighted = node.tagName === 'figure'
+				&& prop(node, 'data-rehype-pretty-code-figure') !== undefined;
+			const bare = node.tagName === 'pre' && parent && parent.tagName !== 'figure';
+			if (!highlighted && !bare) return;
 
-			const pre = findChild(node, 'pre');
+			const pre = highlighted ? findChild(node, 'pre') : node;
 			const code = pre && findChild(pre, 'code');
 			if (!pre || !code) return;
 
-			const language = String(prop(code, 'data-language') ?? prop(pre, 'data-language') ?? 'plaintext');
+			const languageClass = code.properties.className?.find((name) => name.startsWith('language-'));
+			const language = String(prop(code, 'data-language') ?? prop(pre, 'data-language') ?? languageClass?.slice(9) ?? 'plaintext');
+			// Explicit language fences keep the existing source-code presentation.
+			const plainText = bare && !languageClass && language === 'plaintext';
 			const label = LANGUAGE_LABELS[language] ?? language;
+			const figure = highlighted ? node : { type: 'element', tagName: 'figure', properties: {}, children: [pre] };
 
 			// Shiki's theme name lands in data-theme, which Membrane reads as a theme switch.
 			delete pre.properties['data-theme'];
 			delete code.properties['data-theme'];
-			node.properties.className = ['mp-code-block'];
-			node.properties.dataTheme = 'dark';
-			// A scrolling region must be reachable by keyboard (WCAG 2.1.1).
-			pre.properties.tabIndex = 0;
-			pre.properties.ariaLabel = `Código ${label}`;
+			figure.properties.className = ['mp-code-block'];
+			figure.properties.dataTheme = 'dark';
+			if (plainText) {
+				figure.properties.dataWrap = '';
+				delete pre.properties.tabIndex;
+			} else {
+				// Keep horizontally scrolling source code reachable by keyboard.
+				pre.properties.tabIndex = 0;
+				pre.properties.ariaLabel = `Código ${label}`;
+			}
 
 			const header = {
 				type: 'element',
@@ -84,17 +96,19 @@ export function rehypeMembraneCode() {
 							className: ['mp-button'],
 							dataVariant: 'ghost',
 							dataSize: 'sm',
-							dataIconOnly: '',
-							dataCopyCode: '',
-							ariaLabel: 'Copiar código',
+							...(plainText ? {} : { dataIconOnly: '' }),
+							dataCopyCode: plainText ? 'text' : '',
+							ariaLabel: plainText ? 'Copiar texto' : 'Copiar código',
 						},
-						children: [COPY_ICON],
+						children: plainText
+							? [COPY_ICON, { type: 'text', value: 'Copiar texto' }]
+							: [COPY_ICON],
 					},
 				],
 			};
 
-			const index = node.children.indexOf(pre);
-			node.children.splice(index, 0, header);
+			figure.children.splice(figure.children.indexOf(pre), 0, header);
+			if (bare) parent.children[index] = figure;
 		});
 	};
 }

@@ -61,11 +61,12 @@ const { title, description, image, ogType, article, structuredData } = Astro.pro
 				if (!code) return;
 				try {
 					await navigator.clipboard.writeText(code.textContent ?? '');
-					window.MembranePalette?.toast({ title: 'Código copiado', tone: 'success', timeout: 3000 });
+					const title = button.dataset.copyCode === 'text' ? 'Texto copiado' : 'Código copiado';
+					window.MembranePalette?.toast({ title, tone: 'success', timeout: 3000 });
 				} catch {
 					window.MembranePalette?.toast({
 						title: 'Não deu para copiar',
-						body: 'Selecione o código e copie pelo teclado.',
+						body: 'Selecione o conteúdo e copie pelo teclado.',
 						tone: 'warning',
 					});
 				}

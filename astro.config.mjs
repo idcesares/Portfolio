@@ -9,6 +9,7 @@ import rehypePrettyCode from 'rehype-pretty-code';
 import { createCssVariablesTheme } from 'shiki';
 import { remarkReadingTime } from './remark-reading-time.mjs';
 import { rehypeMembraneCode } from './rehype-membrane-code.mjs';
+import { rehypeMembraneTable } from './src/utils/rehype-membrane-table.mjs';
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -186,6 +187,7 @@ export default defineConfig({
           },
         ],
         rehypeMembraneCode,
+        rehypeMembraneTable,
       ],
     }),
   },

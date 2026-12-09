@@ -172,6 +172,37 @@ test('code blocks use the Membrane block and confirm copying with a toast', asyn
   expect(copied.length).toBeGreaterThan(0);
 });
 
+test('article prompts wrap and copy in full, and Markdown tables use Membrane at phone width', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page, '/work/5-ias-para-estudantes-universitarios-em-2025/');
+
+  const article = page.locator('article.mp-prose');
+  const prompts = article.locator('.mp-code-block[data-wrap]');
+  await expect(prompts).toHaveCount(5);
+  for (const prompt of await prompts.all()) {
+    await expect(prompt.getByRole('button', { name: 'Copiar texto' })).toBeVisible();
+    const pre = prompt.locator('pre');
+    await expect(pre).toHaveCSS('white-space', 'pre-wrap');
+    expect(await pre.evaluate((element) => element.scrollWidth - element.clientWidth)).toBeLessThanOrEqual(0);
+  }
+
+  const calculator = prompts.filter({ hasText: 'Crie uma calculadora básica' });
+  const original = await calculator.locator('code').textContent();
+  expect(original).toContain('na parte superior da interface.');
+  await calculator.getByRole('button', { name: 'Copiar texto' }).press('Enter');
+  await expect(page.locator('.mp-toast')).toContainText('Texto copiado');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(original);
+
+  await expect(article.locator('.mp-table-wrap > table.mp-table')).toHaveCount(2);
+  const region = article.getByRole('region', { name: 'Tabela: Tarefa, Ferramenta, Limite' });
+  await expect(region).toHaveAttribute('tabindex', '0');
+  const table = region.getByRole('table');
+  await expect(table).toHaveCSS('display', 'table');
+  await expect(table.getByRole('columnheader', { name: 'Limite' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
 test('content stays visible when scripts fail to load', async ({ page }) => {
   await page.route('**/*', (route) => (route.request().resourceType() === 'script' ? route.abort() : route.continue()));
   await page.emulateMedia({ reducedMotion: 'no-preference' });
