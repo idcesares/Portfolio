@@ -161,6 +161,23 @@ html[data-theme='dark'] .membrane-artwork {
 	border-inline-start: var(--border-width-medium) solid transparent;
 }
 
+/* Prompts and other plain-text fences read as prose, while copy keeps the source text. */
+.mp-code-block[data-wrap] pre {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.mp-code-block[data-wrap] code {
+	white-space: inherit;
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.mp-code-block[data-wrap] [data-line] {
+	min-width: 0;
+	max-width: 100%;
+	box-sizing: border-box;
+}
+
 .mp-code-block [data-highlighted-line] {
 	background-color: color-mix(in srgb, var(--code-number) 12%, transparent);
 	border-inline-start-color: var(--code-number);

@@ -108,7 +108,6 @@ const article = {
 		min-width: 0;
 	}
 
-
 	.article__meta {
 		color: var(--color-text-tertiary);
 	}
@@ -128,10 +127,17 @@ const article = {
 		line-height: var(--leading-body-lg);
 	}
 
-	/* Markdown tables can't be wrapped in .mp-table-wrap: let them scroll. */
-	.article__body :global(table) {
-		display: block;
-		overflow-x: auto;
+	.article__body :global(.mp-table-wrap) {
+		margin-block-end: 1.25em;
+	}
+
+	.article__body :global(.mp-table-wrap > .mp-table) {
+		margin-block: 0;
+		overflow-wrap: anywhere;
+	}
+
+	.article__body :global(.mp-table thead th) {
+		white-space: normal;
 	}
 
 	/* Embedded videos and Markdown CTAs keep their own spacing. */
