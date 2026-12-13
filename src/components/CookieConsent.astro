@@ -25,6 +25,8 @@
 		inset-block-end: var(--space-4);
 		z-index: var(--z-toast);
 		max-width: 26rem;
+		max-height: 50dvh;
+		overflow-y: auto;
 		margin-inline: auto;
 		gap: var(--space-4);
 		opacity: 0;
@@ -104,10 +106,33 @@
 				// and preserve any pre-existing window name.
 				if (value === 'denied' && !saved) window.name += DENIAL_MARKER;
 			};
+			// Keep keyboard focus above the floating card, including when the
+			// delayed first-visit prompt appears after the visitor has tabbed.
+			const revealFocus = () => {
+				const target = document.activeElement;
+				if (!card.hasAttribute('data-visible') || !(target instanceof HTMLElement)
+					|| !target.matches(':focus-visible') || target.closest('dialog, cookie-consent, .mp-navbar')) return;
+				const focus = target.getBoundingClientRect();
+				const banner = card.getBoundingClientRect();
+				if (focus.right > banner.left && focus.left < banner.right && focus.bottom > banner.top) {
+					window.scrollBy({ top: focus.bottom - banner.top + 16, behavior: 'instant' });
+				}
+			};
+			document.addEventListener('focusin', () => requestAnimationFrame(revealFocus));
+			// Leave enough room to scroll even the final footer link clear.
+			new ResizeObserver(() => {
+				this.style.display = card.hidden ? '' : 'block';
+				this.style.height = card.hidden ? '' : `${card.offsetHeight + 48}px`;
+			}).observe(card);
+			let promptTimer: number | undefined;
 			const showCard = () => {
+				window.clearTimeout(promptTimer);
 				window.clearTimeout(this.dismissTimer);
 				card.hidden = false;
-				requestAnimationFrame(() => card.setAttribute('data-visible', ''));
+				requestAnimationFrame(() => {
+					card.setAttribute('data-visible', '');
+					revealFocus();
+				});
 			};
 			document.querySelectorAll<HTMLButtonElement>('[data-cookie-preferences]').forEach((button) => {
 				button.hidden = false;
@@ -138,8 +163,7 @@
 
 			// Let the page settle before asking — a banner that appears instantly
 			// competes with content the visitor came here to read.
-			card.removeAttribute('hidden');
-			window.setTimeout(() => card.setAttribute('data-visible', ''), 1200);
+			promptTimer = window.setTimeout(showCard, 1200);
 
 		}
 

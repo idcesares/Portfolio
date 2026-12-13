@@ -52,6 +52,7 @@ const artwork = project.artwork ?? categoryArtwork[project.category];
 
 		<h3 class="mp-card__title">{project.title}</h3>
 		<p class="mp-card__body">{description}</p>
+		<slot />
 
 		<ul class="mp-cluster dev-card__tech" data-gap="2" aria-label="Tecnologias">
 			{visibleTech.map((tech) => <li class="mp-tag">{tech.name}</li>)}

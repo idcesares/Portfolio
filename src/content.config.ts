@@ -49,6 +49,7 @@ export const collections = {
 			title: z.string(),
 			description: z.string(),
 			work: z.array(reference('work')).min(1),
+			blog: z.array(reference('blog')).default([]),
 			project: z.string(),
 		}),
 	}),

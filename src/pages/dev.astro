@@ -7,7 +7,6 @@ import Hero from '../components/Hero.astro';
 import ContactCTA from '../components/ContactCTA.astro';
 import DevProjectCard from '../components/DevProjectCard.astro';
 import Icon from '../components/Icon.astro';
-import Pill from '../components/Pill.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import { devProjects, projectCategories } from '../data/dev-projects';
 
@@ -61,14 +60,13 @@ const coreTechnologies = [...technologyFrequency.entries()]
 	<main id="main-content" tabindex="-1" class="mp-container mp-section mp-stack" data-gap="16">
 		<Hero
 			title="Projetos em código"
-			tagline="Algumas ideias viram produtos. Outras viram instrumentos de pesquisa, métodos ou protótipos. Aqui está o rastro das que chegaram ao mundo em forma de código."
+			tagline="Ferramentas que desenvolvo para aprender, ensinar e pesquisar. Veja como duas delas funcionam em situações de aula."
 			align="start"
 		>
-			<ul class="mp-cluster plain-list" data-gap="2" aria-label="Princípios">
-				<li><Pill tone="digital"><Icon icon="book-open" /> Pesquisa aplicada</Pill></li>
-				<li><Pill tone="human"><Icon icon="code" /> Código aberto</Pill></li>
-				<li><Pill tone="learning"><Icon icon="pencil-line" /> Educação pelo fazer</Pill></li>
-			</ul>
+			<div class="mp-cluster" data-gap="3">
+				<a class="mp-button" data-variant="secondary" href="/blog/padline/#demonstracao">Ver o Padline em dupla</a>
+				<a class="mp-link" data-variant="standalone" href="/temas/ia-na-educacao/#simulador">Simular um pedido ao Prof. GPT</a>
+			</div>
 		</Hero>
 
 		<nav class="mp-stack" data-gap="4" aria-labelledby="project-index-title">
@@ -94,7 +92,15 @@ const coreTechnologies = [...technologyFrequency.entries()]
 				/>
 				<div class="mp-grid featured-grid" data-gap="6">
 					{featured.map((project, index) => (
-						<DevProjectCard project={project} variant={index === 0 ? 'featured' : 'default'} themeLinks={themeLinksFor(project.id)} />
+						<DevProjectCard project={project} variant={index === 0 ? 'featured' : 'default'} themeLinks={themeLinksFor(project.id)}>
+							{project.id === 'padline' && (
+								<p class="mp-card__body">
+									Para compartilhar anotações em aula sem criar contas, usei o próprio endereço como sala de edição.
+									Com o Yjs, duas pessoas podem editar o mesmo texto ao mesmo tempo.
+									{' '}<a class="mp-link" href="/blog/padline/">Como construí o Padline</a>
+								</p>
+							)}
+						</DevProjectCard>
 					))}
 				</div>
 			</section>
@@ -108,7 +114,14 @@ const coreTechnologies = [...technologyFrequency.entries()]
 					lede={meta.description}
 				/>
 				<div class="mp-grid" data-min="lg" data-gap="6">
-					{projects.map((project) => <DevProjectCard project={project} themeLinks={themeLinksFor(project.id)} />)}
+					{projects.map((project) => <DevProjectCard project={project} themeLinks={themeLinksFor(project.id)}>
+						{project.id === 'prof-gpt' && (
+							<p class="mp-card__body">
+								Um plano para uma turma com livros impressos pede atividades diferentes de uma aula com internet.
+								No Prof. GPT, o professor define os recursos e o objetivo antes de gerar o pedido.
+							</p>
+						)}
+					</DevProjectCard>)}
 				</div>
 			</section>
 		))}
@@ -122,7 +135,7 @@ const coreTechnologies = [...technologyFrequency.entries()]
 			</p>
 			<div class="mp-card__footer">
 				<a class="mp-button" data-variant="secondary" href="https://github.com/idcesares?tab=repositories" target="_blank" rel="noopener noreferrer">
-					Explorar {repositoryCount} repositórios representados
+					Ver {repositoryCount} repositórios
 					<Icon icon="external-link" />
 				</a>
 			</div>

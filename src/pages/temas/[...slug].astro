@@ -1,5 +1,5 @@
 ---
-import { getCollection, type CollectionEntry } from 'astro:content';
+import { getEntries, getCollection, type CollectionEntry } from 'astro:content';
 import ContentPreview from '../../components/ContentPreview.astro';
 import GridEnhanced from '../../components/GridEnhanced.astro';
 import Hero from '../../components/Hero.astro';
@@ -25,6 +25,8 @@ export async function getStaticPaths() {
 const { theme } = Astro.props;
 const { title, description, project: projectId } = theme.data;
 const entries = await getThemeWork(theme);
+const posts = (await getEntries(theme.data.blog)).filter((post) => post && !post.data.draft);
+const readings = [...entries, ...posts];
 const project = devProjects.find(({ id }) => id === projectId);
 if (!project?.demoUrl) {
 	throw new Error(`Theme ${theme.id} needs a published project URL for ${projectId}.`);
@@ -36,14 +38,17 @@ const socialImage = cover && await getArticleSocialImage(cover.entry);
 <BaseLayout title={title} description={description} image={socialImage}>
 	<main id="main-content" tabindex="-1" class="mp-container mp-section mp-stack" data-gap="12">
 		<Hero title={title} tagline={description} align="start">
-			<a class="mp-link" href="/temas/">Ver todos os temas</a>
+			<div class="mp-cluster" data-gap="4">
+				{theme.id === 'ia-na-educacao' && <a class="mp-link" href="#simulador">Experimentar o simulador</a>}
+				<a class="mp-link" href="/temas/">Explorar outros temas</a>
+			</div>
 		</Hero>
 
-		{entries.length > 0 && (
+		{readings.length > 0 && (
 			<section class="mp-stack" data-gap="5" aria-labelledby="theme-work-title">
 				<SectionHeader id="theme-work-title" title="Leituras e experiências" />
 				<GridEnhanced>
-					{entries.map((entry) => <ContentPreview entry={entry} />)}
+					{readings.map((entry) => <ContentPreview entry={entry} />)}
 				</GridEnhanced>
 			</section>
 		)}
@@ -59,6 +64,9 @@ const socialImage = cover && await getArticleSocialImage(cover.entry);
 				<a class="mp-link" href={`/dev/#project-${project.id}`}>Ver o projeto em código</a>
 			</div>
 		</section>
+		<p class="mp-text" data-measure>
+			Quer trabalhar esse tema com sua equipe? <a class="mp-link" href="/contact/">Converse comigo sobre uma formação</a>.
+		</p>
 	</main>
 </BaseLayout>
 

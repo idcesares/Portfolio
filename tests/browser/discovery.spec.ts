@@ -1,0 +1,108 @@
+import { expect, test, type Page } from '@playwright/test';
+
+test.use({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+
+test('the consent prompt leaves keyboard focus visible on first visit', async ({ page }) => {
+  await page.goto('/');
+  const card = page.locator('.cc-card[data-visible]');
+  await expect(card).toBeVisible();
+  const link = page.getByRole('link', { name: /Ler o blog/ }).first();
+  for (let i = 0; i < 20 && !await link.evaluate(el => el === document.activeElement); i++) {
+    await page.keyboard.press('Tab');
+  }
+  await expect(link).toBeFocused();
+  await expect.poll(() => link.evaluate(el =>
+    el.getBoundingClientRect().bottom < document.querySelector('.cc-card')!.getBoundingClientRect().top
+  )).toBe(true);
+  await expect(link).toBeInViewport({ ratio: 1 });
+});
+
+async function dismissConsent(page: Page) {
+  await page.addInitScript(() => localStorage.setItem('cookie-consent', 'denied'));
+}
+
+test('mobile nav exposes the active destination and scrolls both ways', async ({ page }) => {
+  await dismissConsent(page);
+  await page.goto('/contact/');
+  const nav = page.locator('.mp-navbar__nav');
+  await expect(nav.locator('[aria-current]')).toBeInViewport({ ratio: 1 });
+  await nav.getByLabel('Mostrar links anteriores').click();
+  await expect(nav.getByText('Início')).toBeInViewport({ ratio: 1 });
+  await nav.getByLabel('Mostrar próximos links').click();
+  await expect(nav.getByText('Contato')).toBeInViewport({ ratio: 1 });
+});
+
+for (const path of ['/work/', '/blog/']) {
+  test(`filters survive article navigation and reset from zero results on ${path}`, async ({ page }) => {
+    await dismissConsent(page);
+    await page.goto(path + '?ref=nav');
+    const field = page.locator('#local-search');
+    await field.fill(path === '/work/' ? 'blockchain' : 'IA');
+    await page.locator('#sort-select').selectOption('oldest');
+    const filtered = page.url();
+    const items = page.locator('[data-filterable-item]:visible');
+    const count = await items.count();
+    await items.first().locator('a').first().click();
+    await page.waitForURL(url => url.pathname !== path);
+    await page.goBack();
+    await expect(page).toHaveURL(filtered);
+    await expect(items).toHaveCount(count);
+    await expect(page.locator('#sort-select')).toHaveValue('oldest');
+    await field.fill('zzzzzzz');
+    await expect(page.getByRole('status')).toContainText('Tente outra palavra');
+    await page.getByText('Limpar filtros').click();
+    await expect(field).toBeFocused();
+    await expect(page).toHaveURL(path + '?ref=nav');
+    await expect(items.first()).toBeVisible();
+    await page.locator('#advanced-toggle').click();
+    const category = page.locator('#category-select');
+    await category.selectOption({ index: 1 });
+    const tag = await category.inputValue();
+    await page.reload();
+    await expect(category).toBeVisible();
+    await expect(category).toHaveValue(tag);
+  });
+}
+
+test('search retries the same query and exposes results past the first eight', async ({ page }) => {
+  await dismissConsent(page);
+  let attempts = 0;
+  await page.route('**/search-data.json', async route => {
+    if (++attempts === 1) {
+      await new Promise(resolve => setTimeout(resolve, 500));
+      return route.fulfill({ status: 503 });
+    }
+    return route.continue();
+  });
+  await page.goto('/');
+  await page.keyboard.press('/');
+  await page.locator('#search-topics').getByText('Educação').click();
+  await expect(page.locator('#search-status')).toContainText('Carregando');
+  await page.getByText('Tentar novamente').click();
+  await expect(page.locator('#search-input')).toHaveValue('Educação');
+  await expect(page.locator('#search-status')).toContainText('8 de ');
+  await page.getByText('Mostrar mais resultados').click();
+  await expect(page.locator('.search-result-item').nth(8)).toBeFocused();
+  await page.locator('#search-input').fill('zzzzzzzzzz');
+  await expect(page.locator('#search-status')).toContainText('Nada encontrado');
+  await expect(page.locator('#search-more')).toBeHidden();
+});
+
+test('project demos land below the navbar and lead to working controls', async ({ page }) => {
+  await dismissConsent(page);
+  await page.goto('/dev/');
+  await page.getByText('Ver o Padline em dupla').click();
+  await expect(page.locator('#demonstracao')).toBeInViewport();
+  await expect(page.locator('#demonstracao button')).toBeEnabled();
+  await page.goBack();
+  await page.getByText('Simular um pedido ao Prof. GPT').click();
+  const heading = page.locator('#lesson-prompt-title');
+  await expect(heading).toBeInViewport({ ratio: 1 });
+  expect(await heading.evaluate(el => el.getBoundingClientRect().top))
+    .toBeGreaterThan(await page.locator('.mp-navbar').evaluate(el => el.getBoundingClientRect().bottom));
+  await page.locator('#lesson-turma').selectOption({ index: 1 });
+  await expect(page.locator('[data-prompt-part="turma"]')).toContainText('9º ano');
+  await expect(page.locator('main a[href^="/blog/"]')).toHaveCount(2);
+  await page.getByText('Converse comigo sobre uma formação').click();
+  await expect(page).toHaveURL(/\/contact\/$/);
+});

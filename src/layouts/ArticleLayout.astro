@@ -22,9 +22,9 @@ interface Props {
 const { entry, minutesRead, structuredData } = Astro.props;
 const socialImage = await getArticleSocialImage(entry);
 const { data, collection } = entry;
-const themes = collection === 'work'
-	? await getCollection('themes', ({ data }) => data.work.some(({ id }) => id === entry.id))
-	: [];
+const themes = await getCollection('themes', ({ data }) =>
+	data[collection].some(({ id }) => id === entry.id)
+);
 const section = collection === 'blog' ? { name: 'Blog', path: '/blog/', og: 'Blog' } : { name: 'Trabalhos', path: '/work/', og: 'Work' };
 const site = Astro.site ?? new URL('https://www.dcesares.dev');
 
