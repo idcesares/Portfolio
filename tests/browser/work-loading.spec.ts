@@ -12,17 +12,19 @@ test('work listing prioritizes its first cover and serves covers through the ima
 });
 
 test('a failed remote cover uses local artwork without announcing the original photo', async ({ page }) => {
-  await page.route('**/*', route => {
-    const url = decodeURIComponent(route.request().url());
-    if (route.request().resourceType() === 'image' && url.includes('ytimg.com')) {
-      return route.abort();
-    }
-    return route.continue();
+  let blocked = false;
+  await page.route('**/_image?*', route => {
+    const url = new URL(route.request().url());
+    const source = url.searchParams.get('href');
+    if (!source || new URL(source, url).origin === url.origin) return route.continue();
+    blocked = true;
+    return route.abort();
   });
   await page.goto('/work/');
   const cover = page.locator('img[data-remote-cover]').first();
   await cover.scrollIntoViewIfNeeded();
   await expect(cover).toHaveAttribute('src', '/assets/membrane-visuals/field-notes-light.svg');
+  expect(blocked).toBe(true);
   await expect(cover).toHaveAttribute('alt', '');
   await expect.poll(() => cover.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
 });
