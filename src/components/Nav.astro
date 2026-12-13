@@ -27,6 +27,9 @@ const isCurrent = (href: string) =>
 			<BrandMark variant="monogram" />
 		</a>
 		<nav class="mp-navbar__nav" aria-label="Navegação principal">
+			<button class="mp-button" type="button" data-variant="ghost" data-icon-only data-size="sm" aria-label="Mostrar links anteriores" hidden>
+				<Icon icon="arrow-left" />
+			</button>
 			<ul class="mp-navbar__links">
 				{
 					links.map(({ label, href, prefetch }) => (
@@ -43,6 +46,9 @@ const isCurrent = (href: string) =>
 					))
 				}
 			</ul>
+			<button class="mp-button" type="button" data-variant="ghost" data-icon-only data-size="sm" aria-label="Mostrar próximos links" hidden>
+				<Icon icon="arrow-right" />
+			</button>
 		</nav>
 		<div class="mp-navbar__actions">
 			<button
@@ -64,3 +70,81 @@ const isCurrent = (href: string) =>
 </header>
 
 <SearchBox />
+
+<style>
+	@container (max-width: 48rem) {
+		.mp-navbar__nav {
+			display: flex;
+			align-items: center;
+			mask-image: none;
+			overflow: visible;
+		}
+
+		.mp-navbar__links {
+			--nav-item-width: auto;
+			flex: 1;
+			min-width: 0;
+			overflow-x: auto;
+			scrollbar-width: none;
+			padding-inline-end: 0;
+			gap: 0;
+			scroll-snap-type: x mandatory;
+		}
+
+		.mp-navbar__links li {
+			flex: 1 0 var(--nav-item-width);
+			text-align: center;
+			scroll-snap-align: start;
+		}
+
+		.mp-navbar__link {
+			padding-inline: 0;
+			white-space: nowrap;
+		}
+
+		.mp-navbar__link:focus-visible {
+			outline-offset: calc(-1 * var(--focus-ring-offset));
+		}
+	}
+</style>
+
+<script>
+	const nav = document.querySelector<HTMLElement>('.mp-navbar__nav')!;
+	const row = nav.querySelector('ul')!;
+	const [previous, next] = nav.querySelectorAll('button');
+	const active = row.querySelector<HTMLElement>('[aria-current="page"]');
+	let navigatedAtWidth = 0;
+
+	function updateEdges() {
+		previous.disabled = row.scrollLeft <= 1;
+		next.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 1;
+	}
+
+	function revealActive() {
+		// Fit whole labels even with enlarged text. Measure the widest link
+		// after web fonts load, then page through equal-width slots.
+		const links = Array.from(row.querySelectorAll('a'));
+		const width = Math.max(...links.map(link => link.offsetWidth));
+		const overflow = getComputedStyle(row).overflowX === 'auto' && width * links.length > nav.clientWidth;
+		previous.hidden = next.hidden = !overflow;
+		const count = Math.max(1, Math.floor(row.clientWidth / width));
+		row.style.setProperty('--nav-item-width', `${100 / count}%`);
+		updateEdges();
+		if (active && overflow && navigatedAtWidth !== nav.clientWidth && !row.contains(document.activeElement)) {
+			row.scrollLeft += active.getBoundingClientRect().left - row.getBoundingClientRect().left
+				- (row.clientWidth - active.offsetWidth) / 2;
+			updateEdges();
+		}
+	}
+
+	function movePage(direction: number) {
+		// A late font load must not undo the visitor's choice.
+		navigatedAtWidth = nav.clientWidth;
+		row.scrollBy(direction * row.clientWidth, 0);
+	}
+	previous.addEventListener('click', () => movePage(-1));
+	next.addEventListener('click', () => movePage(1));
+	row.addEventListener('scroll', updateEdges, { passive: true });
+	new ResizeObserver(revealActive).observe(nav);
+	document.fonts.ready.then(revealActive);
+</script>

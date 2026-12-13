@@ -26,16 +26,10 @@ const topTags = tags.slice(0, 8);
 ---
 
 <section class="mp-card filter-bar" data-variant="flat" aria-label={`Filtrar ${noun}`} data-noun={noun}>
-	<div class="mp-cluster" data-gap="3">
+	<div class="mp-cluster" data-gap="2">
 		<div class="mp-field filter-bar__search">
 			<label class="mp-field__label mp-visually-hidden" for="local-search">{variant === 'blog' ? 'Buscar posts' : 'Buscar projetos'}</label>
 			<input class="mp-input" type="search" id="local-search" placeholder={variant === 'blog' ? 'Buscar posts…' : 'Buscar projetos…'} autocomplete="off" />
-		</div>
-		<div class="mp-field">
-			<label class="mp-field__label mp-visually-hidden" for="sort-select">Ordenar resultados</label>
-			<select class="mp-input" id="sort-select">
-				{sortOptions.map((option) => <option value={option.value}>{option.label}</option>)}
-			</select>
 		</div>
 		<button
 			class="mp-button"
@@ -49,6 +43,12 @@ const topTags = tags.slice(0, 8);
 		>
 			<Icon icon="sliders-horizontal" />
 		</button>
+		<div class="mp-field">
+			<label class="mp-field__label mp-visually-hidden" for="sort-select">Ordenar resultados</label>
+			<select class="mp-input" id="sort-select">
+				{sortOptions.map((option) => <option value={option.value}>{option.label}</option>)}
+			</select>
+		</div>
 		<div class="mp-cluster filter-bar__views" role="group" aria-label="Visualização" data-gap="1">
 			{
 				views.map(({ value, label, d }) => (
@@ -68,10 +68,12 @@ const topTags = tags.slice(0, 8);
 				{topTags.map((tag) => <option value={tag}>{tag}</option>)}
 			</select>
 		</div>
-		<button class="mp-button" type="button" id="reset-filters" data-variant="ghost" data-size="sm">Limpar filtros</button>
 	</div>
 
-	<p class="mp-text type-small" data-tone="subtle" id="results-text" role="status" aria-atomic="true"></p>
+	<div class="mp-cluster" data-justify="between" data-gap="2">
+		<p class="mp-text type-small" data-tone="muted" id="results-text" role="status" aria-atomic="true"></p>
+		<button class="mp-button" type="button" id="reset-filters" data-variant="secondary" data-size="sm" hidden>Limpar filtros</button>
+	</div>
 </section>
 
 <style>
@@ -87,6 +89,13 @@ const topTags = tags.slice(0, 8);
 
 	.filter-bar__views {
 		margin-inline-start: auto;
+	}
+
+	@media (width < 32rem) {
+		.filter-bar { gap: var(--space-2); --mp-card-padding: var(--space-3); }
+		.filter-bar__search { flex-basis: calc(100% - var(--size-touch-target) - var(--space-2)); }
+		.mp-field:has(#sort-select) { flex: 1 1 8rem; min-width: 0; }
+		#sort-select { width: 100%; }
 	}
 
 	.filter-bar__advanced {
@@ -110,6 +119,22 @@ const topTags = tags.slice(0, 8);
 		const status = bar.querySelector<HTMLElement>('#results-text')!;
 		const viewButtons = bar.querySelectorAll<HTMLButtonElement>('[data-view]');
 
+		const reset = bar.querySelector<HTMLButtonElement>('#reset-filters')!;
+		const expand = (open: boolean) => {
+			toggle.setAttribute('aria-expanded', String(open));
+			advanced.hidden = !open;
+		};
+		const syncUrl = () => {
+			const url = new URL(location.href);
+			for (const [key, value] of Object.entries({
+				q: search.value.trim(), tag: category.value, sort: sort.value === 'newest' ? '' : sort.value,
+			})) {
+				if (value) url.searchParams.set(key, value);
+				else url.searchParams.delete(key);
+			}
+			if (url.href !== location.href) history.replaceState(history.state, '', url);
+		};
+
 		const normalize = (text: string) =>
 			text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 
@@ -120,11 +145,14 @@ const topTags = tags.slice(0, 8);
 			for (const item of items) {
 				const tags = normalize(item.dataset.tags ?? '');
 				const haystack = `${normalize(item.dataset.title ?? '')} ${normalize(item.dataset.description ?? '')} ${tags}`;
-				const show = (!tag || tags.includes(tag)) && (!query || haystack.includes(query));
+				const show = (!tag || tags.split(', ').includes(tag)) && (!query || haystack.includes(query));
 				item.hidden = !show;
 				if (show) visible += 1;
 			}
-			status.textContent = visible === items.length ? `${items.length} ${noun}` : `${visible} de ${items.length} ${noun}`;
+			reset.hidden = !query && !tag && sort.value === 'newest';
+			status.textContent = visible === 0
+				? `0 de ${items.length} ${noun}. Tente outra palavra ou limpe os filtros.`
+				: visible === items.length ? `${items.length} ${noun}` : `${visible} de ${items.length} ${noun}`;
 		};
 
 		const order = (mode: string) => {
@@ -149,21 +177,23 @@ const topTags = tags.slice(0, 8);
 			}
 		};
 
-		search.addEventListener('input', apply);
-		category.addEventListener('change', apply);
-		sort.addEventListener('change', () => order(sort.value));
-		toggle.addEventListener('click', () => {
-			const open = toggle.getAttribute('aria-expanded') !== 'true';
-			toggle.setAttribute('aria-expanded', String(open));
-			toggle.setAttribute('aria-pressed', String(open));
-			advanced.hidden = !open;
+		const update = () => {
+			apply();
+			syncUrl();
+		};
+		search.addEventListener('input', update);
+		category.addEventListener('change', update);
+		sort.addEventListener('change', () => {
+			order(sort.value);
+			update();
 		});
-		bar.querySelector('#reset-filters')!.addEventListener('click', () => {
+		toggle.addEventListener('click', () => expand(advanced.hasAttribute('hidden')));
+		reset.addEventListener('click', () => {
 			search.value = '';
 			category.value = '';
 			sort.value = 'newest';
 			order('newest');
-			apply();
+			update();
 			search.focus();
 		});
 		viewButtons.forEach((button) => button.addEventListener('click', () => setView(button.dataset.view ?? 'wide')));
@@ -175,6 +205,14 @@ const topTags = tags.slice(0, 8);
 			/* Storage blocked: default view. */
 		}
 		if (saved === 'compact' || saved === 'list') setView(saved);
+		const params = new URLSearchParams(location.search);
+		search.value = params.get('q') ?? '';
+		category.value = params.get('tag') ?? '';
+		if (category.selectedIndex < 0) category.value = '';
+		if (category.value) expand(true);
+		sort.value = params.get('sort') ?? 'newest';
+		if (sort.selectedIndex < 0) sort.value = 'newest';
+		if (sort.value !== 'newest') order(sort.value);
 		apply();
 	}
 </script>

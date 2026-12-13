@@ -35,8 +35,15 @@ import Icon from './Icon.astro';
 				aria-controls="search-results"
 			/>
 		</div>
+		<div class="mp-cluster" id="search-topics" data-gap="2" aria-label="Sugestões de busca" role="group">
+			{['Educação', 'Inteligência artificial', 'Padline'].map((topic) => (
+				<button type="button" class="mp-button" data-size="sm" data-variant="secondary">{topic}</button>
+			))}
+		</div>
 		<p id="search-status" class="mp-text search-status" data-tone="subtle" aria-live="polite"></p>
+		<button class="mp-button" type="button" id="search-retry" data-size="sm" hidden>Tentar novamente</button>
 		<ul id="search-results" class="search-results" aria-label="Resultados da busca" hidden></ul>
+		<button class="mp-button" type="button" id="search-more" data-variant="secondary" hidden>Mostrar mais resultados</button>
 	</div>
 </dialog>
 
@@ -117,6 +124,12 @@ import Icon from './Icon.astro';
 	const results = document.getElementById('search-results') as HTMLUListElement;
 	const status = document.getElementById('search-status') as HTMLElement;
 
+	const topics = document.getElementById('search-topics')!;
+	const retry = document.getElementById('search-retry')!;
+	const more = document.getElementById('search-more')!;
+	let matches: FuseResult[] = [];
+	let revision = 0;
+
 	let fuse: FuseInstance | null = null;
 	let loading: Promise<void> | null = null;
 
@@ -178,7 +191,9 @@ import Icon from './Icon.astro';
 		status.textContent = message;
 	}
 
-	function render(found: FuseResult[]) {
+	function render() {
+		const start = results.childElementCount;
+		const found = matches.slice(start, start + 8);
 		if (found.length === 0) {
 			results.hidden = true;
 			results.replaceChildren();
@@ -205,28 +220,46 @@ import Icon from './Icon.astro';
 			li.append(link);
 			return li;
 		});
-		results.replaceChildren(...items);
+		results.append(...items);
 		results.hidden = false;
-		showStatus(`${found.length} ${found.length === 1 ? 'resultado' : 'resultados'}`);
+		more.hidden = results.childElementCount >= matches.length;
+		showStatus(more.hidden
+			? `${matches.length} ${matches.length === 1 ? 'resultado' : 'resultados'}`
+			: `${results.childElementCount} de ${matches.length} resultados`);
+		if (start) items[0].querySelector('a')?.focus();
 	}
 
 	async function search(query: string) {
-		if (query.trim().length < 2) {
-			results.hidden = true;
-			showStatus('');
+		const current = ++revision;
+		retry.hidden = more.hidden = results.hidden = true;
+		results.replaceChildren();
+		topics.hidden = query.trim().length >= 2;
+		if (!topics.hidden) {
+			showStatus(query.trim() ? 'Digite mais uma letra para buscar.' : '');
 			return;
 		}
 		if (!fuse) showStatus('Carregando a busca…');
 		await ensureLoaded();
+		if (current !== revision) return;
 		if (!fuse) {
+			retry.hidden = false;
 			showStatus('A busca está indisponível agora.');
 			return;
 		}
-		// The input may have changed while the index loaded.
-		if (input.value !== query) return;
-		render(fuse.search(query).slice(0, 8));
+		matches = fuse.search(query.trim());
+		render();
 	}
 
+	topics.querySelectorAll('button').forEach((button) => button.addEventListener('click', () => {
+		input.value = button.textContent.trim();
+		input.focus();
+		void search(input.value);
+	}));
+	retry.addEventListener('click', () => {
+		input.focus();
+		void search(input.value);
+	});
+	more.addEventListener('click', render);
 	input.addEventListener('input', () => void search(input.value));
 
 	// Warm the index as soon as someone reaches for search. `autofocus` on the

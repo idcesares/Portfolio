@@ -18,7 +18,7 @@ const fields = [
 ];
 ---
 
-<section class="mp-card mp-stack lesson-prompt" data-gap="5" aria-labelledby="lesson-prompt-title">
+<section id="simulador" tabindex="-1" class="mp-card mp-stack lesson-prompt" data-gap="5" aria-labelledby="lesson-prompt-title">
 	<div class="mp-stack" data-gap="2">
 		<h2 class="type-h2" id="lesson-prompt-title">Como o contexto muda um pedido à IA</h2>
 		<p class="mp-text" data-tone="muted" data-measure>
@@ -79,6 +79,8 @@ const fields = [
 </script>
 
 <style>
+	#simulador { scroll-margin-block-start: var(--space-6); }
+
 	.lesson-prompt {
 		--mp-card-padding: var(--space-5);
 		gap: var(--mp-gap);
