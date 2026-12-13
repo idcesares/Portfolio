@@ -51,6 +51,7 @@ const isExternalOrPublic = typeof src === 'string';
 			alt={alt}
 			width={width}
 			height={height}
+			data-remote-cover={src.startsWith('https://') || undefined}
 			loading={imageLoading}
 			decoding="async"
 			fetchpriority={fetchPriority}

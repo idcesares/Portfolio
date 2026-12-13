@@ -74,7 +74,7 @@ export default defineConfig({
   // Prefetch configuration for faster navigation
   prefetch: {
     prefetchAll: true,
-    defaultStrategy: 'viewport',
+    defaultStrategy: 'hover',
   },
 
   // Experimental features

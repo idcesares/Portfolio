@@ -78,7 +78,7 @@ Principais entregas já implementadas:
 
 - `output: 'server'` para preservar integrações da Vercel, image service e analytics.
 - Páginas e endpoints públicos usam `export const prerender = true`.
-- `prefetchAll: true` com `defaultStrategy: 'viewport'`.
+- `prefetchAll: true` com `defaultStrategy: 'hover'`.
 - `trailingSlash: 'always'` + `build.format: 'file'` no deploy Vercel para URLs consistentes.
 
 ### Conteúdo
@@ -207,7 +207,7 @@ pnpm astro check  # TypeScript + content collections
 pnpm check        # Astro, assets, Membrane, testes unitários e build
 pnpm audit        # Auditoria high/critical
 pnpm audit:full   # Auditoria moderate+
-pnpm test:browser # Regressão de consentimento e Analytics no Chromium
+pnpm test:browser # Acessibilidade, navegação, imagens, metadados e consentimento no Chromium
 ```
 
 Para os testes de navegador, instale o Chromium do Playwright uma vez:
@@ -242,6 +242,10 @@ O repositório inclui ambiente Docker multi-stage para desenvolvimento e preview
 O deploy usa `pnpm build` com o adapter Vercel. Para uma prévia local, execute
 `pnpm build:preview` e depois `pnpm preview`. Esse build usa o adapter Node e
 grava em `dist-preview/`, preservando o artefato Vercel em `dist/`.
+Nas listagens, o preview Node reutiliza a imagem de compartilhamento das capas remotas
+ou uma ilustração local quando a origem está indisponível. Na Vercel, as capas continuam
+passando pelo otimizador de imagens. Para conferir o preview em execução na porta 4321,
+rode `node scripts/check-preview.mjs` em outro terminal.
 O container de produção também usa esse servidor Node standalone; a CI inicia
 o container e verifica rotas, busca, 404 e imagens otimizadas.
 

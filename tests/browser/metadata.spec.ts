@@ -1,12 +1,22 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 
-for (const path of ['/', '/work/', '/tech-signal/', '/work/papert-mindstorms-construcionismo-aprendizagem-criativa/']) {
+for (const path of [
+  '/',
+  '/about/',
+  '/work/',
+  '/tech-signal/',
+  '/work/papert-mindstorms-construcionismo-aprendizagem-criativa/',
+  '/work/learnchain-educacao-festival-ufrj-2024/',
+  '/work/ia-personalizacao-educacao/',
+]) {
   test(`metadata remains in the parsed document head on ${path}`, async ({ page }) => {
     await page.goto(path);
     await expect(page.locator('head > meta[name="description"]')).toHaveCount(1);
     await expect(page.locator('head > meta[name="description"]')).toHaveAttribute('content', /\S/);
-    await expect(page.locator('head > link[rel="canonical"]')).toHaveCount(1);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
+    await expect(page.locator('head > meta[property="og:locale"]')).toHaveAttribute('content', 'pt_BR');
+    await expect(page.locator('head > link[rel="canonical"]')).toHaveAttribute('href', 'https://www.dcesares.dev' + path);
     await expect(page.locator('head > meta[property="og:title"]')).toHaveCount(1);
     await expect(page.locator('head > title')).toHaveCount(1);
     await expect(page.locator('body vercel-speed-insights')).toHaveCount(1);

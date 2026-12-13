@@ -151,3 +151,15 @@ test('a stale read-only cookie cannot override a saved denial', async ({ page })
   await page.reload();
   await expect(page.locator('script[src*="googletagmanager"]')).toHaveCount(0);
 });
+
+test('closing preferences by keyboard returns focus to the footer button', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('cookie-consent', 'denied'));
+  await page.goto('/contact/');
+  const opener = page.getByRole('button', { name: 'Preferências de cookies', exact: true });
+  await opener.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('button', { name: 'Recusar', exact: true })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('region', { name: 'Preferências de cookies' })).toBeHidden();
+  await expect(opener).toBeFocused();
+});

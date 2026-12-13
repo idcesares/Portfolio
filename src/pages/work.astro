@@ -36,7 +36,7 @@ const themes = await getCollection('themes');
 			<h2 id="listing-title" class="mp-visually-hidden">Todos os trabalhos</h2>
 			<FilterBar variant="work" tags={tags} />
 			<GridEnhanced>
-				{projects.map((project, index) => <PortfolioPreviewEnhanced project={project} eager={index < 2} priority={index === 0} />)}
+				{projects.map((project, index) => <PortfolioPreviewEnhanced project={project} eager={index === 0} priority={index === 0} />)}
 			</GridEnhanced>
 		</section>
 	</main>

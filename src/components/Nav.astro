@@ -4,10 +4,10 @@ import Icon from './Icon.astro';
 import SearchBox from './SearchBox.astro';
 import ThemeToggle from './ThemeToggle.astro';
 
-const links: { label: string; href: string; prefetch?: 'load' | 'hover' | 'viewport' }[] = [
-	{ label: 'Início', href: '/', prefetch: 'load' },
-	{ label: 'Trabalhos', href: '/work/', prefetch: 'load' },
-	{ label: 'Blog', href: '/blog/', prefetch: 'load' },
+const links = [
+	{ label: 'Início', href: '/' },
+	{ label: 'Trabalhos', href: '/work/' },
+	{ label: 'Blog', href: '/blog/' },
 	{ label: 'Projetos', href: '/dev/' },
 	{ label: 'Sobre', href: '/about/' },
 	{ label: 'Contato', href: '/contact/' },
@@ -32,13 +32,12 @@ const isCurrent = (href: string) =>
 			</button>
 			<ul class="mp-navbar__links">
 				{
-					links.map(({ label, href, prefetch }) => (
+					links.map(({ label, href }) => (
 						<li>
 							<a
 								class="mp-navbar__link"
 								href={href}
 								aria-current={isCurrent(href) ? 'page' : undefined}
-								data-astro-prefetch={prefetch}
 							>
 								{label}
 							</a>

@@ -75,6 +75,7 @@
 	};
 
 	class CookieConsent extends HTMLElement {
+		private opener: HTMLButtonElement | undefined;
 		private dismissTimer: number | undefined;
 		constructor() {
 			super();
@@ -107,7 +108,7 @@
 				if (value === 'denied' && !saved) window.name += DENIAL_MARKER;
 			};
 			// Keep keyboard focus above the floating card, including when the
-			// delayed first-visit prompt appears after the visitor has tabbed.
+			// first-visit prompt appears after the visitor has tabbed.
 			const revealFocus = () => {
 				const target = document.activeElement;
 				if (!card.hasAttribute('data-visible') || !(target instanceof HTMLElement)
@@ -124,9 +125,7 @@
 				this.style.display = card.hidden ? '' : 'block';
 				this.style.height = card.hidden ? '' : `${card.offsetHeight + 48}px`;
 			}).observe(card);
-			let promptTimer: number | undefined;
 			const showCard = () => {
-				window.clearTimeout(promptTimer);
 				window.clearTimeout(this.dismissTimer);
 				card.hidden = false;
 				requestAnimationFrame(() => {
@@ -137,6 +136,7 @@
 			document.querySelectorAll<HTMLButtonElement>('[data-cookie-preferences]').forEach((button) => {
 				button.hidden = false;
 				button.addEventListener('click', () => {
+					this.opener = button;
 					showCard();
 					card.querySelector<HTMLButtonElement>('[data-cc="reject"]')?.focus();
 				});
@@ -161,14 +161,14 @@
 				return;
 			}
 
-			// Let the page settle before asking — a banner that appears instantly
-			// competes with content the visitor came here to read.
-			promptTimer = window.setTimeout(showCard, 1200);
-
+			// Render the first-visit prompt with the page instead of delaying its paint.
+			showCard();
 		}
 
 		dismiss(card: HTMLElement) {
 			card.removeAttribute('data-visible');
+			this.opener?.focus();
+			this.opener = undefined;
 			window.clearTimeout(this.dismissTimer);
 			// Hide once the exit transition (0ms under reduced motion) has run.
 			const exit = parseFloat(getComputedStyle(card).transitionDuration) * 1000 || 0;
