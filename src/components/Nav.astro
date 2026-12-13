@@ -98,7 +98,7 @@ const isCurrent = (href: string) =>
 		}
 
 		.mp-navbar__link {
-			padding-inline: var(--space-1);
+			padding-inline: 0;
 			white-space: nowrap;
 		}
 
@@ -113,6 +113,7 @@ const isCurrent = (href: string) =>
 	const row = nav.querySelector('ul')!;
 	const [previous, next] = nav.querySelectorAll('button');
 	const active = row.querySelector<HTMLElement>('[aria-current="page"]');
+	let navigatedAtWidth = 0;
 
 	function updateEdges() {
 		previous.disabled = row.scrollLeft <= 1;
@@ -129,15 +130,20 @@ const isCurrent = (href: string) =>
 		const count = Math.max(1, Math.floor(row.clientWidth / width));
 		row.style.setProperty('--nav-item-width', `${100 / count}%`);
 		updateEdges();
-		if (active && overflow && !row.contains(document.activeElement)) {
+		if (active && overflow && navigatedAtWidth !== nav.clientWidth && !row.contains(document.activeElement)) {
 			row.scrollLeft += active.getBoundingClientRect().left - row.getBoundingClientRect().left
 				- (row.clientWidth - active.offsetWidth) / 2;
 			updateEdges();
 		}
 	}
 
-	previous.addEventListener('click', () => row.scrollBy(-row.clientWidth, 0));
-	next.addEventListener('click', () => row.scrollBy(row.clientWidth, 0));
+	function movePage(direction: number) {
+		// A late font load must not undo the visitor's choice.
+		navigatedAtWidth = nav.clientWidth;
+		row.scrollBy(direction * row.clientWidth, 0);
+	}
+	previous.addEventListener('click', () => movePage(-1));
+	next.addEventListener('click', () => movePage(1));
 	row.addEventListener('scroll', updateEdges, { passive: true });
 	new ResizeObserver(revealActive).observe(nav);
 	document.fonts.ready.then(revealActive);

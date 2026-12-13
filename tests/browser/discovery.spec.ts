@@ -30,6 +30,12 @@ test('mobile nav exposes the active destination and scrolls both ways', async ({
   await expect(nav.getByText('Início')).toBeInViewport({ ratio: 1 });
   await nav.getByLabel('Mostrar próximos links').click();
   await expect(nav.getByText('Contato')).toBeInViewport({ ratio: 1 });
+  // Just below 390px, rounding the widest label used to drop a whole slot.
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.evaluate(() => document.fonts.ready);
+  await nav.getByLabel('Mostrar links anteriores').click();
+  await expect(nav.getByText('Início')).toBeInViewport({ ratio: 1 });
+  await expect(nav.getByText('Blog')).toBeInViewport({ ratio: 1 });
 });
 
 for (const path of ['/work/', '/blog/']) {
