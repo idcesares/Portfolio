@@ -4,7 +4,7 @@ import MainHead from '../components/MainHead.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import CookieConsent from '../components/CookieConsent.astro';
-import type { SocialImage } from '../utils/seo';
+import { SITE_LANGUAGE, type SocialImage } from '../utils/seo';
 
 interface Props {
 	title?: string | undefined;
@@ -25,7 +25,7 @@ interface Props {
 const { title, description, image, ogType, article, structuredData } = Astro.props;
 ---
 
-<html lang="pt-BR">
+<html lang={SITE_LANGUAGE}>
 	<head>
 		<MainHead
 			title={title}
@@ -52,6 +52,16 @@ const { title, description, image, ogType, article, structuredData } = Astro.pro
 			// Membrane behaviors: tabs, menu, combobox, tooltip, dialog fallbacks and
 			// MembranePalette.toast(). Document-level delegation, no init call.
 			import '../../design-system/components/membrane.js';
+
+			for (const image of document.querySelectorAll<HTMLImageElement>('img[data-remote-cover]')) {
+				const useFallback = () => {
+					image.removeAttribute('srcset');
+					image.alt = '';
+					image.src = '/assets/membrane-visuals/field-notes-light.svg';
+				};
+				if (image.complete && !image.naturalWidth) useFallback();
+				else image.addEventListener('error', useFallback, { once: true });
+			}
 
 			// Code blocks (rehype-membrane-code.mjs): copy and confirm with a toast.
 			document.addEventListener('click', async (event) => {

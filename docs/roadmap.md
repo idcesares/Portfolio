@@ -1,6 +1,6 @@
 # Roadmap
 
-Atualizado em 1 de novembro de 2026. Site: https://www.dcesares.dev/.
+Atualizado em 13 de dezembro de 2026. Site: https://www.dcesares.dev/.
 
 Este é o documento único de estado e prioridades. Ele substitui a análise de 2 de outubro (`site-review.md`), que descrevia a fase anterior (pré-2.2): correção de acessibilidade, desempenho e curadoria. A base agora é a Membrane Palette 2.2.0 e a fase é outra: consolidar a base nova, medir o que ela entrega e abrir o site para parcerias internacionais.
 
@@ -10,16 +10,26 @@ Este é o documento único de estado e prioridades. Ele substitui a análise de 
 - **Identidade pública:** Pesquisador · Educador · Desenvolvedor. Fatos sobre Isaac vêm de `design-system/PROFILE.md`, voz de `VOICE.md` e `BRAND-VOICE.md`. O PR #127 já trouxe "Desenvolvedor" ao hero.
 - **Propósito e público:** apresentar a atuação para educadores, pesquisadores e parceiros, com três caminhos claros: conhecer a pessoa, explorar a produção, entrar em contato.
 - **Áreas:** Home e Sobre, Trabalhos, Blog, Dev, Tech Signal (79 fontes, 62 feeds, OPML), Contato.
-- **Qualidade:** testes de navegador com axe em todas as páginas (claro e escuro), overflow mobile, teclado, busca, tema, fontes e consentimento. Consentimento de Analytics revogável no rodapé; a recusa impede o carregamento do Google Analytics.
-- **Dependências:** Node 24 LTS, Astro 7.4, `pnpm audit:full` sem vulnerabilidades conhecidas. Em 1 de novembro, os overrides de `glob` (>=14.0.2) e `minimatch` (>=11.0.1) fecharam dois avisos moderados vindos de `@astrojs/vercel > @vercel/nft`; o `glob` 14 é só ESM e o nft o carrega com `require()`, o que funciona no Node 22.12+ e no 24. Quando o `@vercel/nft` publicar uma versão com `glob` corrigido, os overrides podem sair. Avaliação anterior em `docs/dependency-assessment-2026-10-10.md`. Adiados: TypeScript 7 (o `@astrojs/check` ainda não suporta) e markdown-it 15.
+- **Qualidade:** a suíte Playwright cobre teclado, busca, tema, consentimento, metadados, capas e navegação. O axe verifica 15 rotas em claro e escuro, incluindo o índice de temas e as duas páginas temáticas. As mesmas rotas passam pela verificação de largura a 390 px.
+- **Dependências:** Node 24 LTS, Astro 7.4. A auditoria de 13 de dezembro encontrou três avisos moderados e um baixo. O lockfile atualizado usa `minimatch` 11.0.13 na cadeia da Vercel e `css-what` 8.1.0 no SVGO e no css-select. A nova auditoria não encontrou vulnerabilidades conhecidas. Revisar o override de `css-what` quando os dois consumidores aceitarem a versão corrigida diretamente. O Node 24 carregou o módulo ESM e o teste de otimização de SVG com seletor CSS passou.
 
 ## Prioridades
 
 | Ordem | Próxima ação | Critério de conclusão |
 | --- | --- | --- |
-| 1 | Baixar o LCP de Trabalhos além de 3,78 s: investigar o que mais compete na listagem (várias capas, scripts, fontes) e medir TBT com um ambiente menos ruidoso | Lighthouse mobile com mediana de cinco execuções; LCP até 2,5 s e TBT até 200 ms, sem remover conteúdo autoral |
-| 2 | Revisar o rascunho em inglês (Sobre e três trabalhos em destaque) | Voz confirmada por Isaac; depois, alternância de idioma, URLs em português preservadas e metadados testados |
+| 1 | Medir Trabalhos e Contato após a publicação. Separar primeira visita e visita com preferência de cookies já salva. Conferir a primeira capa em `/_vercel/image` e o elemento de LCP em cada cenário | Lighthouse mobile com mediana de cinco execuções; LCP até 2,5 s e TBT até 200 ms, sem remover conteúdo autoral |
+| 2 | Revisar com Isaac o piloto em inglês de Sobre e dos três trabalhos em destaque | Voz confirmada por Isaac; depois, alternância de idioma, URLs em português preservadas e metadados testados |
 | 3 | Acessibilidade e experiência reais | Percurso com leitor de tela (NVDA ou VoiceOver); Core Web Vitals de campo quando houver dados |
+
+## Validação local de dezembro
+
+Em 13 de dezembro, passaram os 26 testes unitários, os 125 testes de navegador e os builds Vercel e Node. O Astro registrou zero erros, avisos ou sugestões. A verificação do servidor Node também confirmou que as capas das listagens de Trabalhos e Blog carregam localmente.
+
+- **Desempenho:** em cinco primeiras visitas a Trabalhos no Chromium, o navegador antecipava quatro páginas sem interação. Com prefetch por intenção, antecipou zero nas cinco repetições. Apenas a primeira capa da lista recebe carregamento imediato e prioridade alta. O aviso de consentimento, que aparecia como elemento de LCP nos testes iniciais, deixou de esperar 1,2 s para aparecer.
+- **Limites da medição:** os testes usaram arquivos estáticos locais a 390 × 844 px, CPU 4× mais lenta, latência de 100 ms e download de 1,6 Mbps. O otimizador da Vercel ficou indisponível nesse servidor. O elemento de LCP mudou do parágrafo de consentimento para a capa de reserva. A medição em produção continua pendente.
+- **Capas:** a indisponibilidade de miniaturas externas interrompia o build Node. A listagem agora reutiliza as capas sociais geradas ou a arte local da Membrane. Na Vercel, uma falha de carregamento aciona a arte local e remove o texto alternativo da foto ausente.
+- **Acessibilidade:** ao fechar as preferências abertas pelo rodapé, o foco volta ao botão de origem. A revisão com leitor de tela deve incluir o atalho de busca, a mudança de turma no simulador, o anúncio do resultado e o retorno do foco após fechar as preferências.
+- **Idiomas:** HTML, Open Graph e dados estruturados compartilham a definição do idioma. Testes verificam `pt-BR`, `pt_BR` e a URL canônica de Sobre e dos três destaques. Publicar links recíprocos de idioma quando as versões traduzidas tiverem URLs reais.
 
 ## Referências de desempenho (2 de outubro, antes da base 2.2.0)
 

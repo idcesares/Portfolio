@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
+import { getArticleSocialImage } from '../utils/social-image';
 import ContentDateMeta from './ContentDateMeta.astro';
 import { getMembraneArtworkStyle, getMembraneCoverArtwork } from '../utils/membrane-artwork';
 
@@ -15,8 +16,18 @@ interface Props {
 const { entry, variant = 'default', eager = false, priority = false } = Astro.props;
 const { data, id, collection } = entry;
 const artwork = getMembraneCoverArtwork(data.img);
-const loading = eager ? 'eager' : 'lazy';
-const fetchpriority = priority ? 'high' : undefined;
+const remote = typeof data.img === 'string' && !artwork;
+// The standalone build would otherwise download each remote size at build time.
+// Reuse the validated, prerendered cover when available.
+const standaloneCover = remote && process.env.ASTRO_BUILD_TARGET === 'node';
+const preview = standaloneCover ? await getArticleSocialImage(entry) : undefined;
+const imageProps = {
+	width: 600,
+	height: 338,
+	loading: eager ? 'eager' : 'lazy',
+	fetchpriority: priority ? 'high' : undefined,
+	decoding: 'async',
+} as const;
 ---
 
 <li
@@ -36,10 +47,13 @@ const fetchpriority = priority ? 'high' : undefined;
 			style={artwork ? getMembraneArtworkStyle(artwork) : undefined}
 		>
 			{
-				artwork ? null : typeof data.img === 'string' ? (
-					<Image src={data.img} alt={data.img_alt || ''} width={600} height={338} quality={80} loading={loading} fetchpriority={fetchpriority} decoding="async" />
+				artwork ? null : standaloneCover ? (
+					<img src={preview?.src ?? '/assets/membrane-visuals/field-notes-light.svg'}
+						alt={preview?.alt ?? ''} {...imageProps} />
+				) : typeof data.img === 'string' ? (
+					<Image src={data.img} alt={data.img_alt || ''} {...imageProps} quality={80} data-remote-cover="true" />
 				) : (
-					<Image src={data.img} alt={data.img_alt || ''} width={600} height={338} quality={80} loading={loading} fetchpriority={fetchpriority} decoding="async" />
+					<Image src={data.img} alt={data.img_alt || ''} {...imageProps} quality={80} />
 				)
 			}
 		</div>

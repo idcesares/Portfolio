@@ -5,7 +5,7 @@ export const SITE_TITLE = "Isaac D'Césares: pesquisa, educação e tecnologia";
 export const SITE_DESCRIPTION =
   'Traduzo IA, blockchain e sistemas emergentes em prática educacional. Pesquisador, educador e desenvolvedor entre o humano e o digital.';
 export const SITE_LANGUAGE = 'pt-BR';
-export const SITE_LOCALE = 'pt_BR';
+export const SITE_LOCALE = SITE_LANGUAGE.replace('-', '_');
 
 export const AUTHOR_NAME = SITE_NAME;
 export const AUTHOR_JOB_TITLE =
