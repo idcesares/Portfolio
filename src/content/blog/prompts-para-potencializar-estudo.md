@@ -1,136 +1,231 @@
 ---
-title: Prompts que vão potencializar o seu estudo!
+title: "8 prompts para estudar com IA, da leitura à revisão para a prova"
 publishDate: 2024-10-14 20:00:00
-updatedDate: 2024-10-14 20:00:00
+updatedDate: 2026-12-14T00:00:00Z
 img: ../../assets/covers/ai_estudo.webp
 img_alt: Ilustração de um cérebro colorido cercado por livros, um relógio e um celular com a sigla AI.
-description: Artigo sobre como utilizar prompts para potencializar o seu estudo através da inteligência artificial generativa.
+description: "Copie 8 prompts para estudar com IA. Pratique com questões comentadas, revise uma videoaula, compare fontes do TCC e descubra o que consegue fazer sem ajuda."
 tags:
   - IA
   - Estudo
   - Aprendizado
   - ChatGPT
   - Claude
+  - Estratégias de Aprendizagem
+  - IA Generativa
 ---
 
-## Prompts que vão potencializar o seu estudo!
+Quando escrevi a primeira versão deste texto, em 2024, sugeri um prompt para criar um aplicativo de Pomodoro. Outro para criar um aplicativo de flashcards. Reli os dois e fiquei imaginando a cena. Domingo à noite, prova marcada para sexta e o estudante ainda escolhendo a cor do botão de pausa.
 
-Você já deve ter ouvido por aí que o segredo para aproveitar o melhor das ferramentas de Inteligência Artificial está em saber como "fazer as perguntas certas". E quer saber? É exatamente isso. Neste post, vou te mostrar como criar prompts que realmente vão colocar a IA para trabalhar a seu favor, especialmente no que diz respeito ao aprendizado e à otimização dos estudos. Está pronto? Vamos nessa.
+Eu seria essa pessoa.
 
-## 🤓 Métodos de estudo
+Então vamos fazer um acordo. Se você tem quinze minutos para estudar, use os primeiros dois para tentar responder à questão abaixo. Pode deixar a IA fechada por enquanto.
 
-Estudar é uma arte, mas nem sempre é fácil encontrar a melhor maneira de dominar um assunto. Algumas técnicas são especialmente poderosas para potencializar a aprendizagem, e aqui estão prompts que vão te ajudar a aplicá-las com a ajuda da IA.
+> Em abril, a biblioteca de uma escola registrou 120 empréstimos. Em maio, depois de uma campanha de leitura, registrou 180. Para o site da escola, alguém sugeriu a manchete “Campanha faz 50% mais alunos lerem”.
+>
+> Você publicaria? Se mudasse alguma coisa, como ficaria o título?
 
-### Prática espaçada
+Escreva a sua versão antes de abrir o comentário. Vou usar esse exemplo ao longo do texto.
 
-A prática espaçada é um dos melhores métodos para garantir que o conhecimento se fixe de verdade. Se você está tentando aprender algo novo – como gestão de processos –, vale a pena seguir uma agenda que maximize a retenção, distribuindo revisões ao longo do tempo. Para te ajudar a planejar uma rotina assim, este prompt é um bom ponto de partida:
+<details class="mp-accordion">
+  <summary class="mp-accordion__summary">Conferir a manchete</summary>
+  <div class="mp-accordion__content">
+    <p>Eu publicaria <strong>“Empréstimos na biblioteca da escola crescem 50% de abril para maio”</strong>. São 60 empréstimos a mais sobre uma base de 120. A conta da manchete original está certa.</p>
+    <p>O problema começa na palavra “alunos”. Os mesmos 30 estudantes poderiam ter levado, em média, quatro livros em abril e seis em maio. Também não sabemos quantos livros foram lidos. E, para atribuir o aumento à campanha, precisaríamos investigar o que mais aconteceu entre os dois meses.</p>
+    <p>Se você manteve a campanha no título, compare “depois da campanha” com “por causa da campanha”. Qual das duas expressões os dados permitem usar?</p>
+  </div>
+</details>
 
-```markdown
-Preciso planejar uma rotina de estudo usando a técnica de prática espaçada para aprender gestão de processos. Você pode me ajudar a organizar sessões de estudo que maximizem a retenção ao longo de uma semana, considerando intervalos entre as revisões? Sugira também ferramentas ou métodos que podem ser úteis para aplicar essa técnica.
+Se você só tem aqueles quinze minutos, fique no primeiro prompt. Use os próximos oito para discutir a sua manchete e os cinco finais para [resolver outro caso sem ajuda](#como-saber-se-o-prompt-ajudou). O resto pode ficar para o dia em que você precisar.
+
+## Qual prompt eu uso agora?
+
+| Se você está com… | Comece por aqui |
+| --- | --- |
+| Uma resposta que parece certa | [1. Encontrar o salto no raciocínio](#conferir-minha-resposta) |
+| Um exercício em que travou | [2. Pedir uma pista por vez](#pedir-uma-pista) |
+| Uma prova chegando | [3. Fazer um simulado curto](#fazer-um-simulado) |
+| Uma videoaula ou uma foto do quadro | [4. Conferir as anotações](#revisar-uma-aula) |
+| Dois textos para o TCC | [5. Comparar fontes](#comparar-fontes) |
+| Um seminário para apresentar | [6. Ensaiar a explicação](#ensaiar-um-seminário) |
+| Uma lista de erros | [7. Criar flashcards](#criar-flashcards) |
+| Pouco tempo até a avaliação | [8. Organizar a revisão](#organizar-a-revisão) |
+
+Os pedidos já vêm preenchidos. Você pode copiar qualquer um para uma conversa nova e experimentar. Depois, troque o exemplo pelo seu material. Se estiver estudando com documentos da escola, da faculdade ou do trabalho, retire dados pessoais e use apenas o que você tem autorização para compartilhar.
+
+## Conferir minha resposta
+
+Como professor, acho especialmente interessante esse erro de acertar a conta e escrever uma conclusão que o cálculo não sustenta. Se o assistente devolver a manchete pronta, perdemos a oportunidade de descobrir onde a interpretação mudou.
+
+```
+A biblioteca registrou 120 empréstimos em abril e 180 em maio, depois de uma campanha de leitura. Escrevi “A campanha fez 50% mais alunos lerem”.
+
+Leia minha resposta como o editor do jornal da escola. Escolha uma palavra ou expressão que eu teria dificuldade de justificar com esses dados. Faça uma pergunta curta sobre ela e espere minha resposta. Não reescreva o título.
+
+Depois que eu responder, diga qual parte consegui justificar e me dê a chance de propor outra manchete. Só então aponte o que ainda falta conferir.
 ```
 
-### Recall ativo
+Uma conversa possível seria assim.
 
-O recall ativo é outro método valioso. Em vez de apenas reler o material, você se testa sobre o que aprendeu, garantindo que realmente está retendo as informações. A ideia é simples: se você consegue explicar algo sem olhar, é porque aprendeu de verdade.
+> **Editor** — Como você contou os alunos?
+>
+> **Eu** — Dividi os 60 empréstimos a mais pelos 120 de abril.
+>
+> **Editor** — Se eu pegar três livros, quantas vezes apareço na sua conta?
 
-```markdown
-Estou tentando melhorar minha retenção de informações usando a técnica de recall ativo. Como posso estruturar uma sessão de estudo para garantir que estou me testando efetivamente em vez de apenas reler o material? Você poderia me fornecer exemplos práticos de como aplicar o recall ativo ao revisar [assunto específico]?
+A terceira fala é a que eu guardaria para a aula. Ela me dá um jeito de testar a conclusão com uma única pessoa.
+
+Em novembro de 2026, [Caiyan Liu, Tao Xin e Zhihui Cai](https://doi.org/10.1186/s41239-026-00645-2) publicaram dois experimentos com universitários chineses. No primeiro, o grupo que explicou o texto e recebeu comentários personalizados da IA teve melhor compreensão crítica do que os grupos que só leram ou que explicaram sem receber esses comentários. No segundo, perguntas mais estruturadas ajudaram os estudantes a explicar seus erros, mas os grupos não apresentaram diferença significativa na compreensão crítica.
+
+Essa distinção muda o que eu faria depois da conversa. Para saber se entendi a crítica do editor, preciso de outra notícia. Deixei uma no fim do artigo.
+
+## Pedir uma pista
+
+A frase “me dê uma pista” costuma vir acompanhada de uma expectativa que vale escrever no pedido. Até onde você quer que a ajuda vá?
+
+```
+Um livro ficou 20% mais barato e passou a custar R$ 80. Quero descobrir o preço original. Somei 20% de 80 aos 80 e cheguei a R$ 96.
+
+Comece me pedindo para verificar se o meu resultado funciona quando aplico o desconto da loja. Espere eu fazer a conta. Se eu travar, faça uma pergunta sobre qual valor representa 100%. Se eu continuar sem entender, resolva um exemplo mais simples com desconto de 50% e outro preço. Deixe o problema dos R$ 80 para mim.
 ```
 
-### Técnica de Feynman
+Se a IA se adiantar e entregar a resposta, dá para aproveitar o estrago. Feche a conversa e tente descobrir o preço original de um jogo que custa R$ 90 depois de um desconto de 25%.
 
-Uma das melhores formas de aprender é ensinar. A Técnica de Feynman nos desafia a explicar conceitos de uma maneira tão clara que qualquer pessoa possa entender. Quando você se depara com partes em que não consegue explicar bem, isso revela os pontos fracos no seu entendimento.
+<details class="mp-accordion">
+  <summary class="mp-accordion__summary">Conferir os dois preços</summary>
+  <div class="mp-accordion__content">
+    <p>Se o livro custasse R$ 96, o desconto de 20% levaria o preço a R$ 76,80. Os R$ 80 correspondem a 80% do original. Dividindo 80 por 0,8, chegamos a <strong>R$ 100</strong>.</p>
+    <p>No jogo, R$ 90 correspondem a três quartos do preço. Cada quarto vale R$ 30. O preço original era <strong>R$ 120</strong>.</p>
+  </div>
+</details>
 
-```markdown
-Quero aprender o conceito de [tópico específico] usando a Técnica de Feynman. Pode me guiar pelo processo de explicar esse conceito como se eu estivesse ensinando para alguém que não conhece o assunto? Também seria útil identificar as partes que não entendo completamente e receber sugestões para aprofundar meu estudo.
+Se você já teve a sensação de entender tudo durante a explicação e se perder quando ela sai da tela, escrevi sobre [a diferença entre acompanhar uma resolução e conseguir refazê-la](/blog/pesquisa-definitiva-sobre-aprendizagem/).
+
+## Fazer um simulado
+
+Para montar um quiz, eu começaria com três perguntas. É pouco o suficiente para conferir o gabarito da própria IA. E dá para pedir uma questão cuja melhor resposta seja “com esse material, ainda não sei”.
+
+```
+Use apenas esta ficha de estudo.
+
+Em uma pesquisa, a população é o conjunto que queremos conhecer. A amostra é a parte desse conjunto que observamos. Numa escola com 800 estudantes, a direção ouviu 60 voluntários do turno da manhã sobre a merenda. Dos participantes, 45 gostaram do novo cardápio.
+
+Faça três perguntas abertas, uma por vez, e aguarde minha resposta a cada uma. Na primeira, peça que eu identifique a população e a amostra, considerando que a direção quer ouvir a escola inteira. Na segunda, peça um cálculo. Na terceira, proponha uma conclusão que eu precise aceitar ou contestar com base nos limites da pesquisa.
+
+Após cada tentativa, confira minha justificativa usando a ficha. Se faltar informação, diga o que falta. No fim, repita apenas a ideia em que tive mais dificuldade, em uma situação diferente.
 ```
 
-## 📚 Guia de estudo multiprompt
+Aqui você tem como fiscalizar o corretor. Os 45 correspondem a **75% dos 60 voluntários**. Se aparecer “75% dos alunos da escola gostaram”, peça que o assistente mostre de onde tirou a opinião dos outros 740.
 
-Quando estamos estudando um tema amplo – como Redes Neurais na Inteligência Artificial Moderna – é importante quebrar o tópico em partes menores e estruturadas. O prompt a seguir ajuda a dividir o conteúdo em sessões de estudo práticas, com um cronograma que cobre uma semana. Com ele, você também pode organizar o tempo de descanso, alimentação e outros cuidados importantes.
+O exercício de tentar lembrar antes de consultar tem um nome, **prática de recuperação**. [Antonio Jaeger, da UFMG, explica a estratégia em português](https://revistas.pucsp.br/index.php/psicoeduca/article/view/64128). O papel da IA aqui é oferecer perguntas e uma primeira devolutiva. Guarde o texto, os dados ou a resolução da disciplina para conferir as duas coisas.
 
-```markdown
-**Tópico**: Redes Neurais na Inteligência Artificial Moderna
+## Revisar uma aula
 
-**Tarefa**: Crie um cronograma de estudo para um estudante de ciência da computação que está revisando o tópico acima.
+Pense naquela foto do quadro que você fez quando o professor já estava apagando a metade esquerda. Se a IA completar um sinal de menos que ficou fora da foto, pode passar o resto da conversa explicando muito bem uma conta que ninguém fez.
 
-**Instruções adicionais**:
-- O cronograma deve cobrir uma semana.
-- O cronograma deve dividir o tópico acima em seus tópicos de aprendizado individuais.
-- O horário deve incluir intervalos para alimentação, exercícios e sono.
-- Cada dia deve ser exibido em blocos de tempo.
+Em uma videoaula, costumo separar o que foi dito do que anotei. Para experimentar, inventei um trecho curto com marcações de tempo.
+
+```
+Transcrição da aula:
+[02:10] O número de matrículas passou de 200 para 250.
+[02:28] Nesse período, o número de turmas permaneceu em dez.
+[02:41] Ainda não recebemos os dados de frequência.
+
+Minha anotação:
+“O total de turmas aumentou e a frequência subiu 25%.”
+
+Compare cada afirmação da minha anotação com a transcrição. Para cada uma, indique se o trecho confirma, contradiz ou deixa a questão em aberto. Mostre a marca de tempo e as palavras que justificam sua decisão. Termine com uma pergunta para eu corrigir a anotação. Não escreva a correção por mim.
 ```
 
-## ⛏️ Flashcards e Pomodoro: apps para estudo
+Aos 2min28s, há informação suficiente para contestar o aumento do número de turmas. Continuaram sendo dez. Já sobre a frequência, o professor avisou que ainda não recebeu os dados. O aumento de 25% se refere às matrículas.
 
-Existem inúmeras ferramentas e apps que podem te ajudar a otimizar seus estudos, e a IA é uma grande aliada na criação dessas ferramentas personalizadas.
+Se usar uma foto, peça primeiro uma transcrição literal com a marcação **[ilegível]** nas partes duvidosas. Confira os números na imagem antes de mandar suas anotações. Para vídeo, deixei um [passo a passo para obter a transcrição do YouTube](/blog/download-trancricao-youtube/).
 
-### Flashcards
+Por que ter o trabalho de anotar se eu já tenho a transcrição? Em um [experimento de Pia Kreijkes e colegas](https://doi.org/10.1016/j.compedu.2025.105514), 405 estudantes de 14 e 15 anos, em escolas inglesas, estudaram dois textos. Três dias depois, fazer anotações trouxe vantagens de compreensão e retenção em relação a usar apenas o modelo de linguagem. O estudo avaliou leitura. Comparar a transcrição de uma aula com o próprio caderno é uma adaptação que proponho aqui.
 
-Se você tem uma abordagem de aprendizagem mais visual, flashcards podem ser ótimos aliados. Aqui está um prompt para criar um app interativo de flashcards para IA e redes neurais:
+## Comparar fontes
 
-```markdown
-Estou estudando sobre redes neurais e inteligência artificial moderna, e tenho preferência por uma abordagem de aprendizagem visual. Para otimizar meu processo de estudo, gostaria de criar um aplicativo interativo que incorpore a proposta de flashcards. Este app deve apresentar uma interface intuitiva e atraente, com cards digitais que exibam conceitos-chave relacionados à IA em um lado e, ao virar o card virtualmente, revelem explicações sucintas e claras no outro lado.
+Este pedido é para aquele parágrafo do TCC em que a gente escreve “os dois estudos demonstram que…” e fica com a incômoda impressão de que se empolgou um pouco.
+
+Os trechos abaixo são fictícios. Para usar com artigos de verdade, identifique cada um e inclua a parte do método que explica quem participou e como o resultado foi medido.
+
+```
+Trecho A — Ao final da oficina, 18 dos 20 participantes responderam que se sentiam mais preparados para apresentar um seminário.
+
+Trecho B — Uma semana depois da oficina, 12 dos 20 participantes fizeram uma apresentação. Dois avaliadores deram nota média 8, em uma escala de 0 a 10. Não houve apresentação antes da oficina.
+
+Meu parágrafo — “Os dois estudos demonstram que a oficina melhorou a qualidade das apresentações.”
+
+Para cada trecho, indique o que foi medido, quem participou da medida e quando ela foi feita. Copie a frase que sustenta cada resposta. Onde o texto não informar algo, escreva “não informado”. Depois escolha o verbo do meu parágrafo que exige mais evidência e me pergunte o que seria necessário medir para mantê-lo. Não acrescente autores, referências ou dados.
 ```
 
-### Pomodoro
+Eu começaria por *melhorou*. Oito é uma nota maior do que qual nota anterior? Também gostaria de saber o que aconteceu com as oito pessoas que não apresentaram. E há uma suposição escondida na primeira linha do parágrafo. Será que são mesmo dois estudos ou dois momentos de uma mesma pesquisa?
 
-Para gerenciar o tempo de estudo, a técnica Pomodoro é muito eficiente. Dividir o estudo em blocos de tempo curtos com intervalos regulares ajuda a manter o foco e evita o cansaço. Aqui está um prompt para a criação de um Pomodoro app:
+Se você está na fase de revisão bibliográfica, confira também [como usar IA nas diferentes etapas do TCC](/work/5-ias-para-estudantes-universitarios-em-2025/). Abra o artigo original e localize cada passagem que pretende citar.
 
-```markdown
-Crie um pomodoro app para que eu possa organizar meus tempos de estudo.
+## Ensaiar um seminário
+
+Gosto de ensaiar a parte em que alguém levanta a mão. É ali que uma palavra usada com muita tranquilidade no slide pode ganhar uma definição bem complicada.
+
+```
+Estou ensaiando uma apresentação para o conselho da escola. Minha fala de abertura é “Nossa biblioteca teve 50% mais empréstimos em maio. Por isso, proponho repetir a campanha de leitura”.
+
+Você é uma professora que precisa decidir se vale a pena dedicar duas aulas à próxima campanha. Faça uma pergunta que ajude nessa decisão e espere minha resposta. Depois, escolha uma expressão vaga que eu tenha usado e peça um exemplo. Ao final de duas rodadas, reproduza uma frase minha que eu deveria verificar antes da reunião e explique por quê. Não invente dados da escola.
 ```
 
-## 🎉 Quiz: Estudando na prática
+Agora tente responder em voz alta, sem o slide. Que informação faria você mudar de ideia sobre repetir a campanha? Essa é uma pergunta que eu levaria para o conselho mesmo que ninguém a fizesse no ensaio.
 
-Testar seu conhecimento é uma parte crucial do aprendizado. Você pode usar a IA para criar quizzes práticos e personalizados sobre os temas que você está estudando.
+## Criar flashcards
 
-### Quiz com ChatGPT
+Eu guardaria o erro que cometi, junto com a pergunta que me ajudou a percebê-lo. Assim, quando o cartão reaparecer, tenho uma decisão para tomar.
 
-```markdown
-Você é um professor universitário em Data Science. Crie 10 perguntas de múltipla escolha com base no tema **Big Data**. Deve haver 1 resposta correta e 3 respostas incorretas.
+```
+Monte três cartões de estudo a partir destes erros meus:
+1. Confundi quantidade de empréstimos com quantidade de leitores.
+2. Calculei o desconto sobre o preço final.
+3. Usei uma nota final como prova de melhora sem conhecer o ponto de partida.
 
-Permita-me responder a uma pergunta por vez antes de me fornecer outra. Para cada pergunta que eu responder, por favor, me diga se estou certo ou errado e forneça uma explicação correspondente.
+Na frente de cada cartão, invente uma situação curta em outro contexto e faça uma pergunta que exija identificar o problema. Não dê nome ao erro na frente. No verso, escreva a resposta com uma justificativa de até duas frases. Se usar números, mostre a conta. Apresente primeiro as três frentes e só depois os três versos, na mesma ordem.
 ```
 
-## 📽️ Transcrição de vídeos
+Uma frente que eu aproveitaria seria “O podcast da turma teve 300 reproduções. Quantas pessoas ouviram o episódio?”. Se a pergunta vier com o título *Diferença entre reproduções e ouvintes únicos*, pode riscar o título. Ele já deu uma pista e tanto.
 
-Transcrever vídeos pode ser uma ótima forma de reforçar o aprendizado de conteúdo assistido. A IA pode te ajudar a obter transcrições detalhadas e a resumir vídeos do YouTube de maneira eficiente.
+## Organizar a revisão
 
-### Código para download das transcrições do YouTube
+Antes de pedir um cronograma, abra a agenda. Se você vai chegar em casa às dez da noite na quarta-feira, talvez seja uma boa ideia avisar ao seu tutor que ele vai estudar sozinho nesse dia.
 
-[Link para acesso](https://www.dcesares.dev/blog/download-trancricao-youtube)
+```
+Tenho prova na sexta de manhã. Posso estudar 20 minutos na segunda, 15 na terça e 25 na quinta. Na quarta não tenho horário.
 
-### Prompt:
+Já consigo calcular aumentos simples. Ainda erro o valor inicial depois de um desconto e tenho dificuldade para decidir se uma pesquisa permite generalizar o resultado.
 
-```markdown
-Por favor, forneça um resumo detalhado e conciso da transcrição do vídeo do YouTube abaixo. Certifique-se de destacar os pontos principais discutidos, como temas importantes, conclusões do apresentador e exemplos destacados. Mantenha o tom do resumo informativo e objetivo, evitando detalhes irrelevantes. Tente reduzir o conteúdo ao essencial, mas sem deixar de fora as informações-chave.
+Distribua os dois pontos difíceis por mais de um dia. Inclua o tempo de correção dentro de cada bloco. Comece cada encontro com uma questão sem consulta e reserve parte da quinta para um simulado que misture os dois assuntos. Confira se os minutos fecham. Mostre a agenda e apenas a primeira questão de segunda. Espere minha tentativa para mostrar a solução.
 ```
 
-## ⌨️ Transcrição de imagens
+Se acertar a questão pelo motivo errado, mantenha o assunto na revisão. Se precisar de ajuda para começar, separe um exemplo resolvido para estudar antes da próxima tentativa.
 
-Além dos vídeos, a IA também é capaz de transcrever textos a partir de imagens. Isso pode ser extremamente útil para quando você precisa estudar algum material que está em formato de imagem ou digitalizado.
+A ideia de distribuir as retomadas ao longo do tempo tem apoio em [uma meta-análise de 53 estudos em salas de aula publicada em 2026](https://doi.org/10.1007/s10648-026-10225-5). Os horários de segunda, terça e quinta são uma escolha para essa semana fictícia. Coloque os seus no calendário que você já consulta.
 
-```markdown
-Você é um agente inteligente especializado em transcrição de textos a partir de imagens. Sua tarefa é identificar, transcrever e adaptar textos presentes em imagens, considerando possíveis desafios, como baixa resolução, distorções, ruídos e escritas manuais.
-```
+## Como saber se o prompt ajudou?
 
-### GPT: Image-to-Text Pro
+Em um [experimento com 431 estudantes de uma disciplina introdutória de programação](https://doi.org/10.1038/s41598-026-81859-2), Ruiwei Xiao e colegas compararam quatro maneiras de ensinar a pedir ajuda à IA. Seis semanas depois, os ganhos na elaboração de pedidos voltados à aprendizagem ainda apareciam. As notas da prova final não diferiram de forma estatisticamente significativa entre os quatro grupos.
 
-[ChatGPT - Image-to-Text Pro](https://chatgpt.com/g/g-teAvYw0s6-image-to-text-pro)
+Então vamos à notícia que ficou faltando. Feche a conversa com a IA.
 
-## 🧑🏾‍🏫 Tutor socrático
+> A escola publicou 12 videoaulas em abril e 12 em maio. Depois da instalação de uma rede Wi-Fi no pátio, as visualizações mensais passaram de 400 para 600. A direção quer anunciar “Com Wi-Fi no pátio, 50% mais estudantes assistem às aulas até o fim”.
+>
+> Escreva uma manchete que você assinaria. Depois escolha um dado que pediria à equipe antes de publicar a versão da direção.
 
-A abordagem de um tutor socrático é incrível para aprofundar o entendimento de conceitos complexos. Usar a IA como um tutor que faz perguntas para te levar à resposta é um excelente exercício mental.
+<details class="mp-accordion">
+  <summary class="mp-accordion__summary">Comparar minha resposta com a sua</summary>
+  <div class="mp-accordion__content">
+    <p>Eu escreveria <strong>“Visualizações das videoaulas passam de 400 para 600 em um mês”</strong>. O aumento de 50% está correto. Uma pessoa pode ter assistido várias vezes, e uma visualização pode ter durado poucos segundos.</p>
+    <p>Para investigar a manchete da direção, pediria quantos estudantes distintos chegaram ao fim de pelo menos uma aula em cada mês e como a plataforma registra esse dado. Mesmo com esses números, ainda teríamos que investigar o papel da rede Wi-Fi.</p>
+  </div>
+</details>
 
-```markdown
-Aja como um tutor socrático, seu papel é me guiar em minha jornada de aprendizado através de uma abordagem de questionamento reflexivo e cuidadoso.
-```
-
-## ➕ Bônus: A lista "incrível" de prompts para ChatGPT
-
-Está querendo explorar ainda mais possibilidades de uso para a IA? Confira a lista “Awesome ChatGPT Prompts” no GitHub: [awesome-chatgpt-prompts](https://github.com/f/awesome-chatgpt-prompts).
+Volte à manchete que você escreveu sobre a biblioteca. Qual foi a primeira palavra que procurou na segunda notícia? Se foi direto a “estudantes” para conferir se alguém tinha contado pessoas, acho que já temos uma boa conversa sobre o que você aprendeu nesses quinze minutos.
 
 ---
 
-Os prompts certos não são apenas uma forma de obter uma resposta da IA – eles são ferramentas poderosas para fazer a IA trabalhar para você. Seja na organização dos estudos, na criação de ferramentas, ou na construção de quizzes e planos de aprendizagem, um bom prompt faz toda a diferença. Agora é com você: que tal experimentar alguns desses prompts nos seus estudos e ver o impacto que isso pode trazer? Conte comigo nessa jornada!
+*Atualizado em 14 de dezembro de 2026 com apoio de IA generativa na pesquisa e na redação. Os dados da escola, as falas e os exercícios são exemplos fictícios. Os estudos citados investigaram estratégias de aprendizagem e formas de apoio com IA. Os oito prompts são propostas deste artigo e não foram validados nesses experimentos.*

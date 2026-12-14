@@ -55,7 +55,7 @@ No Brasil, a [Resolução CNE/CP nº 1/2026](https://www.gov.br/mec/pt-br/cne/20
 
 Na prática, a IA ajuda mais nas etapas em que você ainda está pensando: mapear um tema, testar um argumento, revisar a clareza de um parágrafo que você já escreveu. Qualquer referência que ela sugerir precisa ser aberta no original, para ver se o artigo existe, se os autores, o ano e o DOI batem e, principalmente, se ele sustenta mesmo a afirmação.
 
-Vale guardar os prompts relevantes, as respostas que influenciaram o trabalho e o que você revisou a partir delas. Esse registro facilita a declaração de uso e ajuda numa conversa com a banca. Escrevi mais sobre como montar esses pedidos em [Prompts que vão potencializar o seu estudo](/blog/prompts-para-potencializar-estudo/).
+Vale guardar os prompts relevantes, as respostas que influenciaram o trabalho e o que você revisou a partir delas. Esse registro facilita a declaração de uso e ajuda numa conversa com a banca. Escrevi mais sobre como montar esses pedidos em [8 prompts para estudar com IA, da leitura à revisão para a prova](/blog/prompts-para-potencializar-estudo/).
 
 Um cuidado à parte são os dados da pesquisa. Entrevistas, dados de participantes e documentos de terceiros não devem ir para uma ferramenta antes de você consultar as regras da instituição e, quando for o caso, as orientações do comitê de ética. O [guia da UNESCO sobre IA generativa na educação e na pesquisa](https://www.unesco.org/pt/articles/guia-para-ia-generativa-na-educacao-e-na-pesquisa) traz orientações complementares.
 
