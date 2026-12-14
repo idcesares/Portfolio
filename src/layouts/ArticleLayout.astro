@@ -10,7 +10,7 @@ import ContactCTA from '../components/ContactCTA.astro';
 import ContentDateMeta from '../components/ContentDateMeta.astro';
 import ContentImage from '../components/ContentImage.astro';
 import Icon from '../components/Icon.astro';
-import { AUTHOR_PROFILE_PATH } from '../utils/seo';
+import { AUTHOR_NAME, AUTHOR_PROFILE_PATH } from '../utils/seo';
 import { getArticleSocialImage } from '../utils/social-image';
 
 interface Props {
@@ -57,6 +57,7 @@ const article = {
 			<h1 class="type-display">{data.title}</h1>
 			<p class="mp-text type-body-lg" data-tone="muted" data-measure>{data.description}</p>
 			<div class="mp-cluster type-small article__meta" data-gap="4">
+				<a class="mp-link" rel="author" href={AUTHOR_PROFILE_PATH}>{AUTHOR_NAME}</a>
 				<ContentDateMeta publishDate={data.publishDate} updatedDate={data.updatedDate} />
 				{minutesRead && (
 					<p class="mp-cluster" data-gap="1"><Icon icon="book-open" size="sm" /> {minutesRead}</p>

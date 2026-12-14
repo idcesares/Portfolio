@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { devProjects, statusLabels } from '../data/dev-projects';
-import { AUTHOR_EMAIL, SITE_DESCRIPTION, SOCIAL_LINKS } from '../utils/seo';
+import { AUTHOR_EMAIL, SITE_DESCRIPTION, SOCIAL_LINKS, USAGE_TERMS } from '../utils/seo';
 
 export const prerender = true;
 
@@ -15,47 +15,10 @@ export const GET: APIRoute = async ({ site }) => {
     (a, b) => b.data.updatedDate.valueOf() - a.data.updatedDate.valueOf()
   );
 
-  const generatedDate = new Date().toLocaleDateString('pt-BR', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  });
-
-  const contentTree = `\`\`\`
-${baseUrl.replace('https://', '')}/
-├── / (Home)
-│   ├── Apresentação profissional
-│   ├── Projetos em código em destaque e últimos 4 trabalhos
-│   ├── Posts recentes do blog (últimos 4)
-│   └── Skills e competências
-├── /work/ (Portfolio de Trabalhos, ${work.length} itens)
-│   ├── filtros por tags, busca e ordenação client-side
-${work.slice(0, 4).map((w) => `│   ├── /work/${w.id}/`).join('\n')}
-├── /blog/ (Artigos e Conteúdo, ${posts.length} itens)
-│   ├── filtros por tags, busca e ordenação client-side
-${posts.slice(0, 4).map((p) => `│   ├── /blog/${p.id}/`).join('\n')}
-├── /dev/ (Projetos de Desenvolvimento)
-│   ├── /dev/ como vitrine de software autoral
-│   ├── projetos em destaque e cards secundários
-│   └── tecnologias e stack utilizados
-├── /about/ (Sobre)
-│   ├── Perfil profissional detalhado
-│   ├── Experiência e realizações
-│   ├── Áreas de especialização
-│   └── Visão e objetivos
-├── /contact/ (Contato)
-│   ├── Canal principal por email
-│   ├── Tipos de conversa e colaboração
-│   ├── Guia para uma boa primeira mensagem
-│   └── Links profissionais e sociais
-├── /deals/ (Ofertas e Códigos)
-│   ├── Convites exclusivos para plataformas de IA
-│   └── Códigos de desconto para ferramentas
-├── /search-data.json (API)
-│   └── Dados estruturados para busca
-└── /rss.xml (Feed RSS)
-    └── Artigos do blog em formato RSS
-\`\`\``;
+  const themes = await getCollection('themes');
+  const publications = [...posts, ...work].sort(
+    (a, b) => b.data.updatedDate.valueOf() - a.data.updatedDate.valueOf()
+  );
 
   const body = `# llms-full.txt — Isaac D'Césares Portfolio
 
@@ -65,11 +28,15 @@ ${posts.slice(0, 4).map((p) => `│   ├── /blog/${p.id}/`).join('\n')}
 
 ---
 
-## Mapa de Conteúdo Expandido
+## Fontes
+- [Perfil de Isaac D'Césares](${baseUrl}/about/)
+- [Tech Signal](${baseUrl}/tech-signal/)
+${themes.map(({ id, data }) => `- [${data.title}](${baseUrl}/temas/${id}/): ${data.description}`).join('\n')}
 
-${contentTree}
-
----
+## Publicações
+${publications.map(({ collection, id, data }) =>
+  `- [${data.title}](${baseUrl}/${collection}/${id}/) (${data.updatedDate.toISOString().slice(0, 10)}): ${data.description}`
+).join('\n')}
 
 ## Projetos em código
 ${devProjects.map(project => `- [${project.title}](${baseUrl}/dev/#project-${project.id}): ${project.description} Estado: ${statusLabels[project.status]}.`).join('\n')}
@@ -92,10 +59,10 @@ ${devProjects.map(project => `- [${project.title}](${baseUrl}/dev/#project-${pro
 **R:** Use a página /contact/ ou envie email para ${AUTHOR_EMAIL}. LinkedIn e GitHub também são canais oficiais.
 
 **P: O conteúdo do site pode ser usado comercialmente?**
-**R:** Código sob MIT License. Conteúdo educacional de uso livre com atribuição. Consulte o arquivo LICENSE do repositório para detalhes completos.
+**R:** ${USAGE_TERMS}
 
 **P: O site oferece APIs ou dados estruturados?**
-**R:** Sim: endpoint /search-data.json com dados estruturados para busca, RSS feed em /rss.xml, sitemap XML para indexação e dados estruturados (schema.org) em todas as páginas.
+**R:** Sim: endpoint /search-data.json com dados estruturados para busca, RSS feed em /rss.xml, sitemap XML para indexação e dados estruturados (schema.org) nas páginas de perfil e publicações.
 
 **P: Existe uma seção dedicada a projetos de desenvolvimento?**
 **R:** Sim. A rota /dev apresenta projetos autorais de software, incluindo o próprio dcesares.dev e o sistema de design Membrane Palette.
@@ -141,51 +108,8 @@ ${devProjects.map(project => `- [${project.title}](${baseUrl}/dev/#project-${pro
 
 ---
 
-## Exemplos de Tarefas e Prompts
-
-### Para Resumo de Conteúdo
-\`\`\`
-"Resuma os principais pontos do artigo mais recente de Isaac D'Césares sobre IA na educação"
-\`\`\`
-
-### Para Análise Profissional
-\`\`\`
-"Baseado no portfolio de Isaac D'Césares, liste suas principais competências em tecnologia educacional"
-\`\`\`
-
-### Para Recomendações Educacionais
-\`\`\`
-"Com base na experiência de Isaac, quais são as melhores práticas para implementar IA em ambientes educacionais?"
-\`\`\`
-
----
-
-## Políticas Completas de Uso por IA
-
-### Licenciamento e Direitos
-- **Código fonte**: Licenciado sob MIT License, uso, modificação e distribuição livres
-- **Conteúdo educacional**: Uso livre com atribuição
-- **Imagens e mídia**: Direitos reservados, contato necessário para uso comercial
-- **Dados pessoais**: Uso respeitoso conforme LGPD, sem coleta desnecessária
-
-### Atribuição Obrigatória
-- **Autor**: Isaac D'Césares
-- **Fonte**: ${baseUrl.replace('https://', '')}
-- **URL específica**: Referenciar a página exata quando possível
-
-### Usos Permitidos
-- Resumo e análise de conteúdo educacional
-- Geração de insights sobre tecnologia educacional
-- Resposta a perguntas sobre formação e experiência
-- Criação de conteúdo derivado com atribuição
-- Uso em pesquisa acadêmica e educacional
-
-### Usos Não Permitidos
-- Personificação ou falsificação de identidade
-- Uso para desinformação ou conteúdo prejudicial
-- Violação de direitos autorais sem atribuição
-- Uso comercial direto sem permissão explícita
-- Modificação de citações ou contexto de forma enganosa
+## Como citar
+Indique Isaac D'Césares, o título, a URL da publicação e a data de acesso. As datas do catálogo indicam a última atualização de cada texto.
 
 ### Responsabilidade e Precisão
 - Conteúdo pode incluir colaboração com IA generativa, com revisão humana aplicada
@@ -213,7 +137,6 @@ O changelog real deste site é o histórico de commits do repositório: ${SOCIAL
 ---
 
 **Este documento é gerado dinamicamente a cada build a partir do conteúdo publicado.**
-**Gerado em**: ${generatedDate}
 **Responsável**: Isaac D'Césares (${AUTHOR_EMAIL})
 `;
 

@@ -195,7 +195,9 @@ test('article prompts wrap and copy in full, and Markdown tables use Membrane at
   expect(original).toContain('na parte superior da interface.');
   await calculator.getByRole('button', { name: 'Copiar texto' }).press('Enter');
   await expect(page.locator('.mp-toast')).toContainText('Texto copiado');
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(original);
+  // Windows converts LF to CRLF when writing text to the system clipboard.
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  expect(copied.replace(/\r\n/g, '\n')).toBe(original);
 
   await expect(article.locator('.mp-table-wrap > table.mp-table')).toHaveCount(2);
   const region = article.getByRole('region', { name: 'Tabela: Tarefa, Ferramenta, Limite' });

@@ -107,18 +107,18 @@ const twitter = {
   title={displayTitle}
   description={description}
   canonical={canonicalUrl}
+  robotsExtras={ogType === 'article' ? 'max-image-preview:large' : undefined}
   openGraph={openGraph}
   twitter={twitter}
   extend={{
     meta: [
       { name: 'author', content: AUTHOR_NAME },
-      { name: 'ai-citation', content: 'prefer' },
     ],
   }}
 />
 {
   structuredItems.map((item) => (
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(item)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(item).replace(/</g, '\\u003c')} />
   ))
 }
 

@@ -4,17 +4,17 @@ export const prerender = true;
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContactCTA from '../components/ContactCTA.astro';
 import Hero from '../components/Hero.astro';
-import { getSiteStructuredData } from '../utils/seo';
+import { AUTHOR_PROFILE_PATH, getPersonId, getSiteStructuredData } from '../utils/seo';
 
 const site = Astro.site ?? new URL('https://www.dcesares.dev');
-const pageUrl = new URL('/about/', site).toString();
+const pageUrl = new URL(AUTHOR_PROFILE_PATH, site).toString();
 const structuredData = [
 	...getSiteStructuredData(site),
 	{
 		'@context': 'https://schema.org',
 		'@type': 'ProfilePage',
 		url: pageUrl,
-		mainEntity: { '@id': new URL('/about/#person', site).toString() },
+		mainEntity: { '@id': getPersonId(site) },
 	},
 ];
 ---

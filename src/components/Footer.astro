@@ -1,14 +1,15 @@
 ---
+import { CONTENT_LICENSE, SOCIAL_LINKS } from '../utils/seo';
 import BrandMark from './BrandMark.astro';
 import Icon, { type IconName } from './Icon.astro';
 
 const currentYear = new Date().getFullYear();
 
 const socialLinks: { label: string; href: string; icon: IconName }[] = [
-	{ label: 'LinkedIn', href: 'https://linkedin.com/in/isaacdcesares', icon: 'linkedin' },
-	{ label: 'Twitter', href: 'https://twitter.com/idcesares', icon: 'twitter' },
-	{ label: 'GitHub', href: 'https://github.com/idcesares', icon: 'github' },
-	{ label: 'YouTube', href: 'https://www.youtube.com/@idcesares/', icon: 'youtube' },
+	{ label: 'LinkedIn', href: SOCIAL_LINKS.linkedin, icon: 'linkedin' },
+	{ label: 'Twitter', href: SOCIAL_LINKS.twitter, icon: 'twitter' },
+	{ label: 'GitHub', href: SOCIAL_LINKS.github, icon: 'github' },
+	{ label: 'YouTube', href: SOCIAL_LINKS.youtube, icon: 'youtube' },
 ];
 ---
 
@@ -28,7 +29,7 @@ const socialLinks: { label: string; href: string; icon: IconName }[] = [
 								data-icon-only
 								href={href}
 								target="_blank"
-								rel="noopener"
+								rel="me noopener"
 								aria-label={label}
 							>
 								<Icon icon={icon} />
@@ -41,7 +42,7 @@ const socialLinks: { label: string; href: string; icon: IconName }[] = [
 		<hr class="mp-divider" data-variant="full" />
 		<div class="mp-cluster type-small site-footer__meta" data-justify="between" data-gap="4">
 			<p>
-				&copy; {currentYear} Isaac D'Césares. Feito em <a class="mp-link" data-variant="quiet" href="https://astro.build/">Astro</a>
+				&copy; {currentYear} Isaac D'Césares. <a class="mp-link" data-variant="quiet" rel="license" href={CONTENT_LICENSE}>CC BY-NC 4.0</a>. Feito em <a class="mp-link" data-variant="quiet" href="https://astro.build/">Astro</a>
 				com <a class="mp-link" data-variant="quiet" href="https://membrane-palette.dcesares.dev">The Membrane Palette</a>.
 			</p>
 			<ul class="mp-cluster site-footer__links" data-gap="4">
