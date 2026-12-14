@@ -41,4 +41,4 @@ Para tornar a experiência mais interativa, foram utilizadas dinâmicas de quiz 
 
 A live mostrou como a educação digital pode ser eficaz ao incorporar inteligências artificiais, técnicas inovadoras de estudo e métodos interativos. O foco foi capacitar os estudantes a aprenderem de forma fluida e adaptável, preparando-os para as demandas de um mundo cada vez mais digital. Desde o primeiro dia de aula, os estudantes foram incentivados a desbloquear habilidades e ampliar suas perspectivas profissionais, utilizando a tecnologia como uma aliada no processo de aprendizado.
 
-<a href="/blog/prompts-para-potencializar-estudo">Acesse aqui os recursos e materiais complementares da live</a>
+<a href="/blog/prompts-para-potencializar-estudo/">Acesse aqui os recursos e materiais complementares da live</a>

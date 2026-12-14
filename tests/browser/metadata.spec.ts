@@ -46,3 +46,49 @@ test('the Person JSON-LD matches the role in PROFILE.md and does not claim a fin
   await expect(page.locator('head > meta[name="description"]')).not.toHaveAttribute('content', /construtor/);
 });
 
+
+for (const [path, type] of [
+  ['/blog/base64-encoder-decoder/', 'BlogPosting'],
+  ['/work/papert-mindstorms-construcionismo-aprendizagem-criativa/', 'CreativeWork'],
+]) {
+  test(`${type} identifies the visible author and license`, async ({ page }) => {
+    await page.goto(path);
+    const entry = await page.locator('head script[type="application/ld+json"]').evaluateAll(
+      (scripts, type) => scripts.map((script) => JSON.parse(script.textContent!)).find((node) => node['@type'] === type),
+      type,
+    );
+    const byline = page.locator('main a[rel~="author"]');
+    await expect(byline).toBeVisible();
+    await expect(byline).toHaveText(entry.author.name);
+    await expect(byline).toHaveAttribute('href', '/about/');
+    expect(entry.author.url).toBe(new URL('/about/', entry.url).href);
+    expect(entry.author['@id']).toBe(entry.author.url + '#person');
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', entry.url);
+    await expect(page.locator('footer a[rel~="license"]')).toHaveAttribute('href', entry.license);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /max-image-preview:large/);
+  });
+}
+
+test('profile links and the machine-readable identity agree', async ({ page }) => {
+  await page.goto('/about/');
+  const nodes = await page.locator('head script[type="application/ld+json"]').evaluateAll(
+    (scripts) => scripts.map((script) => JSON.parse(script.textContent!)),
+  );
+  const person = nodes.find((node) => node['@type'] === 'Person');
+  const profile = nodes.find((node) => node['@type'] === 'ProfilePage');
+  expect(profile.mainEntity['@id']).toBe(person['@id']);
+  expect(profile.url).toBe(person.url);
+  const links = await page.locator('footer a[rel~="me"]').evaluateAll((anchors) => anchors.map((a) => a.getAttribute('href')));
+  expect(links.sort()).toEqual(person.sameAs.sort());
+});
+
+test('both AI guides respect the content license', async ({ request }) => {
+  for (const path of ['/llms.txt', '/llms-full.txt']) {
+    const response = await request.get(path);
+    expect(response.ok()).toBe(true);
+    const body = await response.text();
+    expect(body).toContain('https://creativecommons.org/licenses/by-nc/4.0/');
+    expect(body).not.toContain('Uso comercial: Permitido');
+    if (path === '/llms-full.txt') expect(body).toContain('/blog/base64-encoder-decoder/');
+  }
+});

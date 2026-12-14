@@ -140,6 +140,8 @@ Tipografia atual:
 
 ### SEO e distribuição
 
+Consulte a [auditoria de busca, respostas de IA e autoria](./docs/seo-geo.md) para validação e acompanhamento após o deploy.
+
 - meta tags e Open Graph via `astro-seo`;
 - JSON-LD via `src/utils/seo.ts`;
 - sitemap automático;
@@ -156,15 +158,13 @@ Portfolio/
 │   ├── content/              # Collections blog/ e work/
 │   ├── data/                 # Dados tipados para superfícies como /dev
 │   ├── layouts/              # Layouts base
-│   ├── pages/                # Rotas do site e endpoints
+│   ├── pages/                # Rotas, endpoints e guias llms.txt e llms-full.txt
 │   ├── styles/               # Tokens e CSS global
 │   ├── utils/                # Helpers de SEO, busca e utilidades
 │   └── content.config.ts     # Schema das collections
 ├── public/
 │   ├── assets/               # Imagens estáticas otimizadas
-│   ├── certificates/         # PDFs públicos
-│   ├── llms.txt              # Guia resumido para LLMs
-│   └── llms-full.txt         # Guia estendido para LLMs
+│   └── certificates/         # PDFs públicos
 ├── design-system/            # Membrane Palette
 ├── docker/                   # Documentação e scripts Docker
 ├── .github/workflows/        # CI
@@ -360,7 +360,7 @@ O deploy usa:
 
 ## Licença
 
-O código está sob a licença MIT. Consulte [`LICENSE`](./LICENSE).
+O código está sob a licença MIT. Textos, imagens e mídias autorais usam CC BY-NC 4.0. Consulte [`LICENSE`](./LICENSE).
 
 ## Contato
 

@@ -1,10 +1,10 @@
 ---
-title: Geração de imagem por IA em 2026 - Como escolher modelos e montar seu fluxo
+title: "Qual IA usar para criar e editar imagens? Um comparativo prático"
 publishDate: 2026-05-14 08:00:00
-updatedDate: 2026-09-08 00:00:00
+updatedDate: 2026-12-13 00:00:00
 img: ../../assets/covers/tool_ai_art.webp
 img_alt: Ilustração de uma mão robótica tocando formas luminosas em azul e rosa.
-description: Um mapa de ferramentas de imagem por tarefa, com fontes oficiais, critérios de comparação e um roteiro para escolher sem depender de rankings.
+description: "Compare ChatGPT, Gemini, Midjourney, Firefly, FLUX, Ideogram e Recraft para criar imagens com IA. Veja uma edição real e aprenda a testar as ferramentas."
 tags:
     - IA Generativa
     - Geração de Imagens
@@ -12,85 +12,127 @@ tags:
     - Design Visual
 ---
 
-> Revisão de setembro de 2026. Este mapa reúne opções e critérios de escolha. As capacidades citadas vêm da documentação dos fornecedores; não representam um benchmark próprio. Para estruturar o pedido, veja o [guia de prompts](/blog/guia-pratico-criar-imagens-ia/).
+Eu precisava encurtar uma manga.
 
-## Comece pelo trabalho que a imagem precisa fazer
+No [guia de criação de imagens com IA](/blog/guia-pratico-criar-imagens-ia/), propus uma atividade em que a turma vê primeiro duas mãos segurando uma laranja e depois a cena inteira de uma feira. A menina que aparece de manga curta na feira ganhou uma manga comprida quando a gente chegou perto da fruta.
 
-Uma capa de aula, uma fotografia de produto e um conjunto de ícones pedem coisas diferentes. Antes de abrir o gerador, defina o que precisa ficar certo: o texto em português? A identidade de uma pessoa? A geometria? A possibilidade de editar depois?
+Qual IA você usaria para resolver isso?
 
-Minha proposta é escolher a ferramenta por essa exigência. Uma imagem bonita que dá trabalho demais para corrigir pode sair cara — mesmo quando a geração é gratuita.
+Se você já tem a imagem aberta no ChatGPT ou no Gemini, eu começaria por ali. Só que, antes de aceitar o resultado, vale olhar para a mulher que está segurando a sacola. Ela vai ajudar a decidir se a ferramenta serviu para o trabalho.
 
-## Um mapa para começar
+## O que mudou quando pedi para corrigir a manga
 
-As opções abaixo são pontos de partida para teste. A documentação informa o que cada produto oferece; a adequação ao seu projeto depende do resultado com o seu material.
+<figure>
+  <img src="/assets/blog_imgs/feira-enquadramentos.webp" width="1774" height="887" loading="lazy" decoding="async" alt="Na ilustração original, a manga amarela chega ao punho da criança no detalhe à esquerda. Na cena aberta à direita, a menina usa uma camiseta de manga curta." />
+  <figcaption>Antes. Repare no punho da menina à esquerda e na sacola de pano à direita.</figcaption>
+</figure>
 
-| Tarefa | Opções para avaliar | O que conferir no teste |
-|---|---|---|
-| Criar e ajustar conversando | ChatGPT Images, Nano Banana 2 | Se a edição preserva o que você pediu para manter |
-| Explorar referências e direção visual | Midjourney | Composição, controle de referências e consistência entre versões |
-| Integrar geração ao software | FLUX, modelos de imagem do Google | API disponível, limites, latência e custo por saída aproveitável |
-| Produzir vetores e ilustrações editáveis | Recraft | Qualidade do SVG e trabalho necessário para finalizar |
-| Trabalhar dentro do fluxo Adobe | Firefly | Modelo selecionado, integração com edição e condições do plano |
-| Gerar imagens com o ecossistema Google | Imagen 4, Nano Banana 2 | Diferença entre geração, edição e recursos do produto usado |
+Usei o gerador de imagens da OpenAI com o arquivo original e o pedido abaixo. Fiz uma tentativa, sem marcar uma área de edição.
 
-### ChatGPT Images
+```
+No quadro da esquerda, substitua o tecido amarelo junto ao punho da criança pelo antebraço descoberto, como no quadro da direita. Preserve a posição dos dedos, a folha da laranja e a textura do guache. Mantenha o quadro da direita inteiro como está.
+```
 
-O anúncio de **ChatGPT Images 2.0**, de abril de 2026, destaca avanços em texto, suporte multilíngue e seguimento de instruções. É uma opção para avaliar quando o trabalho envolve conversar sobre a imagem e refiná-la. Isso não dispensa conferir palavras, números e detalhes antes de publicar. [Anúncio da OpenAI](https://openai.com/index/introducing-chatgpt-images-2-0/).
+<figure>
+  <img src="/assets/blog_imgs/feira-edicao.webp" width="1774" height="887" loading="lazy" decoding="async" alt="Na edição, o antebraço da menina aparece descoberto à esquerda. À direita, mudaram as dobras da sacola e a disposição das laranjas dentro dela." />
+  <figcaption>Depois. A manga saiu. Na sacola, dá para ver uma folha verde entre as frutas.</figcaption>
+</figure>
 
-### Midjourney
+Para a aula, eu usaria essa versão tranquilamente. A relação entre as duas imagens continua clara. Agora imagine que a atividade fosse de memória visual e a turma precisasse identificar **a única coisa que mudou**. Eu teria um problema com o gabarito.
 
-A documentação consultada apresenta **V8.2** como versão padrão desde julho de 2026. Para referências, o **Edit Model** permite trabalhar com até quatro imagens e substitui recursos antigos nesse fluxo. Tutoriais com `--cref` não devem ser transportados automaticamente entre versões. [Versões](https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version) e [Edit Model](https://docs.midjourney.com/hc/en-us/articles/48495453462797-Edit-Model).
+Se quiser conferir, abra o [original em PNG](/assets/blog_imgs/feira-original.png) e a [edição em PNG](/assets/blog_imgs/feira-edicao.png) em duas abas. Alterne entre elas com o mesmo nível de zoom. Olhe a sacola, depois o avental da feirante e, por fim, as pessoas ao fundo.
 
-### Imagen e Nano Banana
+Fiquei curioso com o tamanho dessa diferença. Comparei a metade direita dos dois arquivos, justamente a que pedi para manter intacta. Em **64,7% dos pixels** houve uma diferença superior a 10 em pelo menos um dos três canais de cor, numa escala de 0 a 255.
 
-São famílias diferentes. **Imagen 4** foi apresentado em maio de **2025**. **Nano Banana 2** corresponde ao **Gemini 3.1 Flash Image**, lançado em fevereiro de 2026; não é o Gemini 3 Pro Image. A distinção importa ao seguir um tutorial, escolher uma API ou comparar resultados. [Apresentação do Imagen 4](https://blog.google/innovation-and-ai/products/generative-media-models-io-2025/) e [Nano Banana 2 para desenvolvedores](https://blog.google/innovation-and-ai/technology/developers-tools/build-with-nano-banana-2/).
+Isso quer dizer que quase dois terços da cena mudaram de sentido? A sacola continua sendo uma sacola. Basta uma pincelada se deslocar um pouco para vários pixels entrarem na conta. Se a exigência era manter uma cópia exata do quadro da direita, o teste já deu a resposta.
 
-### FLUX
+Para esse caso, o caminho mais curto é abrir os dois arquivos como camadas, recortar o lado esquerdo da edição e colocá-lo sobre o original. Você já tem a metade direita que queria preservar.
 
-A Black Forest Labs oferece diferentes famílias e variantes. A linha **FLUX.2** inclui opções de geração e edição, enquanto o catálogo também apresenta **FLUX 3**. Para integração, registre a versão exata: dizer apenas “usei FLUX” não informa quais capacidades, requisitos ou termos se aplicam. Pesos disponíveis para download também não significam automaticamente uso comercial irrestrito. [FLUX.2](https://bfl.ai/models/flux-2) e [FLUX 3](https://bfl.ai/models/flux-3).
+## Qual ferramenta eu escolheria para cada tarefa?
 
-### Recraft
+A comparação abaixo parte dos recursos documentados em **13 de dezembro de 2026**. O teste da manga foi feito com uma ferramenta. As outras são sugestões de onde eu começaria a experimentar, com um critério para decidir se vale a pena continuar.
 
-A família **V4.1** inclui uma variante voltada à geração vetorial. É uma opção para avaliar em ícones, ilustrações e peças que precisam continuar editáveis. Na comparação, abra o arquivo no editor que você usa e confira se a estrutura serve ao trabalho. [Apresentação do Recraft V4.1](https://www.recraft.ai/blog/recraft-v4-1-more-beautiful-by-nature).
+| Preciso de… | Começaria por… | O que eu conferiria |
+| --- | --- | --- |
+| Uma ilustração para a aula de amanhã | ChatGPT ou Gemini | Consigo corrigir um detalhe sem refazer o slide? |
+| Uma série de capas com a mesma linguagem visual | Midjourney | As capas parecem da mesma coleção quando vistas juntas? |
+| Uma imagem que caiba num espaço já definido | Adobe Firefly | A área reservada para o título ficou livre? |
+| Uma placa escrita à mão dentro da cena | Ideogram | O texto sobreviveu à edição, inclusive os acentos? |
+| Ícones que outra pessoa vai editar | Recraft | Dá para trocar a cor de uma peça no arquivo SVG? |
+| A mesma correção em várias imagens de um sistema | FLUX via API | Consigo delimitar a área de edição e verificar o que ficou de fora? |
 
-### Adobe Firefly
+### ChatGPT ou Gemini para editar uma imagem?
 
-O Firefly reúne modelos da Adobe e de outros fornecedores. A página do produto apresenta o **Firefly Image 5**, além de opções parceiras. Isso exige atenção ao modelo escolhido: estar dentro da mesma interface não torna todos os resultados equivalentes em recursos ou condições de uso. [Página oficial do Firefly](https://www.adobe.com/products/firefly.html).
+No [ChatGPT Images 2.6](https://deploymentsafety.openai.com/chatgpt-images-2-6), eu começaria pela conversa quando ainda estou decidindo o que quero mudar. Se já sei onde está o problema, usaria a [seleção de área do editor](https://help.openai.com/en/articles/11084440-images-in-chatgpt). Na feira, tentaria selecionar só o tecido amarelo do primeiro quadro. A palavra *manga*, aliás, é uma escolha curiosa para usar num pedido feito no meio de uma banca de frutas.
 
-## Como comparar sem virar refém de ranking
+No Gemini, o [Nano Banana 3](https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/), anunciado em 8 de dezembro, permite separar objetos da cena e trabalhar com eles em camadas. Meu primeiro teste seria tocar na sacola. O que a ferramenta entende que faz parte dela? As alças? As laranjas? Os dedos da mulher que está segurando tudo?
 
-Eu montaria um teste pequeno com três tarefas reais: uma imagem simples, uma com restrições difíceis e uma edição de material existente. Use o mesmo objetivo em cada ferramenta, adaptando apenas o formato de instrução que ela aceita.
+Se a sua conta ainda não mostra esse controle, confira qual modelo e qual interface estão disponíveis antes de tentar reproduzir um tutorial. A mesma pergunta vale para quem desenvolve software. Na [API da OpenAI](https://developers.openai.com/api/docs/guides/image-generation), por exemplo, o GPT Image 2.6 tem as variantes *Flare*, voltada à rapidez nas iterações, e *Sunburst*, voltada a trabalhos com mais detalhe. O nome do aplicativo sozinho diz pouco sobre como repetir uma geração.
 
-Registre:
+### Midjourney ou Firefly para uma série de materiais?
 
-- **Fidelidade:** o que foi pedido apareceu corretamente?
-- **Consistência:** pessoa, objeto, estilo e composição sobreviveram às edições?
-- **Retrabalho:** quantas tentativas e quantos minutos de edição foram necessários?
-- **Entrega:** resolução, formato e arquivo editável atendem ao destino?
-- **Custo:** quanto custou chegar a uma imagem aprovada?
+Vamos supor que a feira seja o primeiro capítulo de um caderno de atividades sobre o bairro. Os próximos serão a praça, a biblioteca e o ponto de ônibus.
 
-Esse registro vale mais para a sua decisão do que uma porcentagem de acerto sem dataset, versão ou método descrito. Ele também permite refazer a comparação quando sair uma atualização.
+Para explorar a aparência da coleção, eu levaria a ilustração da feira como referência de estilo para o [Midjourney V9](https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version), versão padrão desde 9 de dezembro. Começaria pela biblioteca, que tem pouca coisa em comum com uma banca de frutas.
 
-## Um fluxo que dá para sustentar
+```
+Interior de uma biblioteca de bairro numa manhã de sábado. Uma criança está deitada de barriga para baixo num tapete, com um livro aberto. Na altura dos olhos da criança, vemos os pés de quem passa entre as estantes. Ilustração em guache sobre papel, com pinceladas largas e luz entrando pela janela.
+```
 
-Comece com o [roteiro de prompts](/blog/guia-pratico-criar-imagens-ia/), gere uma base e corrija uma variável de cada vez. Só acrescente outra ferramenta quando houver uma razão concreta: preservar melhor um rosto, editar um trecho, finalizar tipografia ou exportar vetores.
+Coloque as duas capas lado a lado, pequenas, como apareceriam no sumário. O que aproxima uma da outra? Se a resposta for “tem uma menina de amarelo nas duas”, tente de novo com uma biblioteca vazia. A ideia é descobrir o quanto da identidade da coleção está nas cores, na luz e na textura do desenho.
 
-Para diagramas, gráficos e materiais educacionais com relações exatas, prefira construir a estrutura em ferramentas apropriadas. O gerador pode ajudar na ilustração; a correção do conteúdo continua exigindo conferência.
+Agora imagine que a equipe já diagramou o caderno e todas as capas têm um título de três linhas à esquerda. Eu começaria pelo **Firefly**. Desenhe num slide a posição da estante, do tapete e da janela. Exporte o esboço e use a [referência de composição](https://helpx.adobe.com/firefly/web/work-with-images/generate-images/match-image-composition-to-reference-image.html) para orientar a distribuição dos elementos. Depois, coloque o título de verdade sobre a imagem. Use o mais comprido da coleção.
 
-Guarde o briefing, as referências autorizadas, o modelo utilizado e a versão aprovada. Esse pequeno histórico facilita reproduzir o trabalho e explicar as escolhas.
+O [seletor do Firefly](https://helpx.adobe.com/firefly/web/work-with-images/generate-images/generate-images-from-text-descriptions.html) reúne modelos da Adobe, como o Firefly Image 5, e de parceiros. Anote qual estava selecionado e confira os controles disponíveis para ele.
 
-## Custo e condições de uso
+### Ideogram ou Recraft para um cartaz?
 
-Compare o custo por imagem aproveitada, incluindo assinatura, créditos, tentativas e tempo de edição. Confira valores na página do plano antes de contratar: um preço solto neste texto envelheceria rápido.
+Depende de quem vai mudar o preço da laranja.
 
-Para publicar, leia os termos aplicáveis ao modelo e ao plano, inclusive quando ele aparece dentro de outro produto. Não trate uma promessa de uso comercial como garantia universal sobre qualquer imagem, pessoa ou marca representada.
+Se a placa faz parte da ilustração, eu experimentaria o [Ideogram 4.6](https://ideogram.ai/models/4.6/). Vale usar um pedido que dê algum trabalho ao gerador em português.
 
-## O que mudou nesta revisão
+```
+Mostre uma placa de papelão presa a um caixote de laranjas numa feira livre. Escreva à mão, com pincel atômico azul, exatamente estas duas linhas:
+OFERTA DO MÊS
+LARANJA A R$ 5,90 O QUILO
+A placa está levemente inclinada e aparece inteira.
+```
 
-Corrigi a identificação do Nano Banana 2 e a cronologia do Imagen 4, atualizei referências de versões e retirei percentuais de desempenho sem metodologia identificável. O mapa passou a separar capacidades documentadas de critérios propostos para avaliação.
+Confira o circunflexo, a vírgula e o preço. Agora peça para trocar 5,90 por 6,50. Quanto do desenho você precisou conferir outra vez?
 
-A data no topo indica quando esta edição foi revista. Ela não garante que preços, versões e disponibilidade permaneçam iguais até a próxima leitura.
+Se a escola vai reaproveitar o cartaz toda semana, eu pediria ao [Recraft V4.1](https://www.recraft.ai/ai-vector-generator) só o desenho da laranja em SVG. Deixaria o nome e o preço em caixas de texto no editor que a equipe já usa. Para testar a entrega, abra o SVG no Inkscape, selecione a folha e tente mudar só o verde. É o tipo de coisa que eu prefiro descobrir antes de encomendar outras vinte frutas.
 
-___
+### Quando faz sentido usar uma API?
 
-**Nota editorial:** Conteúdo desenvolvido com apoio de IA generativa. Esta revisão usa fontes oficiais identificadas ao longo do texto e não apresenta os exemplos como testes pessoais do autor.
+Se você está desenvolvendo um aplicativo em que o professor marca uma parte da ilustração para o aluno completar, precisa guardar a seleção e reaplicá-la em outra versão da atividade. Aí faz sentido olhar o [FLUX 3.1 Image](https://bfl.ai/blog/flux-3-1/), da Black Forest Labs, que oferece edição com máscara. A máscara é uma imagem que indica a região onde a alteração pode acontecer.
+
+Eu começaria com três casos. Uma placa cercada de espaço vazio, uma alça de sacola entre os dedos de uma pessoa e uma folha que encosta na borda da imagem. Se o sistema conseguir lidar com a alça sem mexer nos dedos, você aprendeu algo que dificilmente descobriria com a placa sozinha.
+
+## Como comparar duas ferramentas antes de pagar
+
+1. **Separe um arquivo seu.** Pode usar o PNG da feira. Guarde o original e anote o que precisa permanecer igual.
+2. **Faça a mesma solicitação nas duas ferramentas.** Na primeira rodada, use só o texto. Na segunda, aproveite a seleção, a máscara ou as camadas que cada uma oferece. Guarde os dois resultados.
+3. **Termine a peça.** Monte o slide, imprima a ficha ou entregue o SVG para outra pessoa editar. Marque quanto tempo passou desde que abriu o arquivo até conseguir usá-lo.
+4. **Anote o custo da entrega.** Se você gastou 30 créditos para gerar dez versões e aproveitou duas, cada imagem aproveitada custou 15 créditos. Para comparar serviços com moedas diferentes, converta o consumo para reais com o valor do seu plano e registre o tempo de edição à parte.
+
+Esta é a ficha que eu usaria numa oficina. Cada dupla pode preencher uma cópia e passar o arquivo final para outra dupla conferir.
+
+```
+Ferramenta, modelo e data:
+Arquivo de partida:
+O que precisa mudar:
+O que precisa permanecer igual:
+Recurso usado na segunda rodada:
+O que mudou sem eu pedir:
+Tentativas, créditos e tempo até a entrega:
+O que a outra dupla conseguiu editar:
+Em que situação eu usaria essa ferramenta de novo?
+```
+
+Uma última sugestão para quem vai experimentar isso com uma turma. Antes de revelar o pedido, mostre as duas versões da feira e pergunte o que a pessoa que editou a imagem queria mudar. Se alguém disser que a ideia era colocar mais uma folha na sacola, peça que explique como chegou a essa conclusão. Acho que a segunda aula começa aí.
+
+---
+
+**Como foi feita a comparação da feira.** Os dois PNGs têm 1.774 × 887 pixels. A contagem foi feita antes da conversão para WebP, nas últimas 887 colunas de cada arquivo. Para cada posição, comparei os valores de vermelho, verde e azul. Em 509.350 das 786.769 posições, a diferença absoluta passou de 10 em pelo menos um canal. Escolhi esse limite para descontar pequenas variações de cor. O resultado descreve essa edição específica, sem máscara. A ferramenta usada aqui não informou a variante do modelo.
+
+*Este artigo teve apoio de IA generativa na redação, na produção das imagens e na análise dos arquivos.*

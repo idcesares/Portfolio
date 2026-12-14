@@ -1,9 +1,11 @@
 title: IA na Educação
-description: Reúno duas experiências no Sesc para pensar como a IA pode apoiar a personalização do ensino e quais habilidades esse uso exige. Com o Prof. GPT, a discussão chega ao planejamento de aulas.
+description: Como planejar uma aula com IA? Reúno duas experiências no Sesc, atividades de estudo e uma proposta de leitura de imagens para experimentar com a turma.
 work:
   - ia-personalizacao-educacao
   - habilidades-digitais-e-ia-na-educacao
 blog:
   - prompts-para-potencializar-estudo
   - experimentos-praticos-ia
+  - guia-pratico-criar-imagens-ia
+  - ferramentas-criar-imagens-ia
 project: prof-gpt

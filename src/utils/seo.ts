@@ -12,6 +12,8 @@ export const AUTHOR_JOB_TITLE =
   'Coordenador de Tecnologias Educacionais, Departamento Nacional do Sesc';
 export const AUTHOR_ORG = 'Departamento Nacional do Sesc';
 export const AUTHOR_PROFILE_PATH = '/about/';
+export const CONTENT_LICENSE = 'https://creativecommons.org/licenses/by-nc/4.0/';
+export const USAGE_TERMS = `Código sob a licença MIT. Textos, imagens e mídias de autoria de Isaac D'Césares sob [CC BY-NC 4.0](${CONTENT_LICENSE}). Para reutilizar, cite o autor e a página original, inclua o link da licença e indique alterações. Para uso comercial desse conteúdo, solicite autorização. Materiais de terceiros seguem suas próprias licenças.`;
 export const AUTHOR_EMAIL = 'isaac.dcesares@gmail.com';
 
 export const SOCIAL_LINKS = {
@@ -36,7 +38,14 @@ export const DEFAULT_OG_IMAGE: SocialImage = {
 };
 
 const getSiteHref = (site: URL) => site.href;
-export const getPersonId = (site: URL) => new URL('/about/#person', site).toString();
+export const getPersonId = (site: URL) => new URL(`${AUTHOR_PROFILE_PATH}#person`, site).toString();
+
+export const getAuthor = (site: URL) => ({
+  '@type': 'Person',
+  '@id': getPersonId(site),
+  name: AUTHOR_NAME,
+  url: new URL(AUTHOR_PROFILE_PATH, site).toString(),
+});
 
 /** Cover images are either a local ImageMetadata (from the image() schema helper) or a remote URL string. */
 export const resolveImageSrc = (img: string | { src: string }) =>
@@ -54,10 +63,7 @@ export const getSiteStructuredData = (site: URL) => [
   },
   {
     '@context': 'https://schema.org',
-    '@type': 'Person',
-    '@id': getPersonId(site),
-    name: AUTHOR_NAME,
-    url: getSiteHref(site),
+    ...getAuthor(site),
     image: new URL('/assets/portrait.webp', site).toString(),
     email: AUTHOR_EMAIL,
     jobTitle: AUTHOR_JOB_TITLE,
@@ -101,10 +107,12 @@ export const getBlogPostingStructuredData = (
   return {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
+    url: pageUrl,
     headline: entry.data.title,
     description: entry.data.description,
     image: imageUrl,
-    author: { '@id': getPersonId(site) },
+    author: getAuthor(site),
+    license: CONTENT_LICENSE,
     publisher: { '@id': getPersonId(site) },
     datePublished: entry.data.publishDate.toISOString(),
     dateModified: updatedDate.toISOString(),
@@ -129,7 +137,8 @@ export const getWorkStructuredData = (
     description: entry.data.description,
     image: imageUrl,
     url: pageUrl,
-    author: { '@id': getPersonId(site) },
+    author: getAuthor(site),
+    license: CONTENT_LICENSE,
     publisher: { '@id': getPersonId(site) },
     datePublished: entry.data.publishDate.toISOString(),
     dateModified: updatedDate.toISOString(),

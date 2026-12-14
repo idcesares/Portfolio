@@ -9,7 +9,8 @@ import {
   SITE_DESCRIPTION,
   SITE_LANGUAGE,
   SITE_NAME,
-  SOCIAL_LINKS,
+  getAuthor,
+  getPersonId,
 } from '../utils/seo';
 import { fold } from '../utils/fold';
 import {
@@ -85,17 +86,8 @@ const structuredData = {
     url: siteUrl.toString(),
     description: SITE_DESCRIPTION,
   },
-  author: {
-    '@type': 'Person',
-    name: AUTHOR_NAME,
-    url: siteUrl.toString(),
-    sameAs: [SOCIAL_LINKS.linkedin, SOCIAL_LINKS.github],
-  },
-  publisher: {
-    '@type': 'Person',
-    name: AUTHOR_NAME,
-    url: siteUrl.toString(),
-  },
+  author: getAuthor(siteUrl),
+  publisher: { '@id': getPersonId(siteUrl) },
   about: [
     'Inteligência em tecnologia',
     'Inteligência artificial',

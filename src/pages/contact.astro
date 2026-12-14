@@ -5,7 +5,7 @@ import { Image } from 'astro:assets';
 import portrait from '../assets/portrait.webp';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon, { type IconName } from '../components/Icon.astro';
-import { AUTHOR_EMAIL, getPersonId, getSiteStructuredData } from '../utils/seo';
+import { SOCIAL_LINKS, AUTHOR_EMAIL, getPersonId, getSiteStructuredData } from '../utils/seo';
 
 const email = AUTHOR_EMAIL;
 const mailHref =
@@ -22,25 +22,25 @@ const socialLinks: {
 }[] = [
 	{
 		label: 'LinkedIn',
-		href: 'https://linkedin.com/in/isaacdcesares',
+		href: SOCIAL_LINKS.linkedin,
 		description: 'Para conversas profissionais, convites e parcerias institucionais.',
 		icon: 'linkedin',
 	},
 	{
 		label: 'GitHub',
-		href: 'https://github.com/idcesares',
+		href: SOCIAL_LINKS.github,
 		description: 'Para acompanhar código, projetos autorais e experimentos técnicos.',
 		icon: 'github',
 	},
 	{
 		label: 'YouTube',
-		href: 'https://www.youtube.com/@idcesares/',
+		href: SOCIAL_LINKS.youtube,
 		description: 'Para aulas, registros, demonstrações e conteúdo em vídeo.',
 		icon: 'youtube',
 	},
 	{
 		label: 'Twitter/X',
-		href: 'https://twitter.com/idcesares',
+		href: SOCIAL_LINKS.twitter,
 		description: 'Para notas rápidas sobre tecnologia, educação, cultura digital e nerdices em geral.',
 		icon: 'twitter',
 	},
@@ -203,7 +203,7 @@ const structuredData = [
 						<li class="mp-card" data-tone="digital" data-animate>
 							<Icon icon={icon} size="lg" tone="digital" />
 							<h3 class="mp-card__title">
-								<a class="mp-card__link" href={href} target="_blank" rel="noreferrer">{label}</a>
+								<a class="mp-card__link" href={href} target="_blank" rel="me noreferrer">{label}</a>
 							</h3>
 							<p class="mp-card__body">{description}</p>
 						</li>

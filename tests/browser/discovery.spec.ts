@@ -108,7 +108,9 @@ test('project demos land below the navbar and lead to working controls', async (
     .toBeGreaterThan(await page.locator('.mp-navbar').evaluate(el => el.getBoundingClientRect().bottom));
   await page.locator('#lesson-turma').selectOption({ index: 1 });
   await expect(page.locator('[data-prompt-part="turma"]')).toContainText('9º ano');
-  await expect(page.locator('main a[href^="/blog/"]')).toHaveCount(2);
+  await expect(page.locator('main a[href^="/blog/"]')).toHaveCount(4);
+  await expect(page.locator('main a[href="/blog/ferramentas-criar-imagens-ia/"]')).toBeVisible();
+  await expect(page.locator('main a[href="/blog/guia-pratico-criar-imagens-ia/"]')).toBeVisible();
   await page.getByText('Converse comigo sobre uma formação').click();
   await expect(page).toHaveURL(/\/contact\/$/);
 });
