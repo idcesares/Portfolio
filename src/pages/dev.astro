@@ -11,13 +11,15 @@ import SectionHeader from '../components/SectionHeader.astro';
 import { artProject, devProjects, projectCategories } from '../data/dev-projects';
 import { getPersonId, SOCIAL_LINKS } from '../utils/seo';
 
+const site = Astro.site ?? new URL('https://www.dcesares.dev');
 const artWork = {
 	'@context': 'https://schema.org',
-	'@type': 'CreativeWork',
+	'@type': 'ImageGallery',
 	name: artProject.title,
 	url: artProject.demoUrl,
 	description: artProject.description,
-	creator: { '@id': getPersonId(Astro.site ?? new URL('https://www.dcesares.dev')) },
+	image: new URL(artProject.img, site).href,
+	creator: { '@id': getPersonId(site) },
 };
 
 const themes = await getCollection('themes');

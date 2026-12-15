@@ -21,6 +21,7 @@ export const SOCIAL_LINKS = {
   linkedin: 'https://www.linkedin.com/in/isaacdcesares',
   youtube: 'https://www.youtube.com/@idcesares/',
   twitter: 'https://twitter.com/idcesares',
+  photography: 'https://art.dcesares.dev/',
   instagram: 'https://www.instagram.com/idcesares/',
   instagramArt: 'https://www.instagram.com/dcesares.art/',
 };

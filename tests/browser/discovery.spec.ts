@@ -131,6 +131,10 @@ for (const width of [320, 390, 1440]) {
     await expect(page.locator('#creative-title')).toBeInViewport({ ratio: 1 });
     const project = page.locator('#creative #project-art');
     await expect(project.getByRole('heading')).toBeInViewport();
+    const snapshot = project.getByRole('img', { name: /roda de samba/i });
+    await expect(snapshot).toBeVisible();
+    await expect(snapshot).toHaveAttribute('src', '/assets/art-gallery.webp');
+    await expect.poll(() => snapshot.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     const site = project.locator('a[href="https://art.dcesares.dev/"]');
     await expect(site).toBeVisible();
     await expect(site).toHaveAttribute('rel', /noopener/);

@@ -1,3 +1,4 @@
+import { SOCIAL_LINKS } from '../utils/seo';
 import type { MembraneArtwork } from '../utils/membrane-artwork';
 
 export interface TechItem {
@@ -122,12 +123,14 @@ export const statusTones: Record<DevProjectStatus, 'success' | 'warning' | 'huma
 
 export const artProject = {
 	id: 'art',
-	title: "Arte de Isaac D'Césares",
+	title: "Fotografias de Isaac D'Césares",
 	description:
-		'Reúno meus trabalhos de arte em art.dcesares.dev. No Instagram, o perfil dedicado a eles é o @dcesares.art.',
-	techStack: [],
-	demoUrl: 'https://art.dcesares.dev/',
-	primaryActionLabel: 'Ver projeto de arte',
+		'Na série sobre a Saúde, no Rio de Janeiro, fotografei as ruas do bairro e a roda de samba do Largo da Prainha. Em art.dcesares.dev, você pode explorar as fotos em sequência ou colocar duas lado a lado.',
+	img: '/assets/art-gallery.webp',
+	imgAlt: 'Galeria com uma roda de samba entre duas cenas de rua da Saúde, no Rio de Janeiro.',
+	techStack: [{ name: 'Astro' }, { name: 'TypeScript' }],
+	demoUrl: SOCIAL_LINKS.photography,
+	primaryActionLabel: 'Abrir galeria',
 	status: 'published',
 	category: 'creative',
 	year: 2026,
