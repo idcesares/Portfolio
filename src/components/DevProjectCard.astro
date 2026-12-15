@@ -88,6 +88,7 @@ const artwork = project.artwork ?? categoryArtwork[project.category];
 					</a>
 				)
 			}
+			<slot name="actions" />
 			{themeLinks.map(({ href, title }) => (
 				<a class="mp-button" data-variant="ghost" data-size="sm" href={href}>Explorar {title}</a>
 			))}
@@ -110,6 +111,17 @@ const artwork = project.artwork ?? categoryArtwork[project.category];
 		background-position: center;
 		background-repeat: no-repeat;
 		background-size: cover;
+	}
+
+	/* Match the gallery's dark canvas when the card is taller than the screenshot. */
+	.dev-card[data-category='creative'] .mp-card__media {
+		color-scheme: dark;
+		background-color: var(--color-bg-primary);
+	}
+
+	.dev-card[data-category='creative'] .mp-card__media img {
+		object-fit: contain;
+		filter: none;
 	}
 
 	.dev-card__tech {

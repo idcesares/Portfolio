@@ -74,7 +74,19 @@ test('profile links and the machine-readable identity agree', async ({ page }) =
   const nodes = await page.locator('head script[type="application/ld+json"]').evaluateAll(
     (scripts) => scripts.map((script) => JSON.parse(script.textContent!)),
   );
-  const person = nodes.find((node) => node['@type'] === 'Person');
+  const people = nodes.filter((node) => node['@type'] === 'Person');
+  expect(people).toHaveLength(1);
+  const [person] = people;
+  expect(person['@id']).toBe('https://www.dcesares.dev/about/#person');
+  expect(person.sameAs).toEqual(expect.arrayContaining([
+    'https://art.dcesares.dev/',
+    'https://www.instagram.com/idcesares/',
+    'https://www.instagram.com/dcesares.art/',
+    'https://github.com/idcesares',
+    'https://www.linkedin.com/in/isaacdcesares',
+    'https://www.youtube.com/@idcesares/',
+    'https://twitter.com/idcesares',
+  ]));
   const profile = nodes.find((node) => node['@type'] === 'ProfilePage');
   expect(profile.mainEntity['@id']).toBe(person['@id']);
   expect(profile.url).toBe(person.url);
@@ -91,4 +103,17 @@ test('both AI guides respect the content license', async ({ request }) => {
     expect(body).not.toContain('Uso comercial: Permitido');
     if (path === '/llms-full.txt') expect(body).toContain('/blog/base64-encoder-decoder/');
   }
+});
+
+test('the art project credits the canonical portfolio identity', async ({ page }) => {
+  await page.goto('/dev/#creative');
+  const work = await page.locator('head script[type="application/ld+json"]').evaluateAll(
+    scripts => scripts.map(script => JSON.parse(script.textContent!)).find(node => node.url === 'https://art.dcesares.dev/'),
+  );
+  expect(work['@type']).toBe('ImageGallery');
+  expect(work.image).toBe('https://www.dcesares.dev/assets/art-gallery.webp');
+  expect(work.creator).toEqual({ '@id': 'https://www.dcesares.dev/about/#person' });
+  await expect(page.locator('#project-art h3')).toHaveText(work.name);
+  await expect(page.locator('#project-art .mp-card__body')).toHaveText(work.description);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://www.dcesares.dev/dev/');
 });

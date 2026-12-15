@@ -1,3 +1,4 @@
+import { SOCIAL_LINKS } from '../utils/seo';
 import type { MembraneArtwork } from '../utils/membrane-artwork';
 
 export interface TechItem {
@@ -5,6 +6,7 @@ export interface TechItem {
 }
 
 export type DevProjectCategory =
+	| 'creative'
 	| 'product'
 	| 'system'
 	| 'research'
@@ -48,6 +50,11 @@ export interface ProjectCategoryMeta {
 
 export const projectCategories: ProjectCategoryMeta[] = [
 	{
+		id: 'creative',
+		title: 'Área criativa',
+		description: 'Projetos de arte e criação visual.',
+	},
+	{
 		id: 'product',
 		title: 'Produtos e ferramentas',
 		description:
@@ -80,6 +87,7 @@ export const projectCategories: ProjectCategoryMeta[] = [
 ];
 
 export const categoryLabels: Record<DevProjectCategory, string> = {
+	creative: 'Arte',
 	product: 'Produto',
 	system: 'Sistema',
 	research: 'Pesquisa',
@@ -88,6 +96,7 @@ export const categoryLabels: Record<DevProjectCategory, string> = {
 };
 
 export const categoryArtwork: Record<DevProjectCategory, DevProjectArtwork> = {
+	creative: 'confluence',
 	product: 'passage',
 	system: 'confluence',
 	research: 'field-notes',
@@ -112,6 +121,21 @@ export const statusTones: Record<DevProjectStatus, 'success' | 'warning' | 'huma
 	archived: undefined,
 };
 
+export const artProject = {
+	id: 'art',
+	title: "Fotografias de Isaac D'Césares",
+	description:
+		'Na série sobre a Saúde, no Rio de Janeiro, fotografei as ruas do bairro e a roda de samba do Largo da Prainha. Em art.dcesares.dev, você pode explorar as fotos em sequência ou colocar duas lado a lado.',
+	img: '/assets/art-gallery.webp',
+	imgAlt: 'Galeria com uma roda de samba entre duas cenas de rua da Saúde, no Rio de Janeiro.',
+	techStack: [{ name: 'Astro' }, { name: 'TypeScript' }],
+	demoUrl: SOCIAL_LINKS.photography,
+	primaryActionLabel: 'Abrir galeria',
+	status: 'published',
+	category: 'creative',
+	year: 2026,
+} satisfies DevProject;
+
 /**
  * Curadoria da página /dev.
  *
@@ -121,6 +145,7 @@ export const statusTones: Record<DevProjectStatus, 'success' | 'warning' | 'huma
  * repositórios.
  */
 export const devProjects: DevProject[] = [
+	artProject,
 	{
 		id: 'greenrisk',
 		title: 'GreenRisk',

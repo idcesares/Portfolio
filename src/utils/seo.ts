@@ -21,6 +21,9 @@ export const SOCIAL_LINKS = {
   linkedin: 'https://www.linkedin.com/in/isaacdcesares',
   youtube: 'https://www.youtube.com/@idcesares/',
   twitter: 'https://twitter.com/idcesares',
+  photography: 'https://art.dcesares.dev/',
+  instagram: 'https://www.instagram.com/idcesares/',
+  instagramArt: 'https://www.instagram.com/dcesares.art/',
 };
 
 export interface SocialImage {
@@ -78,7 +81,7 @@ export const getSiteStructuredData = (site: URL) => [
       'Aprendizagem Criativa',
       'Transformação Digital',
     ],
-    sameAs: [SOCIAL_LINKS.linkedin, SOCIAL_LINKS.github, SOCIAL_LINKS.youtube, SOCIAL_LINKS.twitter],
+    sameAs: Object.values(SOCIAL_LINKS),
   },
 ];
 
