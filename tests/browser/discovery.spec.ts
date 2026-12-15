@@ -114,3 +114,39 @@ test('project demos land below the navbar and lead to working controls', async (
   await page.getByText('Converse comigo sobre uma formação').click();
   await expect(page).toHaveURL(/\/contact\/$/);
 });
+
+for (const width of [320, 390, 1440]) {
+  test(`Art is reachable through the project index and home at ${width}px`, async ({ page }) => {
+    await dismissConsent(page);
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    const creative = page.locator('main a[href="/dev/#creative"]');
+    await expect(creative).toBeVisible();
+    await page.getByRole('link', { name: 'Ver projetos', exact: true }).click();
+    await expect(page).toHaveURL(/\/dev\/$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Projetos em código');
+    const index = page.getByRole('navigation', { name: 'Trilhas de projetos' });
+    await index.getByRole('link', { name: 'Área criativa' }).press('Enter');
+    await expect(page).toHaveURL(/\/dev\/#creative$/);
+    await expect(page.locator('#creative-title')).toBeInViewport({ ratio: 1 });
+    const project = page.locator('#creative #project-art');
+    await expect(project.getByRole('heading')).toBeInViewport();
+    const site = project.locator('a[href="https://art.dcesares.dev/"]');
+    await expect(site).toBeVisible();
+    await expect(site).toHaveAttribute('rel', /noopener/);
+    await expect(project.getByRole('link', { name: /@dcesares\.art/ })).toHaveAttribute('href', 'https://www.instagram.com/dcesares.art/');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    await page.goto('/');
+    await creative.click();
+    await expect(project.getByRole('heading')).toBeInViewport();
+  });
+}
+
+test('searching the Art domain opens its project card', async ({ page }) => {
+  await dismissConsent(page);
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Abrir busca', exact: true }).click();
+  await page.getByRole('searchbox').fill('art.dcesares.dev');
+  await page.locator('.search-result-item[href="/dev/#project-art"]').click();
+  await expect(page.locator('#project-art h3')).toBeInViewport();
+});

@@ -54,10 +54,12 @@ const artwork = project.artwork ?? categoryArtwork[project.category];
 		<p class="mp-card__body">{description}</p>
 		<slot />
 
-		<ul class="mp-cluster dev-card__tech" data-gap="2" aria-label="Tecnologias">
-			{visibleTech.map((tech) => <li class="mp-tag">{tech.name}</li>)}
-			{remainingCount > 0 && <li class="mp-tag" aria-label={`Mais ${remainingCount}`}>+{remainingCount}</li>}
-		</ul>
+		{visibleTech.length > 0 && (
+			<ul class="mp-cluster dev-card__tech" data-gap="2" aria-label="Tecnologias">
+				{visibleTech.map((tech) => <li class="mp-tag">{tech.name}</li>)}
+				{remainingCount > 0 && <li class="mp-tag" aria-label={`Mais ${remainingCount}`}>+{remainingCount}</li>}
+			</ul>
+		)}
 
 		{
 			project.availability && (
@@ -88,6 +90,7 @@ const artwork = project.artwork ?? categoryArtwork[project.category];
 					</a>
 				)
 			}
+			<slot name="actions" />
 			{themeLinks.map(({ href, title }) => (
 				<a class="mp-button" data-variant="ghost" data-size="sm" href={href}>Explorar {title}</a>
 			))}

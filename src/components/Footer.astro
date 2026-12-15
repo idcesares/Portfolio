@@ -37,6 +37,16 @@ const socialLinks: { label: string; href: string; icon: IconName }[] = [
 						</li>
 					))
 				}
+				<li>
+					<a class="mp-link" data-variant="standalone" rel="me" href={SOCIAL_LINKS.instagram}>
+						Instagram pessoal · @idcesares
+					</a>
+				</li>
+				<li>
+					<a class="mp-link" data-variant="standalone" rel="me" href={SOCIAL_LINKS.instagramArt}>
+						Instagram de arte · @dcesares.art
+					</a>
+				</li>
 			</ul>
 		</div>
 		<hr class="mp-divider" data-variant="full" />
@@ -77,6 +87,11 @@ const socialLinks: { label: string; href: string; icon: IconName }[] = [
 		margin: 0;
 		padding: 0;
 		list-style: none;
+	}
+
+	.site-footer__social .mp-link {
+		padding: var(--space-3) var(--space-2);
+		font-size: var(--text-small);
 	}
 
 	.site-footer__social :global(.mp-button) {

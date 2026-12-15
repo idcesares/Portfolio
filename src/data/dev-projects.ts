@@ -5,6 +5,7 @@ export interface TechItem {
 }
 
 export type DevProjectCategory =
+	| 'creative'
 	| 'product'
 	| 'system'
 	| 'research'
@@ -48,6 +49,11 @@ export interface ProjectCategoryMeta {
 
 export const projectCategories: ProjectCategoryMeta[] = [
 	{
+		id: 'creative',
+		title: 'Área criativa',
+		description: 'Projetos de arte e criação visual.',
+	},
+	{
 		id: 'product',
 		title: 'Produtos e ferramentas',
 		description:
@@ -80,6 +86,7 @@ export const projectCategories: ProjectCategoryMeta[] = [
 ];
 
 export const categoryLabels: Record<DevProjectCategory, string> = {
+	creative: 'Arte',
 	product: 'Produto',
 	system: 'Sistema',
 	research: 'Pesquisa',
@@ -88,6 +95,7 @@ export const categoryLabels: Record<DevProjectCategory, string> = {
 };
 
 export const categoryArtwork: Record<DevProjectCategory, DevProjectArtwork> = {
+	creative: 'confluence',
 	product: 'passage',
 	system: 'confluence',
 	research: 'field-notes',
@@ -112,6 +120,19 @@ export const statusTones: Record<DevProjectStatus, 'success' | 'warning' | 'huma
 	archived: undefined,
 };
 
+export const artProject = {
+	id: 'art',
+	title: "Arte de Isaac D'Césares",
+	description:
+		'Reúno meus trabalhos de arte em art.dcesares.dev. No Instagram, o perfil dedicado a eles é o @dcesares.art.',
+	techStack: [],
+	demoUrl: 'https://art.dcesares.dev/',
+	primaryActionLabel: 'Ver projeto de arte',
+	status: 'published',
+	category: 'creative',
+	year: 2026,
+} satisfies DevProject;
+
 /**
  * Curadoria da página /dev.
  *
@@ -121,6 +142,7 @@ export const statusTones: Record<DevProjectStatus, 'success' | 'warning' | 'huma
  * repositórios.
  */
 export const devProjects: DevProject[] = [
+	artProject,
 	{
 		id: 'greenrisk',
 		title: 'GreenRisk',

@@ -8,7 +8,17 @@ import ContactCTA from '../components/ContactCTA.astro';
 import DevProjectCard from '../components/DevProjectCard.astro';
 import Icon from '../components/Icon.astro';
 import SectionHeader from '../components/SectionHeader.astro';
-import { devProjects, projectCategories } from '../data/dev-projects';
+import { artProject, devProjects, projectCategories } from '../data/dev-projects';
+import { getPersonId, SOCIAL_LINKS } from '../utils/seo';
+
+const artWork = {
+	'@context': 'https://schema.org',
+	'@type': 'CreativeWork',
+	name: artProject.title,
+	url: artProject.demoUrl,
+	description: artProject.description,
+	creator: { '@id': getPersonId(Astro.site ?? new URL('https://www.dcesares.dev')) },
+};
 
 const themes = await getCollection('themes');
 const themeLinksFor = (projectId: string) => themes
@@ -55,6 +65,7 @@ const coreTechnologies = [...technologyFrequency.entries()]
 
 <BaseLayout
 	title="Projetos em código"
+	structuredData={artWork}
 	description="Produtos, pesquisas aplicadas, sistemas e experimentos de Isaac D'Césares — artefatos em que educação, IA e engenharia se encontram."
 >
 	<main id="main-content" tabindex="-1" class="mp-container mp-section mp-stack" data-gap="16">
@@ -114,7 +125,12 @@ const coreTechnologies = [...technologyFrequency.entries()]
 					lede={meta.description}
 				/>
 				<div class="mp-grid" data-min="lg" data-gap="6">
-					{projects.map((project) => <DevProjectCard project={project} themeLinks={themeLinksFor(project.id)}>
+					{projects.map((project) => <DevProjectCard project={project} variant={projects.length === 1 ? 'featured' : 'default'} themeLinks={themeLinksFor(project.id)}>
+						{project.id === artProject.id && (
+							<a slot="actions" class="mp-button" data-variant="secondary" data-size="sm" href={SOCIAL_LINKS.instagramArt} rel="me">
+								Instagram @dcesares.art
+							</a>
+						)}
 						{project.id === 'prof-gpt' && (
 							<p class="mp-card__body">
 								Um plano para uma turma com livros impressos pede atividades diferentes de uma aula com internet.
