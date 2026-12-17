@@ -40,6 +40,10 @@ test('Passage crosses once, settles and can be replayed from the portrait link',
   await expect(trace).toHaveCount(0);
   await artwork.hover();
   await expect(trace).toHaveCount(0);
+  await page.mouse.move(1, 1);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await artwork.hover();
+  await expect(trace).toBeVisible();
 });
 
 test('the four motifs respond on their own paths and leave image covers still', async ({ page }) => {
