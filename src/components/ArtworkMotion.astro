@@ -1,0 +1,154 @@
+---
+import { artworkRoutes } from '../utils/artwork-routes';
+---
+
+<!-- One inert set of traces per page, even in a grid of many project cards. -->
+<template id="artwork-motion">
+	{Object.entries(artworkRoutes).map(([name, routes]) => (
+		<svg class="art-trace" data-trace={name} viewBox="0 0 800 600" fill="none" stroke-linecap="round" aria-hidden="true">
+			<g>
+				{routes.map(d => (
+					<g class="route">
+						<path class="wake" d={d} pathLength="100" />
+						<path class="rim" d={d} pathLength="100" />
+						<path class="tip" d={d} pathLength="100" />
+					</g>
+				))}
+				{name === 'passage' && <circle class="crossing" cx="420" cy="302" r="12" />}
+				{name === 'confluence' && <circle class="meeting" cx="397" cy="300" r="45" />}
+				{name === 'field-notes' && (
+					<>
+						<circle class="note" cx="358" cy="305" r="11" />
+						<circle class="note" cx="507" cy="315" r="11" />
+					</>
+				)}
+			</g>
+		</svg>
+	))}
+</template>
+
+<script>
+	const traces = document.querySelector<HTMLTemplateElement>('#artwork-motion')!.content;
+	const motion = matchMedia('(prefers-reduced-motion: no-preference) and (forced-colors: none)');
+
+	function play(art: HTMLElement) {
+		if (!motion.matches || !art.offsetWidth || art.querySelector('.art-trace')) return;
+		const opening = art.dataset.artwork === 'passage-website-left';
+		const name = opening ? 'passage' : art.dataset.artwork;
+		const source = traces.querySelector(`[data-trace="${name}"]`);
+		if (!source) return;
+
+		const svg = source.cloneNode(true) as SVGSVGElement;
+		// Match the original website preset's right-aligned crop, or the card's
+		// current fit (featured cards change from cover to contain on desktop).
+		if (opening) {
+			svg.setAttribute('viewBox', '0 0 1440 640');
+			svg.setAttribute('preserveAspectRatio', 'xMaxYMid slice');
+			svg.querySelector('g')!.setAttribute('transform', 'translate(590 -14) scale(1.12)');
+		} else if (getComputedStyle(art).backgroundSize === 'cover') {
+			svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+		}
+
+		const finish = (event: AnimationEvent) => {
+			if (event.target === svg) svg.remove();
+		};
+		svg.addEventListener('animationend', finish);
+		svg.addEventListener('animationcancel', finish);
+		art.append(svg);
+	}
+
+	for (const art of document.querySelectorAll<HTMLElement>('[data-artwork]')) {
+		// A stretched title link sits above the artwork in clickable cards.
+		const host = art.closest<HTMLElement>('.mp-card, .home-hero__frame') ?? art;
+		host.addEventListener('pointerenter', event => {
+			if (event.pointerType === 'mouse' || event.pointerType === 'pen') play(art);
+		});
+		// A scroll cancels the pointer, so only a completed tap plays the trace.
+		host.addEventListener('pointerup', event => {
+			if (event.pointerType === 'touch') play(art);
+		});
+		const focusHost = art.closest<HTMLElement>('.page-hero') ?? host;
+		focusHost.addEventListener('focusin', event => {
+			if (event.target instanceof Element && event.target.matches(':focus-visible')
+				&& !(event.relatedTarget instanceof Node && focusHost.contains(event.relatedTarget))) play(art);
+		});
+	}
+</script>
+
+<style>
+	.art-trace {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		pointer-events: none;
+		color: var(--color-passage-start);
+		opacity: 0;
+	}
+
+	/* Path lengths are normalized so the three streams arrive together. */
+	.route path {
+		stroke: currentColor;
+		stroke-dasharray: 0.01 110;
+		stroke-width: 17;
+	}
+
+	.route .rim { stroke: var(--color-bg-primary); stroke-width: 26; }
+	.route .wake {
+		/* Keep the dash six units behind the tip at both ends of the route. */
+		--tail: 6;
+		--end-offset: -94;
+		stroke-dasharray: var(--tail) 110;
+		stroke-width: 20;
+		opacity: 0.24;
+	}
+
+	.art-trace circle {
+		stroke: var(--color-passage-end);
+		stroke-width: 4;
+		transform-box: fill-box;
+		transform-origin: center;
+		opacity: 0;
+	}
+
+	@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+		.art-trace { animation: appear var(--duration-loop) linear; }
+		.route path { animation: move var(--duration-loop) cubic-bezier(0.34, 0.18, 0.66, 0.82) both; }
+		[data-trace="passage"] .route { animation: cross var(--duration-loop) linear both; }
+		[data-trace="confluence"] path {
+			animation-duration: calc(var(--duration-loop) * 0.58);
+			animation-timing-function: var(--ease-in-out);
+		}
+		[data-trace="confluence"] .route { animation: gather var(--duration-loop) linear both; }
+		.crossing { animation: ripple var(--duration-slow) var(--ease-out) calc(var(--duration-loop) * 0.65); }
+		.meeting { animation: ripple var(--duration-slower) var(--ease-out) calc(var(--duration-loop) * 0.56); }
+		.note { animation: ripple var(--duration-slow) var(--ease-out) calc(var(--duration-loop) * 0.47); }
+		.note + .note { animation-delay: calc(var(--duration-loop) * 0.73); }
+	}
+
+	@keyframes appear {
+		0%, 100% { opacity: 0; }
+		9%, 88% { opacity: 1; }
+	}
+
+	@keyframes move {
+		from { stroke-dashoffset: var(--tail, 0); }
+		to { stroke-dashoffset: var(--end-offset, -100); }
+	}
+
+	@keyframes cross {
+		0%, 60% { color: var(--color-passage-start); }
+		72%, 100% { color: var(--color-passage-end); }
+	}
+
+	@keyframes gather {
+		0%, 58% { opacity: 1; }
+		70%, 100% { opacity: 0; }
+	}
+
+	@keyframes ripple {
+		0% { opacity: 0; transform: scale(0.85); }
+		20% { opacity: 0.9; }
+		100% { opacity: 0; transform: scale(1.7); }
+	}
+</style>

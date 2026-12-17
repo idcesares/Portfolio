@@ -80,6 +80,13 @@ const socialLinks: { label: string; href: string; icon: IconName }[] = [
 		color: var(--color-text-secondary);
 	}
 
+	.site-footer__brand,
+	.site-footer__links .mp-link {
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--size-touch-target);
+	}
+
 	.site-footer__brand {
 		color: var(--color-text-primary);
 		border-radius: var(--radius-sm);

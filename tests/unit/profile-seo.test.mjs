@@ -38,7 +38,9 @@ test('llms.txt and the about page repeat the role and the UFRJ wording from PROF
 	assert.ok(llms.includes(role), 'llms.txt: cargo diferente do PROFILE.md');
 	assert.ok(llms.includes(ufrj), 'llms.txt: vínculo com a UFRJ diferente do PROFILE.md');
 	const about = read('src/pages/about.astro');
-	assert.ok(about.includes(role), 'about.astro: cargo diferente do PROFILE.md');
+	// Na apresentação em primeira pessoa, a vírgula antes do órgão vira "no".
+	const roleInProse = role.replace(`, ${seo.AUTHOR_ORG}`, ` no ${seo.AUTHOR_ORG}`);
+	assert.ok(about.includes(role) || about.includes(roleInProse), 'about.astro: cargo diferente do PROFILE.md');
 	assert.ok(about.includes(ufrj), 'about.astro: vínculo com a UFRJ diferente do PROFILE.md');
 });
 

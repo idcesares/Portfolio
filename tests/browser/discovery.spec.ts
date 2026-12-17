@@ -21,6 +21,39 @@ async function dismissConsent(page: Page) {
   await page.addInitScript(() => localStorage.setItem('cookie-consent', 'denied'));
 }
 
+test('the classroom example carries the chosen resource into the lesson prompt', async ({ page }) => {
+  await dismissConsent(page);
+  await page.goto('/');
+  const activity = page.locator('[data-activity]:visible');
+  await expect(activity).toContainText('duas notícias');
+  await page.getByRole('radio', { name: 'Papel' }).press('ArrowRight');
+  await expect(activity).toContainText('fonte original');
+  await page.getByRole('radio', { name: 'Projetor' }).check();
+  await expect(activity).toContainText('manchete');
+  await page.getByRole('link', { name: 'Montar o pedido à IA' }).click();
+  await expect(page).toHaveURL(/\/temas\/ia-na-educacao\/\?recurso=projetor#simulador$/);
+  await expect(page.locator('#lesson-recursos')).toHaveValue('Projetor e computador do professor');
+  const result = page.locator('[data-prompt-part="recursos"]');
+  await expect(result).toContainText('Projetor');
+  await page.locator('#lesson-recursos').selectOption({ index: 0 });
+  await expect(result).toContainText('Dois textos impressos');
+  await page.goto('/temas/ia-na-educacao/?recurso=desconhecido#simulador');
+  await expect(result).toContainText('Dois textos impressos');
+});
+
+test('without scripts all three classroom activities remain readable', async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ baseURL, javaScriptEnabled: false });
+  try {
+    await page.goto('/');
+    await expect(page.locator('[data-activity]:visible')).toHaveCount(3);
+    await expect(page.getByRole('radio')).toHaveCount(0);
+    await page.getByRole('link', { name: 'Montar o pedido à IA' }).click();
+    await expect(page.locator('[data-prompt-part="recursos"]')).toContainText('Dois textos impressos');
+  } finally {
+    await page.close();
+  }
+});
+
 test('mobile nav exposes the active destination and scrolls both ways', async ({ page }) => {
   await dismissConsent(page);
   await page.goto('/contact/');

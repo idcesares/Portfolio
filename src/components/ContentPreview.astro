@@ -43,6 +43,7 @@ const imageProps = {
 	<article class="mp-card" data-tone={collection === 'work' ? 'digital' : undefined}>
 		<div
 			class:list={['mp-card__media', { 'membrane-artwork content-preview__artwork': artwork }]}
+			data-artwork={artwork}
 			aria-hidden={artwork ? 'true' : undefined}
 			style={artwork ? getMembraneArtworkStyle(artwork) : undefined}
 		>

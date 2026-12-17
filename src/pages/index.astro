@@ -6,15 +6,13 @@ import { Image } from 'astro:assets';
 
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContactCTA from '../components/ContactCTA.astro';
+import ContentDateMeta from '../components/ContentDateMeta.astro';
 import DevProjectCard from '../components/DevProjectCard.astro';
 import FeaturedTheme from '../components/FeaturedTheme.astro';
 import GridEnhanced from '../components/GridEnhanced.astro';
 import Icon from '../components/Icon.astro';
-import Pill from '../components/Pill.astro';
 import PortfolioPreviewEnhanced from '../components/PortfolioPreviewEnhanced.astro';
-import PostPreviewEnhanced from '../components/PostPreviewEnhanced.astro';
 import SectionHeader from '../components/SectionHeader.astro';
-import Skills from '../components/Skills.astro';
 import { devProjects } from '../data/dev-projects';
 import { SOURCES } from '../data/tech-signal-sources';
 import { getSiteStructuredData } from '../utils/seo';
@@ -48,51 +46,46 @@ const featuredTheme = await getEntry('themes', 'ia-na-educacao');
 <BaseLayout structuredData={structuredData}>
 	<main id="main-content" tabindex="-1" class="mp-container mp-stack home" data-gap="16">
 		<section class="home-hero mp-section" data-size="sm" aria-label="Apresentação">
-			<div class="mp-stack home-hero__intro" data-gap="4">
-				<h1 class="type-display home-hero__name">Isaac D'Césares</h1>
-				<p class="mp-text type-body-lg home-hero__lede" data-tone="muted" data-measure>
-					Traduzo tecnologias emergentes em experiências que ressignificam como pessoas e instituições aprendem.
+			<div class="mp-stack home-hero__intro" data-gap="6">
+				<p class="type-label home-hero__roles">Pesquisador, educador e desenvolvedor</p>
+				<h1 class="type-display home-hero__name"><span>Isaac</span> D'Césares</h1>
+				<p class="mp-text type-body-lg home-hero__lede">
+					Sou Professor de Computação, pesquiso Inteligência Artificial e desenvolvo ferramentas para quem ensina e aprende.
 				</p>
-				<ul class="mp-cluster home-hero__roles" data-gap="2" aria-label="Três dimensões">
-					<li><Pill tone="human"><Icon icon="book-open" /> Pesquisador</Pill></li>
-					<li><Pill tone="learning"><Icon icon="university" /> Educador</Pill></li>
-					<li><Pill tone="digital"><Icon icon="square-terminal" /> Desenvolvedor</Pill></li>
-				</ul>
-				<div class="mp-cluster home-hero__actions" data-gap="3">
+				<div class="mp-cluster home-hero__actions" data-gap="5">
 					<a class="mp-button" data-size="lg" href="/dev/">
-						Ver projetos
-						<Icon icon="arrow-right" />
+						Ver projetos <Icon icon="arrow-right" />
 					</a>
-					<a class="mp-button" data-variant="secondary" data-size="lg" href="/about/">Sobre mim</a>
+					<a class="mp-link" data-variant="standalone" href="/blog/">Ler o blog</a>
 				</div>
 			</div>
 			<div class="home-hero__frame">
-				<div class="membrane-artwork home-hero__artwork" aria-hidden="true"></div>
-				<div class="home-hero__crop">
+				<div class="membrane-artwork home-hero__artwork" data-artwork="passage-website-left" aria-hidden="true"></div>
+				<a class="home-hero__crop" href="/about/" aria-label="Sobre mim">
+					<!-- The landscape original fills a 4:5 crop, so size requests by its visible height. -->
 					<Image
 						class="home-hero__portrait"
 						alt="Retrato de Isaac D'Césares"
 						src={Portrait}
 						loading="eager"
 						fetchpriority="high"
-						width={480}
-						height={600}
-						widths={[240, 360, 480, 720, 960]}
-						sizes="(min-width: 80em) 280px, (min-width: 48em) 22vw, clamp(5.5rem, 26vw, 8rem)"
+						width={640}
+						height={800}
+						widths={[256, 384, 640, 750, 1080, 1200]}
+						sizes="(min-width: 80em) 600px, (min-width: 48em) 49vw, clamp(11rem, 57vw, 18rem)"
+						quality={85}
 					/>
-				</div>
+				</a>
 			</div>
 		</section>
 
-		<Skills />
-
 		{featuredTheme && <FeaturedTheme theme={featuredTheme} />}
 
-		<section class="mp-stack" data-gap="8" aria-labelledby="projects-title" data-animate>
+		<section class="mp-stack" data-gap="8" aria-labelledby="projects-title">
 			<SectionHeader
 				id="projects-title"
 				title="Da pergunta ao código"
-				lede="Pesquisa, ferramentas e sistemas que venho desenvolvendo. Cada projeto é um jeito de testar uma ideia no mundo."
+				lede="O que vale investigar num relatório climático? Como escrever em dupla? Cada projeto começa com uma pergunta."
 				href="/dev/"
 				cta="Explorar todos os projetos"
 			/>
@@ -100,11 +93,11 @@ const featuredTheme = await getEntry('themes', 'ia-na-educacao');
 				{featuredProjects.map((project) => <DevProjectCard project={project} />)}
 			</div>
 			<div class="mp-cluster">
-				<a class="mp-link" data-variant="standalone" href="/dev/#creative">Ver meu trabalho artístico na área criativa</a>
+				<a class="mp-link" data-variant="standalone" href="/dev/#creative">Conhecer meu trabalho em fotografia e arte</a>
 			</div>
 		</section>
 
-		<section class="mp-stack" data-gap="8" aria-labelledby="work-highlights-title" data-animate>
+		<section class="mp-stack" data-gap="8" aria-labelledby="work-highlights-title">
 			<SectionHeader
 				id="work-highlights-title"
 				title="Trabalhos em destaque"
@@ -117,7 +110,7 @@ const featuredTheme = await getEntry('themes', 'ia-na-educacao');
 			</GridEnhanced>
 		</section>
 
-		<section class="mp-stack" data-gap="8" aria-labelledby="posts-title" data-animate>
+		<section class="mp-stack" data-gap="8" aria-labelledby="posts-title">
 			<SectionHeader
 				id="posts-title"
 				title="Últimas postagens"
@@ -125,12 +118,21 @@ const featuredTheme = await getEntry('themes', 'ia-na-educacao');
 				href="/blog/"
 				cta="Ler todas as postagens"
 			/>
-			<GridEnhanced variant="compact">
-				{posts.map((post) => <PostPreviewEnhanced post={post} />)}
-			</GridEnhanced>
+			<ul class="post-list">
+				{posts.map(({ id, data }) => (
+					<li>
+						<ContentDateMeta class="type-small mp-text" publishDate={data.publishDate} updatedDate={data.updatedDate} />
+						<h3 class="type-h3">
+							<a class="mp-link" data-variant="quiet" href={`/blog/${id}/`}>
+								{data.title} <Icon icon="arrow-right" tone="digital" />
+							</a>
+						</h3>
+					</li>
+				))}
+			</ul>
 		</section>
 
-		<section class="mp-card signal-band" data-variant="featured" aria-labelledby="signal-title" data-animate>
+		<section class="mp-card signal-band" data-variant="featured" aria-labelledby="signal-title">
 			<p class="mp-card__overline">Dieta de informação</p>
 			<h2 class="type-h1" id="signal-title">Tech Signal Stack</h2>
 			<p class="mp-card__body type-body-lg mp-text" data-measure>
@@ -151,66 +153,54 @@ const featuredTheme = await getEntry('themes', 'ia-na-educacao');
 <style>
 	.home-hero {
 		display: grid;
-		grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-		gap: var(--space-10);
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: var(--space-8);
 		align-items: center;
+		padding-block: clamp(var(--space-10), 6vw, var(--space-20)) var(--space-6);
 	}
 
 	.home-hero__name {
-		text-wrap: balance;
+		font-size: clamp(var(--text-display), 7.5vw, 7rem);
+		line-height: 1;
+	}
+
+	.home-hero__name span {
+		display: block;
+		font-style: italic;
+		font-weight: var(--weight-medium);
+		color: var(--color-human-text);
 	}
 
 	.home-hero__roles {
-		margin: 0;
-		padding: 0;
-		list-style: none;
+		text-wrap: balance;
+		color: var(--color-digital-text);
+		font-weight: var(--weight-semibold);
 	}
 
+	.home-hero__lede { max-width: 42ch; }
+
 	.home-hero__frame {
-		width: 100%;
-		max-width: 32rem;
-		justify-self: end;
-		border-radius: var(--photo-border-radius);
+		display: grid;
+		grid-template-columns: repeat(16, minmax(0, 1fr));
+		align-items: center;
 	}
 
 	.home-hero__crop {
+		display: block;
+		grid-area: 1 / 7 / 2 / -1;
 		overflow: hidden;
-		border-radius: inherit;
+		border-radius: var(--radius-full) var(--radius-full) var(--radius-xl) var(--radius-xl);
 		box-shadow: var(--photo-shadow);
 	}
 
 	.home-hero__artwork {
-		display: none;
-	}
-
-	@media (width >= 48rem) {
-		.home-hero__frame {
-			display: grid;
-			grid-template-columns: repeat(12, minmax(0, 1fr));
-			align-items: start;
-			isolation: isolate;
-		}
-
-		.home-hero__crop {
-			grid-area: 1 / 1 / 2 / 8;
-		}
-
-		.home-hero__artwork {
-			--artwork-light: url('/assets/membrane-visuals/passage-website-left-light.svg');
-			--artwork-dark: url('/assets/membrane-visuals/passage-website-left-dark.svg');
-			display: block;
-			grid-area: 1 / 6 / 2 / -1;
-			align-self: end;
-			z-index: 1;
-			aspect-ratio: 5 / 4;
-			margin-block-end: calc(-1 * var(--space-4));
-			border: var(--border-default);
-			border-radius: inherit;
-			background-color: var(--color-bg-secondary);
-			background-position: right center;
-			background-repeat: no-repeat;
-			background-size: auto 92%;
-		}
+		--artwork-light: url('/assets/membrane-visuals/passage-website-left-light.svg');
+		--artwork-dark: url('/assets/membrane-visuals/passage-website-left-dark.svg');
+		grid-area: 1 / 1 / 2 / 7;
+		aspect-ratio: 5 / 4;
+		background-position: right center;
+		background-size: auto 100%;
+		background-repeat: no-repeat;
 	}
 
 	.home-hero__portrait {
@@ -223,62 +213,79 @@ const featuredTheme = await getEntry('themes', 'ia-na-educacao');
 		filter: var(--photo-warmth);
 	}
 
-	@media (width >= 64rem) {
-		.home-hero {
-			gap: var(--space-16);
-		}
+	.post-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		border-block-start: var(--border-default);
+	}
+
+	.post-list li {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+		align-items: center;
+		gap: var(--space-5);
+		padding-block: var(--space-6);
+		border-block-end: var(--border-default);
+	}
+
+	.post-list a {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: var(--space-3);
+		font: inherit;
+	}
+	.post-list :global(.content-date) { color: var(--color-text-secondary); }
+
+	@media (prefers-reduced-motion: no-preference) {
+		.home-hero__artwork { animation: trace-in var(--duration-slower) var(--ease-in-out); }
+		.home-hero__portrait { transition: scale var(--transition-slow); }
+		.home-hero__crop:is(:hover, :focus-visible) .home-hero__portrait { scale: 1.025; }
+	}
+
+	@keyframes trace-in {
+		from { opacity: 0; translate: calc(-1 * var(--space-2)) 0; }
 	}
 
 	@media (width < 48rem) {
-		.home {
-			--mp-gap: var(--space-10);
-		}
+		.home { --mp-gap: var(--space-10); }
 
 		.home-hero {
-			grid-template-columns: minmax(0, 1fr) clamp(5.5rem, 26vw, 8rem);
+			grid-template-columns: minmax(0, 1fr) clamp(5.5rem, 28vw, 9rem);
 			grid-template-areas:
+				'roles roles'
 				'name portrait'
 				'lede lede'
-				'roles roles'
 				'actions actions';
-			gap: var(--space-4);
-			padding-block: var(--space-6) 0;
+			gap: var(--space-5) var(--space-3);
+			padding-block: var(--space-8) 0;
 		}
 
-		.home-hero__intro {
-			display: contents;
-		}
+		.home-hero__intro { display: contents; }
+		.home-hero__roles { grid-area: roles; }
 
 		.home-hero__name {
 			grid-area: name;
-			font-size: clamp(var(--text-h1), 9vw, var(--text-display));
+			font-size: clamp(var(--text-h1), 11.2vw, 5rem);
 			overflow-wrap: anywhere;
 		}
 
 		.home-hero__lede { grid-area: lede; }
-		.home-hero__roles { grid-area: roles; }
-		.home-hero__actions {
-			grid-area: actions;
-			--mp-gap: var(--space-2);
-		}
-
+		.home-hero__actions { grid-area: actions; --mp-gap: var(--space-4); }
 		.home-hero__actions .mp-button {
 			--mp-button-height: var(--size-control-md);
 			--mp-button-padding: var(--space-3);
 			--mp-button-font-size: var(--text-body);
 		}
 
-		.home-hero__frame {
-			grid-area: portrait;
-			padding: 0 var(--space-1) var(--space-1) 0;
-			border-radius: 50% 50% var(--radius-lg) var(--radius-lg) / 42% 42% var(--radius-lg) var(--radius-lg);
-			background: var(--gradient-membrane);
-		}
+		.home-hero__frame { grid-area: portrait; display: block; }
+		.home-hero__artwork { display: none; }
+		.home-hero__portrait { transform: scale(1.25); transform-origin: 50% 20%; }
 
-		.home-hero__portrait {
-			aspect-ratio: 1;
-			transform: scale(1.5);
-			transform-origin: 50% 20%;
+		.post-list li {
+			grid-template-columns: minmax(0, 1fr);
+			gap: var(--space-2);
 		}
 	}
 

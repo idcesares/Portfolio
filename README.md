@@ -116,7 +116,7 @@ Esse índice alimenta a experiência client-side com Fuse.js e é entregue com c
 
 ### Design system
 
-O site é uma execução do **[Membrane Palette](https://github.com/idcesares/The-Membrane-Palette)** v2.2.0. A distribuição da biblioteca fica em [`design-system/`](./design-system/) (versão e commit em `membrane.lock.json`) e é atualizada com `pnpm sync:membrane`:
+O site é uma execução do **[Membrane Palette](https://github.com/idcesares/The-Membrane-Palette)** v3.0.0. A distribuição da biblioteca fica em [`design-system/`](./design-system/) (versão e commit em `membrane.lock.json`) e é atualizada com `pnpm sync:membrane`:
 
 - `membrane.css`: fontes auto-hospedadas com fallbacks métricos, tokens, base e os componentes `mp-*`, importado por `src/styles/global.css` como camada global única;
 - `components/membrane.js`: comportamentos (dialog da busca, toasts);
@@ -125,6 +125,8 @@ O site é uma execução do **[Membrane Palette](https://github.com/idcesares/Th
 - `brand/`: marcas outline usadas no cabeçalho, rodapé e favicon.
 
 O mesmo comando atualiza as ilustrações usadas na abertura e nos projetos em `public/assets/membrane-visuals/`, com arquivos claros e escuros da mesma revisão.
+O registro `data-tone="passage"` sinaliza uma mudança que o leitor pode acompanhar. Na página inicial, a escolha de material altera uma atividade de leitura e segue para o simulador pelo parâmetro `recurso`. Sem JavaScript, as três propostas ficam disponíveis para comparação. Ver [princípios de composição da versão 3](https://github.com/idcesares/The-Membrane-Palette/blob/v3.0.0/docs/composition/creative-latitude.md).
+
 O portfólio mantém a versão aprovada de `design-system/PROFILE.md` para as informações biográficas e o SEO.
 
 Documentação:

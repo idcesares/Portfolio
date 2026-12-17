@@ -219,9 +219,9 @@ export const devProjects: DevProject[] = [
 		id: 'membrane-design-system',
 		title: 'The Membrane Palette',
 		description:
-			'Design system de tokens e componentes que mantém calor humano e precisão digital na mesma interface, com dark mode e acessibilidade como estrutura, não remendo.',
+			'O sistema de design deste portfólio. No exemplo interativo, você escolhe quais detalhes de um passeio passam do desenho para o mapa.',
 		longDescription:
-			'Sistema de design orientado por uma metáfora simples: a interface como membrana entre o humano e o digital. A fonte de verdade usa tokens DTCG; o CSS gerado trabalha com OKLCH e light-dark(), e uma biblioteca de 35 componentes sem framework segue as mesmas regras. Gates automatizados verificam contraste WCAG AA, consistência entre os artefatos e acessibilidade em três navegadores. Este portfólio é construído com ela.',
+			'Como transformar o que percebo em algo que outra pessoa possa experimentar? Na Membrane Palette 3, você decide quais detalhes de um passeio entram no mapa e pode conferir o que ficou só no desenho. Os 35 componentes, as fontes e os tokens de cor do sistema também dão forma a este portfólio.',
 		img: '/assets/blog_imgs/membrane-palette.webp',
 		imgAlt: 'Showcase visual do design system The Membrane Palette',
 		techStack: [

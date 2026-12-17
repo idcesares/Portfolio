@@ -10,6 +10,7 @@
  * - Proper aspect ratio to prevent CLS
  */
 import { Image } from 'astro:assets';
+import { getMembraneArtworkStyle, getMembraneCoverArtwork } from '../utils/membrane-artwork';
 
 interface Props {
 	src: string | ImageMetadata;
@@ -42,10 +43,19 @@ const fetchPriority = isHero ? 'high' : 'auto';
 
 // Check if src is a string (public folder path) or imported image
 const isExternalOrPublic = typeof src === 'string';
+const artwork = getMembraneCoverArtwork(src);
 ---
 
 <figure class:list={['content-image', className, { 'content-image--hero': isHero }]}>
-	{isExternalOrPublic ? (
+	{artwork ? (
+		<div
+			class="content-image__artwork membrane-artwork"
+			role={alt ? 'img' : undefined}
+			aria-label={alt || undefined}
+			data-artwork={artwork}
+			style={getMembraneArtworkStyle(artwork)}
+		></div>
+	) : isExternalOrPublic ? (
 		<img 
 			src={src}
 			alt={alt}
@@ -80,6 +90,17 @@ const isExternalOrPublic = typeof src === 'string';
 		justify-items: center;
 		gap: var(--space-3);
 		margin: 0;
+	}
+
+	.content-image__artwork {
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		background-color: var(--color-bg-primary);
+		background-position: center;
+		background-size: contain;
+		background-repeat: no-repeat;
+		border-radius: var(--photo-border-radius);
+		box-shadow: var(--photo-shadow);
 	}
 
 	.content-image__img {

@@ -1,17 +1,25 @@
 ---
+import { getMembraneArtworkStyle, type MembraneArtwork } from '../utils/membrane-artwork';
+
 interface Props {
 	title: string;
 	tagline?: string;
 	align?: 'start' | 'center';
+	artwork?: MembraneArtwork;
 }
 
-const { align = 'center', tagline, title } = Astro.props;
+const { align = 'center', tagline, title, artwork } = Astro.props;
 ---
 
 <header class="mp-stack page-hero" data-gap="4" data-hero-align={align}>
-	<h1 class="type-display">{title}</h1>
-	{tagline && <p class="mp-text type-body-lg" data-tone="muted" data-measure>{tagline}</p>}
-	<slot />
+	<div class="mp-stack page-hero__copy" data-gap="4">
+		<h1 class="type-display">{title}</h1>
+		{tagline && <p class="mp-text type-body-lg" data-tone="muted" data-measure>{tagline}</p>}
+		<slot />
+	</div>
+	{artwork && (
+		<div class="membrane-artwork page-hero__art" data-artwork={artwork} style={getMembraneArtworkStyle(artwork)} aria-hidden="true"></div>
+	)}
 </header>
 
 <style>
@@ -20,8 +28,27 @@ const { align = 'center', tagline, title } = Astro.props;
 		text-wrap: balance;
 	}
 
-	.page-hero[data-hero-align='center'] {
+	.page-hero[data-hero-align='center'] .page-hero__copy {
 		align-items: center;
 		text-align: center;
+	}
+
+	.page-hero__art { display: none; }
+
+	@media (width >= 48rem) {
+		.page-hero:has(.page-hero__art) {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) clamp(10rem, 20vw, 18rem);
+			align-items: center;
+			gap: var(--space-8);
+		}
+
+		.page-hero__art {
+			display: block;
+			aspect-ratio: 4 / 3;
+			background-position: center;
+			background-size: contain;
+			background-repeat: no-repeat;
+		}
 	}
 </style>

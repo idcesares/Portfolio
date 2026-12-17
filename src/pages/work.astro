@@ -25,12 +25,15 @@ const themes = await getCollection('themes');
 	<main id="main-content" tabindex="-1" class="mp-container mp-section mp-stack" data-gap="10">
 		<Hero
 			title="Meus trabalhos"
-			tagline="O rastro de entregas, projetos e programas. Filtre por tema pra achar o que interessa."
+			artwork="learning-loop"
+			tagline="Palestras, pesquisas e experiências de formação. Escolha um tema para acompanhar uma pergunta em diferentes trabalhos."
 			align="start"
 		>
-			{themes.map(({ id, data }) => (
-				<a class="mp-link" data-variant="standalone" href={`/temas/${id}/`}>Explorar {data.title}</a>
-			))}
+			<div class="mp-cluster" data-gap="4">
+				{themes.map(({ id, data }) => (
+					<a class="mp-link" data-variant="standalone" href={`/temas/${id}/`}>Explorar {data.title}</a>
+				))}
+			</div>
 		</Hero>
 		<section aria-labelledby="listing-title" data-animate>
 			<h2 id="listing-title" class="mp-visually-hidden">Todos os trabalhos</h2>
