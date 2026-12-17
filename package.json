@@ -24,7 +24,7 @@
     "@astrojs/mdx": "^8.1.6",
     "@astrojs/node": "11.1.14",
     "@astrojs/partytown": "^2.1.9",
-    "@astrojs/rss": "^4.0.19",
+    "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.6",
     "@astrojs/vercel": "^11.0.22",
     "@lucide/astro": "^1.81.0",
