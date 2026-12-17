@@ -4,6 +4,7 @@ import MainHead from '../components/MainHead.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import CookieConsent from '../components/CookieConsent.astro';
+import ArtworkMotion from '../components/ArtworkMotion.astro';
 import { SITE_LANGUAGE, type SocialImage } from '../utils/seo';
 
 interface Props {
@@ -46,6 +47,7 @@ const { title, description, image, ogType, article, structuredData } = Astro.pro
 
 		<div class="mp-toast-region" aria-live="polite"></div>
 		<CookieConsent />
+		<ArtworkMotion />
 		<SpeedInsights />
 
 		<script>

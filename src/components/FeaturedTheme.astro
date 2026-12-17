@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { getThemeCover, getThemeWork } from '../utils/theme-content';
+import { lessonResources } from '../data/lesson-resources';
 import Icon from './Icon.astro';
 
 interface Props {
@@ -12,78 +13,116 @@ const { theme } = Astro.props;
 const cover = getThemeCover(await getThemeWork(theme));
 ---
 
-<section class="mp-card theme-feature" data-variant="featured" aria-labelledby="featured-theme-title">
-	<div class="mp-stack theme-feature__copy" data-gap="4">
-		<p class="mp-card__overline">{theme.data.title}</p>
-		<h2 class="type-h1" id="featured-theme-title">Onde a IA ajuda no planejamento de aulas?</h2>
-		<p class="mp-text" data-tone="muted" data-measure>
-			Da conversa no Congresso da Rede Sesc de Educação ao Prof. GPT, uma ferramenta para escrever prompts com objetivos e contexto de sala de aula.
+<section class="theme-feature" aria-labelledby="featured-theme-title">
+	<div class="mp-stack" data-gap="4">
+		<a class="mp-link type-label" href={`/temas/${theme.id}/`}>{theme.data.title}</a>
+		<h2 class="type-h1" id="featured-theme-title">A mesma aula, com outros recursos</h2>
+		<p class="mp-text" data-measure>
+			Como distinguir fato de opinião numa notícia? Neste exemplo, o objetivo da aula é o mesmo.
+			O que muda é o material que a turma tem à mão.
 		</p>
+		<fieldset class="mp-fieldset" hidden>
+			<legend class="mp-fieldset__legend">O que você tem na sala?</legend>
+			<div class="mp-cluster" data-gap="5">
+				{lessonResources.map(({ id, label }, index) => (
+					<label class="mp-choice">
+						<input class="mp-radio" type="radio" name="recurso" value={id} checked={index === 0} />
+						{label}
+					</label>
+				))}
+			</div>
+		</fieldset>
+		<div class="mp-stack" data-gap="4" aria-live="polite" aria-atomic="true">
+			{lessonResources.map(({ id, description, activity }) => (
+				<div class="mp-quote" data-tone="passage" data-activity={id}>
+					<p class="type-label mp-text" data-tone="digital">{description}</p>
+					<p class="mp-quote__text">{activity}</p>
+				</div>
+			))}
+		</div>
 		<div class="mp-cluster" data-gap="4">
-			<a class="mp-button" data-variant="secondary" href={`/temas/${theme.id}/`}>
-				Explorar o tema <Icon icon="arrow-right" />
+			<a class="mp-button" data-variant="secondary" href={`/temas/${theme.id}/#simulador`} data-simulator>
+				Montar o pedido à IA <Icon icon="arrow-right" />
 			</a>
 			<a class="mp-link" href="/temas/">Ver todos os temas</a>
 		</div>
 	</div>
 	{cover && (
-		<div class="mp-card__media theme-feature__media">
+		<figure class="mp-stack" data-gap="3">
 			<Image
 				src={cover.src}
 				alt={cover.alt}
 				width={960}
 				widths={[360, 480, 640, 960, 1280]}
-				sizes="(min-width: 80em) 680px, (min-width: 48em) 52vw, (min-width: 40em) 90vw, calc(100vw - 3rem)"
+				sizes="(min-width: 80em) 560px, (min-width: 48em) 44vw, calc(100vw - 3rem)"
 				loading="lazy"
 				decoding="async"
 			/>
-		</div>
+			<figcaption>
+				<a class="mp-link" data-variant="standalone" href={`/work/${cover.entry.id}/`}>
+					A conversa sobre IA no Congresso da Rede Sesc
+				</a>
+			</figcaption>
+		</figure>
 	)}
 </section>
 
+<script>
+	const feature = document.querySelector('.theme-feature');
+	const controls = feature?.querySelector('fieldset');
+	const simulator = feature?.querySelector<HTMLAnchorElement>('[data-simulator]');
+	if (controls && simulator && feature) {
+		const activities = feature.querySelectorAll<HTMLElement>('[data-activity]');
+		const update = () => {
+			const choice = controls.querySelector<HTMLInputElement>('input:checked');
+			if (!choice) return;
+			for (const activity of activities) activity.hidden = activity.dataset.activity !== choice.value;
+			simulator.search = new URLSearchParams({ recurso: choice.value }).toString();
+		};
+		controls.addEventListener('change', update);
+		update();
+		controls.hidden = false;
+	}
+</script>
+
 <style>
 	.theme-feature {
-		--mp-card-padding: 0;
-		--mp-card-bg: var(--color-bg-elevated);
 		display: grid;
-		gap: 0;
-		overflow: hidden;
+		gap: var(--space-8);
+		align-items: center;
+		border-block: var(--border-default);
+		padding-block: var(--space-12);
 	}
 
-	.theme-feature__copy {
-		padding: var(--space-6);
-		align-self: center;
+	.theme-feature .type-label { width: fit-content; }
+
+	.theme-feature .mp-link,
+	.mp-choice {
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--size-touch-target);
 	}
 
-	.theme-feature__copy h2 {
-		text-wrap: balance;
-	}
-
-	.theme-feature__media {
-		grid-row: 1;
+	.mp-quote {
 		margin: 0;
-		border-radius: 0;
+		padding-inline-start: var(--space-4);
+	}
+
+	.mp-quote__text { margin-block-start: var(--space-2); }
+
+	figure img {
+		width: 100%;
+		border-radius: var(--photo-border-radius);
+		box-shadow: var(--photo-shadow);
 	}
 
 	@media (width >= 48rem) {
-		.theme-feature:has(.theme-feature__media) {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 9fr);
+		.theme-feature:has(figure) {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			gap: clamp(var(--space-8), 6vw, var(--space-20));
+			padding-block: var(--space-16);
 		}
 
-		.theme-feature__copy {
-			padding: var(--space-8);
-		}
-
-		.theme-feature__media {
-			grid-column: 2;
-			aspect-ratio: auto;
-			min-height: 100%;
-		}
-	}
-
-	@media (width >= 64rem) {
-		.theme-feature__copy {
-			padding: var(--space-10);
-		}
+		figure { grid-area: 1 / 1; }
 	}
 </style>

@@ -1,10 +1,11 @@
 ---
 export const prerender = true;
 
-import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import Workshop from '../assets/covers/aprendizagem-criativa-firjan.webp';
 import ContactCTA from '../components/ContactCTA.astro';
-import Hero from '../components/Hero.astro';
-import { AUTHOR_PROFILE_PATH, getPersonId, getSiteStructuredData } from '../utils/seo';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { AUTHOR_PROFILE_PATH, getPersonId, getSiteStructuredData, SOCIAL_LINKS } from '../utils/seo';
 
 const site = Astro.site ?? new URL('https://www.dcesares.dev');
 const pageUrl = new URL(AUTHOR_PROFILE_PATH, site).toString();
@@ -17,37 +18,210 @@ const structuredData = [
 		mainEntity: { '@id': getPersonId(site) },
 	},
 ];
+
+// Keep the same pair in the gallery when the reader starts a new comparison.
+const photographs = [
+	{
+		slug: 'saude-cobblestone-alley',
+		alt: 'Pessoas caminham por uma rua de pedra na Saúde, entre sobrados, fios e um toldo listrado.',
+	},
+	{
+		slug: 'cobblestone-low-angle-run',
+		alt: 'Vista rente ao chão. Os paralelepípedos ocupam o primeiro plano e uma pessoa aparece ao longe, diante de um prédio claro.',
+	},
+];
+const comparison = new URL('diptych', SOCIAL_LINKS.photography);
+comparison.searchParams.set('left', photographs[0].slug);
+comparison.searchParams.set('right', photographs[1].slug);
+
+const stride = 96;
 ---
 
 <BaseLayout
 	title="Sobre"
-	description="Isaac D'Césares traduz IA, blockchain e sistemas emergentes em prática educacional. Pesquisador, educador e desenvolvedor."
+	description="Sou Isaac D'Césares, professor, pesquisador e desenvolvedor. Escrevo sobre o que aprendo em sala de aula, nos projetos que crio e nas ruas que fotografo."
 	structuredData={structuredData}
 >
-	<main id="main-content" tabindex="-1" class="mp-container mp-section about">
-		<Hero title="Sobre" tagline="Pesquiso, ensino e construo tecnologias que ampliam a forma como aprendemos." align="start" />
-		<img
-			class="about__photo"
-			width="873"
-			height="1553"
-			src="/assets/at-work.webp"
-			alt="Isaac D'Césares em uma palestra"
-			loading="eager"
-			decoding="async"
-		/>
-		<article class="mp-prose about__prose type-body-lg" data-animate>
-			<p>Acredito que tecnologia só faz sentido quando potencializa pessoas. Por isso, trabalho traduzindo tecnologias emergentes em experiências que ressignificam como pessoas e instituições aprendem.</p>
+	<main id="main-content" tabindex="-1" class="mp-container about">
+		<header class="opening">
+			<div class="mp-stack opening__copy" data-gap="6">
+				<p class="mp-text type-label" data-tone="digital">Sobre mim · Isaac D'Césares</p>
+				<h1 class="type-display">O que muda quando aprendemos a olhar <em>de outro jeito?</em></h1>
+				<p class="type-body-lg">
+					Para fazer esse autorretrato, apontei a câmera para o teto. Gosto de como o jogo de espelhos causou esse efeito caleidoscópico.
+				</p>
+				<p class="type-body-lg">
+					A sala de aula tem um pouco disso. Nas aulas de computação que eu dou, gosto especialmente quando uma pergunta da turma me faz repensar o que eu mesmo acabei de explicar.
+				</p>
+			</div>
+			<div class="opening__photos">
+				<img
+					class="opening__portrait"
+					src="/assets/about/autorretrato.webp"
+					width="574" height="1024"
+					alt="Autorretrato de Isaac D'Césares com a câmera junto ao rosto, refletido nos espelhos do teto."
+					loading="eager" decoding="async" fetchpriority="high"
+				/>
+				<Image
+					class="opening__workshop"
+					src={Workshop}
+					width={640}
+					sizes="(min-width: 80em) 280px, (min-width: 48em) 22vw, 40vw"
+					alt="Isaac de microfone na mão, entre as mesas de uma oficina com educadores na Casa Firjan."
+					loading="eager" decoding="async"
+				/>
+			</div>
+		</header>
 
-			<p>Hoje, atuo como Coordenador de Tecnologias Educacionais, Departamento Nacional do Sesc. Na academia, sou mestrando em Ciência da Computação no PPGI/UFRJ, pesquisando Tecnologias Emergentes, como Inteligência Artificial e Blockchain, com foco em arquiteturas que conectam Ciência de Dados a impacto socioeconômico verificável.</p>
+		<section class="chapter experiment" aria-labelledby="motivation">
+			<h2 class="type-h2" id="motivation">O que me move</h2>
+			<div class="mp-stack type-body-lg experiment__copy" data-gap="4">
+				<p>
+					Quando li <a class="mp-link" href="/work/papert-mindstorms-construcionismo-aprendizagem-criativa/"><i>Mindstorms</i>, de Seymour Papert</a>,
+					uma expressão ficou comigo. Ele falava em <span class="mp-text" data-tone="passage">“objetos para pensar com”</span>.
+				</p>
+				<p>
+					Penso nisso quando escrevo um programa e o resultado sai diferente do que imaginei.
+					Posso mudar uma linha, testar de novo e descobrir onde meu raciocínio tomou outro rumo.
+				</p>
+				<p>Experimente com este desenho. São cinco traços do mesmo tamanho. O que acontece se você mudar só o ângulo de cada giro?</p>
+				<fieldset class="mp-fieldset">
+					<legend class="mp-fieldset__legend">Giro à direita depois de cada traço</legend>
+					<div class="mp-cluster" data-gap="6">
+						<label class="mp-choice"><input class="mp-radio" type="radio" id="turn-72" name="giro" value="72" checked />72°</label>
+						<label class="mp-choice"><input class="mp-radio" type="radio" id="turn-144" name="giro" value="144" />144°</label>
+					</div>
+				</fieldset>
+			</div>
+			<div class="experiment__result">
+				<svg viewBox="0 0 240 192" fill="none" aria-hidden="true">
+					<defs>
+						<pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse">
+							<circle cx="6" cy="6" r="1" fill="var(--color-border-emphasis)" />
+						</pattern>
+					</defs>
+					<rect width="240" height="192" fill="url(#dots)" />
+					<!-- Each turn starts at the end of the previous stroke, even mid-transition. -->
+					<g class="trace" style={`--stride: ${stride}px`} stroke="currentColor" stroke-width="3" stroke-linecap="round">
+						<line x2={stride} />
+						<g>
+							<line x2={stride} />
+							<g>
+								<line x2={stride} />
+								<g>
+									<line x2={stride} />
+									<g>
+										<line x2={stride} />
+										<circle cx={stride} r="5" fill="var(--color-human-text)" stroke="var(--color-bg-primary)" stroke-width="2" />
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+				</svg>
+				<output class="type-small" for="turn-72 turn-144">
+					<span class="pentagon">Pentágono</span>
+					<span class="star">Estrela de cinco pontas</span>
+				</output>
+			</div>
+		</section>
 
-			<p>Minha trajetória combina prática e pesquisa em EdTech, IA, Cultura Digital, Transformação Digital e Design de Experiências de Aprendizagem. Trabalhei com educadores e estudantes em soluções alinhadas a documentos norteadores da Educação Digital, como a BNCC Computação e a Política Nacional de Educação Digital.</p>
+		<section class="chapter" aria-labelledby="research">
+			<h2 class="type-h2" id="research">Onde trabalho e o que investigo</h2>
+			<div class="mp-stack type-body-lg" data-gap="4">
+				<p>
+					Sou Coordenador de Tecnologias Educacionais no Departamento Nacional do Sesc e professor no ensino superior.
+					Quando trabalho com outros educadores, gosto de começar por uma pergunta.
+					O que a turma vai poder criar com a tecnologia que a gente escolheu ou produziu?
+				</p>
+				<p>
+					Na <a class="mp-link" href="/work/aprendizagem-criativa-3-encontro-educadores-firjan/">oficina na Casa Firjan</a>
+					que aparece na foto, por exemplo, os educadores usaram IA para explorar possíveis soluções
+					para problemas socioambientais.
+				</p>
+				<p>
+					Também sou mestrando em Ciência da Computação no PPGI/UFRJ. Pesquiso inteligência artificial,
+					blockchain e ciência de dados. No <a class="mp-link" href="/work/learnchain-educacao-festival-ufrj-2024/">LearnChain</a>,
+					investigamos como os autores podem definir as regras de compartilhamento
+					dos materiais educativos que criam.
+				</p>
+				<a class="mp-link" data-variant="standalone" href="/work/">Ver trabalhos e palestras</a>
+			</div>
+		</section>
 
-			<p>Também sou professor no Ensino Superior, articulador do Núcleo Rio da Rede Brasileira de Aprendizagem Criativa e voluntário em projetos de ações socioeducativas. Tenho formações pela Universidade de Stanford (Educação Inovadora), The Hebrew University of Jerusalem (Innovation Leadership), Fundação Dom Cabral (Transformação Digital) e FGV (Ciência de Dados), além de certificações como Educador Inovador Google, Microsoft Innovative Educator e Instrutor CISCO.</p>
+		<section class="chapter" aria-labelledby="software">
+			<h2 class="type-h2" id="software">O que construo</h2>
+			<div class="mp-stack type-body-lg" data-gap="4">
+				<p>
+					Na graduação, quando alguém precisava me passar um trecho de código durante a aula,
+					a gente combinava um endereço no Dontpad. Bastava abrir a mesma página e escrever ali.
+				</p>
+				<p>
+					Com o tempo, quis voltar àquela ideia. E se desse para organizar o texto em Markdown
+					e continuar escrevendo quando a internet caísse? Foi assim que nasceu o
+					<a class="mp-link" href="/blog/padline/">Padline</a>.
+					Para escrever junto, ainda basta combinar um endereço.
+				</p>
+				<p>
+					No <a class="mp-link" href="/blog/">blog</a>, conto como cheguei a essas escolhas e
+					o que aprendi pelo caminho.
+				</p>
+				<div class="mp-cluster" data-gap="5">
+					<a class="mp-button" data-variant="secondary" href="/blog/padline/#demonstracao">Ver o Padline em dupla</a>
+					<a class="mp-link" data-variant="standalone" href="/dev/">Outros projetos em código</a>
+				</div>
+			</div>
+		</section>
 
-			<p>Parte dessa investigação aparece nos <a href="/dev/">projetos em código</a>; outra parte, nos <a href="/work/">trabalhos e colaborações</a>. No <a href="/blog/">blog</a>, compartilho métodos, decisões e perguntas que continuam abertas.</p>
+		<section class="chapter photography" aria-labelledby="photography">
+			<div class="mp-stack" data-gap="5">
+				<h2 class="type-h1" id="photography">Como olho para o mundo</h2>
+				<p class="type-body-lg">
+					Na Saúde, no Rio de Janeiro, fotografei uma rua entre os sobrados. O caminho de pedra
+					leva o olhar lá para o fundo, atrás de quem passa.
+				</p>
+				<p class="type-body-lg">
+					Na outra foto, baixei a câmera até quase encostar no chão.
+					Agora, o que me chama a atenção é o espaço entre uma pedra e outra.
+				</p>
+				<p class="type-h3"><em>Onde o seu olhar parou?</em></p>
+			</div>
+			<div class="mp-stack" data-gap="4">
+				<div class="photography__pair">
+					{photographs.map(({ slug, alt }) => (
+						<img src={`/assets/about/${slug}.webp`} alt={alt} width="575" height="1024" loading="lazy" decoding="async" />
+					))}
+				</div>
+				<div class="mp-cluster" data-gap="5">
+					<a class="mp-link" data-variant="standalone" href={comparison.href}>Montar outro par de fotos</a>
+					<a class="mp-link" href={SOCIAL_LINKS.photography}>Ver a galeria</a>
+				</div>
+			</div>
+		</section>
 
-			<p>Se esse cruzamento entre educação, tecnologia e propósito te interessa, vamos cocriar?</p>
-		</article>
+		<details class="mp-accordion credentials">
+			<summary class="mp-accordion__summary">Formação, certificações e outras atividades</summary>
+			<div class="mp-accordion__content mp-stack" data-gap="6">
+				<div class="mp-stack" data-gap="2">
+					<h2 class="type-h4">Formação complementar</h2>
+					<ul class="mp-stack" data-gap="2">
+						<li>Educação Inovadora — Universidade de Stanford</li>
+						<li><span lang="en">Innovation Leadership — The Hebrew University of Jerusalem</span></li>
+						<li>Transformação Digital — Fundação Dom Cabral</li>
+						<li>Ciência de Dados — FGV</li>
+					</ul>
+				</div>
+				<div class="mp-stack" data-gap="2">
+					<h2 class="type-h4">Certificações</h2>
+					<p>Educador Inovador Google, <span lang="en">Microsoft Innovative Educator</span> e Instrutor Cisco.</p>
+				</div>
+				<div class="mp-stack" data-gap="2">
+					<h2 class="type-h4">Atuação em rede</h2>
+					<p>Sou articulador do Núcleo Rio da Rede Brasileira de Aprendizagem Criativa e voluntário em projetos socioeducativos.</p>
+					<p>Também trabalhei com educadores e estudantes em projetos alinhados à BNCC Computação e à Política Nacional de Educação Digital.</p>
+				</div>
+			</div>
+		</details>
 	</main>
 
 	<ContactCTA />
@@ -55,46 +229,126 @@ const structuredData = [
 
 <style>
 	.about {
-		display: grid;
-		gap: var(--space-12);
+		--chapter-space: clamp(var(--space-10), 6vw, var(--space-20));
 	}
 
-	.about__photo {
+	.opening, .chapter {
+		display: grid;
+		gap: var(--space-6);
+		padding-block: var(--chapter-space);
+	}
+
+	.opening__copy { align-self: center; }
+	.opening__copy p { max-width: 50ch; }
+	.opening__copy .type-label { font-weight: var(--weight-semibold); }
+	.opening h1 { font-size: clamp(var(--text-h1), 4.45vw, 4rem); }
+
+	.opening em, .photography em {
+		color: var(--color-human-text);
+		font-weight: var(--weight-medium);
+	}
+
+	.opening__photos {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		align-items: end;
+		width: min(100%, 26rem);
+		justify-self: center;
+	}
+
+	.opening__photos img {
+		display: block;
 		width: 100%;
-		max-height: 32rem;
-		object-fit: cover;
-		object-position: center 20%;
 		border-radius: var(--photo-border-radius);
 		box-shadow: var(--photo-shadow);
-		filter: var(--photo-warmth);
 	}
 
-	/* Drop cap in the human register. */
-	.about__prose > p:first-of-type::first-letter {
-		float: inline-start;
-		padding-inline-end: var(--space-2);
-		color: var(--color-human-text);
-		font-family: var(--font-serif);
-		font-size: 3.5em;
-		font-weight: var(--weight-bold);
-		line-height: 0.9;
+	.opening__portrait { grid-area: 1 / 5 / 2 / -1; }
+
+	.opening__workshop {
+		grid-area: 1 / 1 / 2 / 7;
+		margin-block-end: var(--space-6);
+		border: var(--space-2) solid var(--color-bg-primary);
 	}
 
-	@media (width >= 64rem) {
-		.about {
+	.chapter {
+		border-block-start: var(--border-default);
+	}
+
+	.chapter .mp-link { font-size: inherit; }
+	.chapter a[data-variant="standalone"] { width: fit-content; font-size: var(--text-body); }
+
+	.experiment .mp-choice { align-items: center; min-height: var(--size-touch-target); }
+
+	.experiment__result {
+		width: min(100%, 16rem);
+		text-align: center;
+		color: var(--color-digital-text);
+	}
+
+	.experiment__result svg { display: block; width: 100%; margin-block-end: var(--space-2); }
+	/* Center the two resting shapes in the 240 × 192 drawing area. */
+	.trace {
+		--turn: 72deg;
+		transform: translate(72px, 22px);
+	}
+
+	.trace g { transform: translateX(var(--stride)) rotate(var(--turn)); }
+
+	.experiment:has(#turn-144:checked) .trace {
+		--turn: 144deg;
+		transform: translate(72px, 85px);
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.trace, .trace g { transition: transform var(--duration-slower) var(--ease-in-out); }
+	}
+
+	.experiment .star { display: none; }
+	.experiment:has(#turn-144:checked) .pentagon { display: none; }
+	.experiment:has(#turn-144:checked) .star { display: inline; }
+
+	.photography__pair {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-3);
+	}
+
+	.photography__pair img {
+		width: 100%;
+		height: auto;
+		border-radius: var(--radius-sm);
+	}
+
+	.photography .mp-cluster a { display: inline-flex; align-items: center; min-height: var(--size-touch-target); }
+	.credentials ul { margin: 0; padding-inline-start: var(--space-5); }
+	.credentials .mp-accordion__content { padding-block: var(--space-5) var(--space-8); }
+
+	@media (width >= 48rem) {
+		.opening, .chapter { gap: clamp(var(--space-8), 6vw, var(--space-24)); }
+		.opening { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+		.opening__photos { width: 100%; }
+
+		.chapter {
 			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-			align-items: start;
 		}
 
-		.about :global(.page-hero) {
-			grid-column: 1 / -1;
+		.chapter h2 { max-width: 16ch; }
+		.chapter.experiment { row-gap: var(--space-6); grid-template-rows: auto 1fr; }
+		.experiment__copy { grid-area: 1 / 2 / 3 / 3; }
+		.photography { align-items: center; }
+		.credentials .mp-accordion__content {
+			display: grid;
+			grid-template-columns: 1.25fr 1fr 1fr;
+			gap: var(--space-8);
 		}
+	}
 
-		.about__photo {
-			position: sticky;
-			top: calc(var(--size-nav) + var(--space-8));
-			max-height: none;
-			aspect-ratio: 3 / 4;
-		}
+	@media (width < 48rem) {
+		.opening__copy { display: contents; }
+		.opening__photos { grid-row: 3; width: min(90%, 21rem); }
+		.opening__workshop { margin-block-end: var(--space-3); border-width: var(--space-1); }
+		.opening h1 { font-size: clamp(var(--text-h1), 9vw, var(--text-display)); }
+		.experiment__result { justify-self: center; }
 	}
 </style>

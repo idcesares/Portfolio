@@ -7,11 +7,45 @@ Versioning follows semantic conventions: breaking token renames or removals incr
 
 ## [Unreleased]
 
+## [3.0.0] — 2026-12-17
+
+A major release. The CDN pins and `package.json` move to 3.0.0 together in this release.
+
+### Why
+
+Membrane 3 redefines what the system is for. The membrane is no longer a translation zone between a human and a digital side. **It is the passage between what Isaac notices and what someone else can experience for themselves.** [`docs/VISION.md`](docs/VISION.md) states the principle: let a person change one assumption, inspect the consequence and keep their own judgment. This release puts that definition in every authority, gives the crossing its own register, and makes the showcase opening something a reader can do, not only read about.
+
+### Removed (breaking)
+
+- **`--text-sm`, `--text-base`, `--text-md`, `--text-lg`, `--text-xl`.** Deprecated since 2.1. Using one now fails the component and example CSS lint as an unknown token.
+- **The `.theme-dark` class.** Deprecated since 2.1. Use `data-theme="dark"` (it also accepts `"light"` and works on any subtree).
+
+**Migration.** Search your CSS and HTML and replace:
+
+| Removed | Use |
+|---|---|
+| `var(--text-sm)` | `var(--text-small)` |
+| `var(--text-base)` | `var(--text-body)` |
+| `var(--text-md)` | `var(--text-h4)` |
+| `var(--text-lg)` | `var(--text-h3)` |
+| `var(--text-xl)` | `var(--text-h2)` |
+| `class="theme-dark"` | `data-theme="dark"` |
+
+Pages pinned to `@2.2.0` or `@2` keep working unchanged.
+
 ### Added
 
+- **Passage register.** `data-tone="passage"` on Tag, Card, Text and Quote marks the place where one reading becomes another: the detail a map leaves out, a line beside its translation, the change between two versions. It adds no hue. A boundary, stripe or underline runs from `--color-passage-start` (terracotta) to `--color-passage-end` (teal), and the text stays neutral. Both tokens are contrast-gated (≥4.5:1 as text, ≥3:1 as a boundary) and exported to Tailwind as `--color-mp-passage-start` / `--color-mp-passage-end` (utilities such as `border-mp-passage-start`). In forced-colors mode the gradients give way to system-colored borders and underlines. Status components do not accept it: a crossing is not a status.
+- **The showcase opening is interactive.** "From a drawing to a map" now has three details along the walk (the puddle, a bench, a tree's shadow) and a "Keep on the map" choice for each. A kept detail appears on the map as a passage marker at the nearest grid point, and a polite live region says what stays only in the drawing. The drawing itself never changes. Without JavaScript the static sequence and its sentence remain.
+- **Verbal guard covers every public sample surface.** `npm run check:verbal` now reads the showcase, every component README, every example page and the report figures. It fails when Isaac's name sits beside a course, audience or metric, or when sample content reports people trained or reached as a record. It also requires the single membrane definition in BRAND-VOICE, DESIGN-SYSTEM, AGENTS, CLAUDE and `llms.txt`, and a link to the vision from the agent entry points. `scripts/tests/verbal-guards.test.mjs` proves each rule fails when broken.
+- **Behavior-hook lint.** `build:components` fails when `membrane.js` reads a `data-mp-*` attribute that no component README documents. The CSS coverage lint could not see attributes only the script reads.
+- **Portuguese marked in the HTML guides.** Paragraphs, list items and table cells written in Portuguese (observed writing, bilingual examples, the pt-BR bio) render with `lang="pt-BR"`, so screen readers switch pronunciation (WCAG 3.1.2).
+- **Generating on demand.** A contract for pieces an agent makes in the moment, such as a widget streamed into a chat sandbox (CopilotKit's Open Generative UI, a Claude artifact) or an answer drawn as a diagram. [`docs/composition/generative.md`](docs/composition/generative.md) starts from the idea (what was noticed, who receives it, what crosses over), maps ideas to forms, and sets the sandbox contract: the idea declared in `<meta name="membrane-idea">`, Membrane as the only thing loaded, nothing transmitted, tokens in SVG paint too. `npm run check:generated -- <file>` checks a piece against the repository's own lint rules and that contract, reading the committed manifest and token source, so it runs without a build. [`examples/generative-starter.html`](examples/generative-starter.html) is the skeleton; [`examples/generated-specimen.html`](examples/generated-specimen.html) is a complete piece that passes. The build and the verbal guard now share their rules through `scripts/lib/lint.mjs` and `scripts/lib/verbal.mjs`, so the checker cannot drift from them.
+- **Language follows the audience.** Membrane is language-ready, not translated. The authorities stay in English, one source for every agent; each piece takes its language from its audience; observed writing and bios keep the language they were written in. The rule is in `AGENTS.md`, `CLAUDE.md`, `BRAND-VOICE.md` and `DESIGN-SYSTEM.md` §16.2, and `check:verbal` requires it. [`examples/language-ready.html`](examples/language-ready.html) renders the text-bearing components in pt-BR; `tests/language-ready.spec.mjs` checks the generated labels, `Intl` number and date formats and phone-width overflow.
+- **Documented label hooks.** Combobox result counts follow the nearest `lang` (Portuguese or English) and accept `data-mp-empty`, `data-mp-one` and `data-mp-many`. Toast dismiss buttons follow the page or trigger language and accept `closeLabel` / `data-mp-toast-close-label`. Any `pt` tag counts as Portuguese (`pt`, `pt-BR`, `pt_BR`), and every `{n}` in a custom count is filled.
 - Passage artwork presets for website openings, slides and portrait cards. The visual specimen previews English and Brazilian Portuguese titles and offers themed SVG downloads. A keyboard-operated motion study shows a drawn gesture and a stepped route through the same four points.
 
-- **Component-token contrast gate:** `npm run build:components` now measures the pairs each component paints through its `--mp-*` knobs (`COMPONENT_GATE`, 258 checks across 13 components), for the defaults and for every tone, variant or state rule that reassigns a knob, in both modes and over page and card surfaces. The token gate only measured semantic pairs, so a variant could pair two individually valid tokens below the minimum without failing. The WCAG math moved to `scripts/lib/contrast.mjs`, shared by both gates. The showcase lists every gated pair in a generated Component Contrast table under the token matrix (worst case per mode, linked to each reference page).
+- **Component-token contrast gate:** `npm run build:components` now measures the pairs each component paints through its `--mp-*` knobs (`COMPONENT_GATE`, 274 checks across 14 components), for the defaults and for every tone, variant or state rule that reassigns a knob, in both modes and over page and card surfaces. The token gate only measured semantic pairs, so a variant could pair two individually valid tokens below the minimum without failing. The WCAG math moved to `scripts/lib/contrast.mjs`, shared by both gates. The showcase lists every gated pair in a generated Component Contrast table under the token matrix (worst case per mode, linked to each reference page).
 - **Component reference pages:** `reference/` holds one generated page per component (and an index): live examples with their HTML, the README guidance, classes, attributes and states, component tokens with resolved light and dark values, and the contrast pairs the build verified. The showcase gallery links each component to its page; the pages ship on the site and are covered by html-validate, axe in both themes, the link and self-containment checks. The manifest gains `contrast` per component (worst ratio per pair and mode, with the rule it came from).
 - **Token values module:** `tokens/tokens.mjs` (+ `tokens.d.mts`, exported as `./tokens.mjs`) gives every public token's CSS reference and light/dark color values, with `tokenValue(name, scheme)` and `chartColors(scheme)`, for canvas, chart libraries and native code. Names are exactly `MpToken`: primitives and deprecated aliases don't compile.
 - **CDN surface test:** `npm run test:build` now checks the repository as jsDelivr serves it: every CDN link is pinned to the package version and names a git-tracked file, every `url()` in the shipped stylesheets resolves to a tracked file, and every package export and llms.txt link is tracked. A file that exists locally but was never committed would pass every browser test and still 404 for consumers.
@@ -27,6 +61,13 @@ Versioning follows semantic conventions: breaking token renames or removals incr
 - **Delivery and coverage:** the showcase, README, specification and generated agent index link to composition guidance; the site build ships and inlines it. Accessibility, phone-overflow and link suites discover every example page, with additional deck navigation, enlarged-text and print checks.
 
 ### Changed
+
+- **One definition of the membrane.** README, DESIGN-SYSTEM §2.1 and §2.5, AGENTS, CLAUDE, `llms.txt` and the membrane figure now use the definition from BRAND-VOICE. The "translation zone" wording and the "pedagogical" human register are gone; the register table gains the passage row. The README and `llms.txt` link to [`docs/VISION.md`](docs/VISION.md), which was built into the site but linked from nowhere.
+- **Sample content follows the new direction.** Tag, Card and Text examples use photographs, walks, drawings and collections instead of pedagogy and AI-literacy courses. The showcase type specimen's code line and its composed specimen no longer describe a course.
+
+### Fixed
+
+- **Fictional claims attached to Isaac's name.** The showcase specimen presented "AI Literacy for Educators · with Isaac D'Césares · 6 weeks" beside "Educators trained 3,214". The Stat, Chart and Dialog examples repeated the 3,214 figure, and the article example carried Isaac's byline on an illustrative essay. `PROFILE.md` forbids illustrative metrics and offerings presented as his record. The samples now use a sample host, a sample author and a sample collection, and the extended verbal guard keeps it that way.
 
 - Skeletons breathe in place over a 3.2-second opacity cycle. Reduced motion narrows the change in opacity.
 

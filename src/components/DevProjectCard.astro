@@ -39,6 +39,7 @@ const artwork = project.artwork ?? categoryArtwork[project.category];
 	) : (
 		<div
 			class="mp-card__media membrane-artwork dev-card__artwork"
+			data-artwork={artwork}
 			aria-hidden="true"
 			style={getMembraneArtworkStyle(artwork)}
 		></div>

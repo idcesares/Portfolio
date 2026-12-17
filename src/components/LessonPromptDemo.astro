@@ -1,24 +1,41 @@
 ---
-const fields = [
+import { lessonResources } from '../data/lesson-resources';
+
+// Keep the choices short on a phone and spell them out in the prompt.
+interface LessonField {
+	id: string;
+	label: string;
+	options: { id?: string; label: string; description: string }[];
+}
+
+const fields: LessonField[] = [
 	{
 		id: 'turma',
 		label: 'Turma',
-		options: ['5º ano do Ensino Fundamental', '9º ano do Ensino Fundamental', '1ª série do Ensino Médio'],
+		options: [
+			{ label: '5º ano', description: '5º ano do Ensino Fundamental' },
+			{ label: '9º ano', description: '9º ano do Ensino Fundamental' },
+			{ label: '1ª série do médio', description: '1ª série do Ensino Médio' },
+		],
 	},
 	{
 		id: 'objetivo',
 		label: 'Objetivo',
-		options: ['Distinguir fato de opinião', 'Comparar a credibilidade de duas fontes', 'Explicar diferenças entre versões de um fato'],
+		options: [
+			{ label: 'Fato e opinião', description: 'Distinguir fato de opinião' },
+			{ label: 'Avaliar fontes', description: 'Comparar a credibilidade de duas fontes' },
+			{ label: 'Comparar versões', description: 'Explicar diferenças entre versões de um fato' },
+		],
 	},
 	{
 		id: 'recursos',
 		label: 'Recursos disponíveis',
-		options: ['Dois textos impressos e quadro', 'Um celular por grupo e internet', 'Projetor e computador do professor'],
+		options: lessonResources,
 	},
 ];
 ---
 
-<section id="simulador" tabindex="-1" class="mp-card mp-stack lesson-prompt" data-gap="5" aria-labelledby="lesson-prompt-title">
+<section id="simulador" tabindex="-1" class="mp-card mp-stack lesson-prompt" data-tone="passage" data-gap="5" aria-labelledby="lesson-prompt-title">
 	<div class="mp-stack" data-gap="2">
 		<h2 class="type-h2" id="lesson-prompt-title">Como o contexto muda um pedido à IA</h2>
 		<p class="mp-text" data-tone="muted" data-measure>
@@ -33,7 +50,9 @@ const fields = [
 					<div class="mp-field">
 						<label class="mp-field__label" for={`lesson-${id}`}>{label}</label>
 						<select class="mp-input" id={`lesson-${id}`} name={id}>
-							{options.map((option) => <option>{option}</option>)}
+							{options.map((option) => (
+								<option data-resource={option.id} value={option.description}>{option.label}</option>
+							))}
 						</select>
 					</div>
 				))}
@@ -47,7 +66,7 @@ const fields = [
 				{fields.map(({ id, label, options }) => (
 					<div>
 						<dt class="type-label">{label}</dt>
-						<dd data-prompt-part={id}>{options[0]}</dd>
+						<dd data-prompt-part={id}>{options[0].description}</dd>
 					</div>
 				))}
 			</dl>
@@ -63,6 +82,11 @@ const fields = [
 	const status = demo?.querySelector('[data-prompt-status]');
 
 	if (controls && status) {
+		const resource = new URLSearchParams(location.search).get('recurso');
+		const selected = Array.from(controls.querySelectorAll<HTMLOptionElement>('option[data-resource]'))
+			.find(option => option.dataset.resource === resource);
+		if (selected) selected.selected = true;
+
 		const choices = controls.querySelectorAll('select');
 		for (const choice of choices) {
 			const part = demo?.querySelector(`[data-prompt-part="${choice.name}"]`);

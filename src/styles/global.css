@@ -106,8 +106,15 @@
 	flex: 1;
 }
 
+/* Pair the stretched card's outer focus ring with a cue on its title. */
+.mp-card__link:focus-visible {
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
 /* Standalone Membrane illustrations follow the site's theme control and OS fallback. */
 .membrane-artwork {
+	position: relative;
 	background-image: var(--artwork-light);
 }
 

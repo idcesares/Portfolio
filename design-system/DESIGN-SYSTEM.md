@@ -1,5 +1,5 @@
 # Isaac D'Césares — Brand Design System
-> **Version 2.2 · October 2026**
+> **Version 3.0 · December 2026**
 > *The visual translation of the brand essence into a coherent, reproducible system.*
 
 ---
@@ -14,7 +14,7 @@ This design system is the **visual and interactive authority** for the Isaac D'C
 
 **For AI agents:** Start from `llms.txt` and `components/manifest.json` for the UI API. Read `PROFILE.md` before making claims about Isaac, `VOICE.md` for writing behavior and register adaptation, and `BRAND-VOICE.md` for public-facing brand expression. Use this document as the visual/UI constraint: validate output against Section 1 (Principles), Section 2 (Color), Section 3 (Typography) and Section 6 (Components) at minimum, and §11.4 for a ready-made constraint block.
 
-**The test for visual output:** Is the chosen register meaningful for the content? When human and digital concerns meet, does the interface hold them coherently? Is it warm without being casual and precise without being cold? For factual and verbal output, use the authority hierarchy above rather than inferring from visual principles.
+**The test for visual output:** Is the chosen register meaningful for the content? Where something changes between two readings, does the passage make that change easy to see? Is it warm without being casual and precise without being cold? For factual and verbal output, use the authority hierarchy above rather than inferring from visual principles.
 
 **For complete compositions:** Start at [Composing with Membrane](docs/composition/README.md) for intent routes, register selection, format guidance and rendered references. [Creative latitude](docs/composition/creative-latitude.md) separates fixed principles from adaptable layout and density defaults. Inspect finished output with the [visual rubric](docs/composition/rubric.md).
 
@@ -22,19 +22,23 @@ This design system is the **visual and interactive authority** for the Isaac D'C
 
 ## 1. Design Principles
 
-Five principles govern every design decision. They are derived directly from the brand essence and listed in priority order.
+Membrane translates Isaac’s point of view into decisions a person can see, read or use. Begin with the subject and the relationship to the audience. Curiosity → Connection → Possibility can unfold across an essay, happen at once in an image or already be underway when someone opens a tool.
 
-### 1.1 Translation, Not Decoration
-Every visual element must carry meaning. A color is not chosen because it "looks nice" — it is chosen because it communicates a specific register (human, digital, or the bridge between them). Ornament for its own sake is excluded. If a design element cannot answer "what does this translate?", it does not belong.
+### 1.1 Translation
+
+Choose the detail that makes this piece particular. Give it a visible consequence. In a photographic sequence, two adjacent frames can reveal a change in distance. In a comparison, aligned values can do the same work. In a product, keeping the original available gives someone freedom to revise.
 
 ### 1.2 Warmth at the Foundation
-The default surface is warm, never clinical. Backgrounds carry subtle warmth (cream, not white; charcoal, not black). This principle ensures that even the most technical content — code blocks, data visualizations, system diagrams — is presented in a context that feels human. Inspired by how Anthropic uses cream tones and hand-drawn textures to soften cutting-edge AI, and how Perplexity uses warm accent tones to escape the "tech brand" trap.
+
+Use the warm canvas tokens for the surrounding surface. Preserve the colors of original work. Let hospitality show in a readable measure, a clear way back, an honest description of what will be shared or enough silence around an image.
 
 ### 1.3 Confident Restraint
-The brand is authoritative without being loud. This manifests as generous whitespace, deliberate typography, and a limited but meaningful color palette. Like the photo — arms crossed, direct gaze, warm smile — confidence is communicated through composure, not volume. No gradients-for-gradients-sake, no excessive animation, no visual noise.
+
+Set the pace for the situation. A single photograph can fill a page. A list of tools can be dense if names, states and actions remain easy to scan. Give motion a reason, whether it expresses a mood, shows a change or responds to a gesture. Preserve meaning and controls when motion is reduced.
 
 ### 1.4 The Maker's Mark
-A subtle hand-crafted quality should be perceptible. This is not about literal hand-drawn elements everywhere, but about choices that feel considered rather than generated: optical adjustments in spacing, thoughtful type pairing (a variable serif alongside a geometric sans), moments of texture. Inspired by Anthropic's doodle-and-craft aesthetic — the sense that a human shaped this, not a template.
+
+Make one deliberate choice that belongs to the material. Align a caption with the edge of the print, leave a generous margin for annotation or place the reason for a recommendation beside its trade-off. Let the existing type, spacing and color tokens carry the family resemblance. Check the work without the wordmark. What does the composition itself reveal about the person who made it?
 
 ### 1.5 Brazilian Texture
 The design carries the warmth, light, and materiality of Rio de Janeiro without being literal or folkloric. This manifests in the color palette (earth tones, ocean tones, tropical green), in the preference for natural warmth over Scandinavian coolness, and in a certain generosity of space that echoes hospitality. The brand is globally legible but culturally grounded.
@@ -45,21 +49,26 @@ The design carries the warmth, light, and materiality of Rio de Janeiro without 
 
 ### 2.1 The Membrane Palette — Concept
 
-The color system is organized around the brand's central metaphor: **the membrane between the human and the digital**. Colors are classified into three registers that mirror the brand's semantic field:
+**The membrane is the passage between what Isaac notices and what someone else can experience for themselves.** The color system gives that passage a canvas, two registers to work with and a way to mark the crossing itself:
 
 ```
-HUMAN REGISTER          THE MEMBRANE          DIGITAL REGISTER
-(warmth, earth,    →    (where they     ←    (technology, depth,
- hands, pedagogy)        translate)            precision, code)
+HUMAN REGISTER        THE MEMBRANE        DIGITAL REGISTER
+(warmth, gesture,     (the canvas         (structure, depth,
+ hands, texture)       both share)         precision, code)
 
-  Terracotta              Warm Cream              Deep Teal
-  Amber Gold              Warm Gray               Steel Blue*
-  Burgundy                                        Charcoal
+  Terracotta            Warm Cream            Deep Teal
+  Amber Gold            Warm Gray             Steel Blue*
+  Burgundy                                    Charcoal
+
+                 PASSAGE (the crossing)
+     terracotta where it begins → teal where it arrives
 ```
 
 \* Steel Blue exists only as a data color (`--color-chart-5`); it never appears in UI chrome. Earlier versions also listed a "Slate" that was never defined — the digital register's dark anchor is Charcoal.
 
-This is not arbitrary. When a design element relates to the human side of the brand (education, community, ethics), it gravitates toward warm tones. When it relates to the digital side (code, AI, systems), it gravitates toward cool tones. When it bridges both — which is most of the time — it uses the neutral membrane colors with accents from either register.
+Choose accents for what the element communicates. Warmth can draw attention to a personal detail. A cool line can clarify a relationship. A neutral field lets both coexist. A single subject can use all three. Preserve each control’s semantic token and accessible contrast.
+
+**Passage** is the third register, for the place where one reading becomes another: the detail the map leaves out, a line beside its translation, the change between two versions. It adds no hue. It draws a boundary, stripe or underline that starts in the warm register and arrives in the precise one (`--color-passage-start` → `--color-passage-end`), and keeps the text itself neutral. Tag, card, text and quote accept `data-tone="passage"`. Status components do not: a crossing is not a status. Use it for the one change you want someone to inspect, not as a general accent.
 
 ### 2.2 Core Palette
 
@@ -165,6 +174,8 @@ The table below is **generated** from `tokens/membrane.tokens.json` by `npm run 
 | `--color-human-bg` | `--color-terracotta` @ 10% | `--color-terracotta-light` @ 10% | Human-register wash for tags, avatars, callouts. Pair with human-text. |
 | `--color-digital-text` | `--color-teal-dark` #145C56 | `--color-teal-light` #3AAFA8 | Digital-register text: tech-stack tags, code-adjacent labels. ≥4.5:1 on page, card, and digital-bg surfaces. |
 | `--color-digital-bg` | `--color-teal` @ 10% | `--color-teal-light` @ 10% | Digital-register wash. Pair with digital-text. |
+| `--color-passage-start` | `--color-human-text` #944425 | `--color-human-text` #E08A6A | Passage register, where a crossing begins: the warm end of a boundary, stripe or underline. Follows human-text in both modes, so it also holds ≥4.5:1 as text on page and card surfaces. |
+| `--color-passage-end` | `--color-teal-dark` #145C56 | `--color-teal-light` #3AAFA8 | Passage register, where a crossing arrives: the precise end of a boundary, stripe or underline. Same values as digital-text, ≥4.5:1 on page and card surfaces. |
 | `--color-info-text` | `--color-teal-dark` #145C56 | `--color-teal-light` #3AAFA8 | Informational body text (4.5:1 on page, card, and info-bg). |
 | `--color-success-bg` | `--color-sage` @ 10% | `--color-sage-light` @ 10% | Success surface for alerts and badges. Pair with success-text. |
 | `--color-warning-bg` | `--color-amber` @ 10% | `--color-amber-light` @ 10% | Warning surface. Pair with warning-text. |
@@ -190,7 +201,7 @@ The table below is **generated** from `tokens/membrane.tokens.json` by `npm run 
 
 ### 2.5 Gradients
 
-Gradients are used intentionally to represent the "membrane" — the translation zone between registers.
+Gradients are used intentionally to represent the membrane: the passage between what Isaac notices and what someone else can experience for themselves. The passage register (§2.1) uses the same warm-to-precise direction at the scale of a single detail.
 
 | Token | Value | Usage |
 |-------|-------|-------|
@@ -280,17 +291,9 @@ The scale uses a **variable ratio** — approximately 1.20 between small steps, 
 | `--text-xs` | 0.75rem | — | 0.75rem | 500 | Instrument Sans | Labels, badges, overlines |
 | `--text-code` | 0.875rem | — | 0.9375rem | 400 | JetBrains Mono | Inline code, code blocks |
 
-#### Website Compatibility Aliases (deprecated in v2.1)
+#### Removed compatibility aliases (v3.0)
 
-These aliases resolve to the canonical scale. Two names for one size made generated code inconsistent, so they are **deprecated** — they still work, the build flags them, and they will not be removed before v3.0.0. Use the canonical name.
-
-| Alias | Resolves to |
-|-------|-------------|
-| `--text-sm` | `--text-small` |
-| `--text-base` | `--text-body` |
-| `--text-md` | `--text-h4` |
-| `--text-lg` | `--text-h3` |
-| `--text-xl` | `--text-h2` |
+`--text-sm`, `--text-base`, `--text-md`, `--text-lg` and `--text-xl` were deprecated in v2.1 and removed in v3.0. Use `--text-small`, `--text-body`, `--text-h4`, `--text-h3` and `--text-h2`. The migration note is in `CHANGELOG.md`.
 
 ### 3.4 Line Height & Letter Spacing
 
@@ -460,9 +463,9 @@ Shadows are warm-tinted (not pure black) to maintain the warmth principle.
 ### 6.1 Using the library
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/idcesares/The-Membrane-Palette@2.2.0/membrane.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/idcesares/The-Membrane-Palette@3.0.0/membrane.css">
 <!-- Needed for Tabs, Menu, Combobox and Toast; adds tooltip Escape and dialog fallbacks: -->
-<script src="https://cdn.jsdelivr.net/gh/idcesares/The-Membrane-Palette@2.2.0/components/membrane.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/idcesares/The-Membrane-Palette@3.0.0/components/membrane.js" defer></script>
 ```
 
 No framework, no build step for consumers; `tokens/base.css` (inside `membrane.css`) also sets zero-specificity page defaults — canvas, text color, body font, `box-sizing` — so a page needs no CSS of its own. Complete pages to copy live in `examples/` (§16.3).
@@ -734,7 +737,7 @@ A two-letter monogram `dc` set in Fraunces Bold, lowercase, with tight tracking 
 
 ### 10.3 Files
 
-The marks are outlined SVGs in `brand/` (generated by `scripts/render-brand-marks.py` from Fraunces 700, `WONK` 1, HarfBuzz-kerned). They need no font, and their viewBox is the ink bounds, so add clear space (§10.4) yourself. Download them from the showcase's Brand marks section or the CDN (`…/The-Membrane-Palette@2.2.0/brand/<file>`).
+The marks are outlined SVGs in `brand/` (generated by `scripts/render-brand-marks.py` from Fraunces 700, `WONK` 1, HarfBuzz-kerned). They need no font, and their viewBox is the ink bounds, so add clear space (§10.4) yourself. Download them from the showcase's Brand marks section or the CDN (`…/The-Membrane-Palette@3.0.0/brand/<file>`).
 
 | File | Mark | Use on |
 |------|------|--------|
@@ -879,7 +882,7 @@ Dark mode is implemented entirely via `light-dark()` on each semantic token — 
 
 ```css
 :root { color-scheme: light dark; }
-[data-theme="dark"],  .theme-dark { color-scheme: dark; }
+[data-theme="dark"]  { color-scheme: dark; }
 [data-theme="light"] { color-scheme: light; }
 ```
 
@@ -917,7 +920,7 @@ Primitives are immutable in both modes. **Never redefine a primitive inside a th
 2. **Shadows deepen** in dark mode — each `--shadow-*` token carries its own darker, higher-opacity value via `light-dark()` (see §5.2). Cards do **not** swap to a border-only treatment in dark mode: `--border-default` is already present on cards in both modes (Card README), so no separate dark-only mechanism is needed. *(v1.1 described a border-instead-of-shadow swap here; it was never implemented and was redundant with the always-on card border, so the claim has been retired rather than built.)*
 3. **The membrane gradient remains the same direction** (terracotta → teal) but both endpoints lighten via `light-dark()` on `--gradient-membrane`.
 4. **Ambient glow stop-colors shift brighter** so background texture remains perceptible on dark surfaces.
-5. **Manual toggles use `[data-theme="dark"|"light"]`.** The legacy `.theme-dark` class still works but is **deprecated** (removal in v3.0.0): two switches for one state make generated code inconsistent. Either simply sets `color-scheme: dark`; every semantic token's `light-dark()` pair does the rest.
+5. **Manual toggles use `[data-theme="dark"|"light"]`.** The legacy `.theme-dark` class was removed in v3.0: two switches for one state made generated code inconsistent. The attribute simply sets `color-scheme`; every semantic token's `light-dark()` pair does the rest.
 6. **Photos may receive a subtle `brightness(0.92)` filter** in dark mode to prevent them from blowing out against dark surfaces. The factor is available as `--photo-dim-dark` (a plain number, e.g. `filter: brightness(var(--photo-dim-dark))`); it is not applied automatically since photo treatment is author-controlled per image, not a global rule.
 
 ---
@@ -980,6 +983,10 @@ Every pair below is verified by the build in both modes; a translucent backgroun
 | `--color-digital-text` | `--color-bg-secondary` | 6.56 | 5.79 | 4.5 | digital-register text on cards |
 | `--color-digital-text` | `--color-digital-bg` | 6.32 | 5.54 | 4.5 | digital tag / callout |
 | `--color-digital-text` | `--color-digital-bg` | 5.76 | 4.95 | 4.5 | digital tag on a card |
+| `--color-passage-start` | `--color-bg-primary` | 6.26 | 6.57 | 4.5 | passage overline, boundary start |
+| `--color-passage-start` | `--color-bg-secondary` | 5.68 | 5.89 | 4.5 | passage overline on cards |
+| `--color-passage-end` | `--color-bg-primary` | 7.23 | 6.45 | 3.0 | passage boundary end, underline |
+| `--color-passage-end` | `--color-bg-secondary` | 6.56 | 5.79 | 3.0 | passage boundary end on cards |
 | `--color-success` | `--color-bg-primary` | 3.68 | 7.78 | 3.0 | success icon/fill |
 | `--color-success-text` | `--color-bg-primary` | 5.68 | 7.78 | 4.5 | success text |
 | `--color-success-text` | `--color-bg-secondary` | 5.15 | 6.98 | 4.5 | success text on cards |
@@ -1171,6 +1178,7 @@ Avoid hype, credential inflation and abstraction without a referent in UI copy. 
 
 ### 16.2 Localization (pt-BR and beyond)
 
+- **Language follows the audience.** A piece takes its language from the person receiving it, not from the system (`BRAND-VOICE.md`). The library is language-ready: the labels `membrane.js` generates (combobox result counts, the toast dismiss button) follow the nearest `lang`, in Portuguese for any `pt` tag and English otherwise, and each accepts an override for another language. The [language-readiness reference](examples/language-ready.html) renders the text-bearing components in pt-BR and is tested at phone width.
 - **Set `lang`.** `<html lang="en">` or `lang="pt-BR"`; mark inline phrases in the other language: `<span lang="pt-BR">Vamos cocriar?</span>` so screen readers switch pronunciation.
 - **Budget for expansion.** Portuguese runs 20–30% longer than English. Components wrap or reflow by design (clusters wrap, grids auto-fit, navbars scroll); keep action labels concise and let longer labels wrap locally when needed; verify the result at enlarged text sizes.
 - **Format with `Intl`, never by hand.** Numbers, dates and percentages differ: `3,214` / `3.214`, `6.2%` / `6,2%`, `2 October 2026` / `2 de outubro de 2026`. Use `Intl.NumberFormat(locale)` and `Intl.DateTimeFormat(locale)`; put machine-readable dates in `<time datetime>`.
@@ -1196,6 +1204,7 @@ Full pages composed from the library live in `examples/` and are linted on every
 | Social kit | [`examples/social-kit.html`](examples/social-kit.html) | Instagram profile crop, three Stories and a feed graphic with downloadable PNGs |
 | Resource explorer | [`examples/resource-explorer.html`](examples/resource-explorer.html) | Bilingual search/filter, adaptive list/detail, loading/cancel and state recovery; local illustrative catalog |
 | Form journey | [`examples/form-journey.html`](examples/form-journey.html) | Bilingual validation, retained answers, review/edit and local failure/retry/confirmation |
+| Language readiness | [`examples/language-ready.html`](examples/language-ready.html) | Text-bearing components in pt-BR: generated labels, `Intl` number and date formats, longer strings at phone width |
 | Visual language | [`examples/visual-language.html`](examples/visual-language.html) | Organic/structural artwork, website opening, presentation cover, teaching card and SVG downloads |
 
 Start new pages by copying the closest pattern.

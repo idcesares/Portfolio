@@ -3,7 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 export const SITE_NAME = "Isaac D'Césares";
 export const SITE_TITLE = "Isaac D'Césares: pesquisa, educação e tecnologia";
 export const SITE_DESCRIPTION =
-  'Traduzo IA, blockchain e sistemas emergentes em prática educacional. Pesquisador, educador e desenvolvedor entre o humano e o digital.';
+  'Sou pesquisador, educador e desenvolvedor. Compartilho projetos, textos e atividades para experimentar em sala de aula, da leitura crítica de notícias ao uso de IA.';
 export const SITE_LANGUAGE = 'pt-BR';
 export const SITE_LOCALE = SITE_LANGUAGE.replace('-', '_');
 
