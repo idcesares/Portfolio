@@ -65,3 +65,9 @@ test('the "mês de ano" label is derived from the curation date, never typed by 
 	const [year, month] = data.CURATED_AT.split('-');
 	assert.equal(data.CURATED_LABEL, `${months[Number(month) - 1]} de ${year}`);
 });
+
+test('the Brazil filter and discovery pool agree with the country count', () => {
+	for (const source of SOURCES) {
+		assert.equal(source.cats.includes('brasil'), source.region === 'Brasil', source.name);
+	}
+});

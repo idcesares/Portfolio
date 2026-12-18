@@ -67,7 +67,9 @@ export function analyzeFeed(text) {
 
 	let latest = null;
 	for (const block of blocks) {
-		const raw = block.match(/<(?:pubDate|dc:date|published|updated)\b[^>]*>([\s\S]*?)<\/(?:pubDate|dc:date|published|updated)>/i)?.[1];
+		// No Atom, a edição pode preceder a publicação ou alterar um artigo antigo.
+		const raw = block.match(/<(pubDate|dc:date|published)\b[^>]*>([\s\S]*?)<\/\1>/i)?.[2]
+			?? block.match(/<updated\b[^>]*>([\s\S]*?)<\/updated>/i)?.[1];
 		if (!raw) continue;
 		const date = new Date(decodeEntities(raw));
 		if (!Number.isNaN(date.getTime()) && (!latest || date > latest)) latest = date;

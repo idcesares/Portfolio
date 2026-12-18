@@ -49,7 +49,7 @@ const orderedSources: SignalSource[] = [...SOURCES].sort(
 );
 
 const brazilianCount = SOURCES.filter(
-  (source) => source.region === 'Brasil' || source.region === 'LATAM'
+  (source) => source.region === 'Brasil'
 ).length;
 
 const KIND_ORDER: SignalKind[] = ['jornalismo', 'analise', 'pesquisa', 'primaria', 'descoberta'];
@@ -518,14 +518,13 @@ html:has(.filters-sheet[open]) { overflow: hidden; }
   <section class="mp-card method" data-variant="flat" aria-labelledby="methodTitle">
     <div class="mp-prose">
     <h2 id="methodTitle">Como esta lista é feita</h2>
-    <p>Uma fonte entra aqui quando passa em três perguntas. Ela sustenta o que afirma com dado, documento ou apuração que dá para conferir? Ela cobre alguma coisa que as outras da lista não cobrem? E ela me faz mudar de ideia com alguma frequência, ou só confirma o que eu já pensava?</p>
-    <p>Cada card diz qual é a natureza da fonte, e essa é a distinção que mais muda a leitura. Jornalismo é redação com apuração própria. Análise é interpretação assinada, com tese à mostra. Pesquisa é produção acadêmica ou institucional com metodologia pública. Fonte primária é a organização falando de si mesma, o que a torna parcial e indispensável ao mesmo tempo: o comunicado de um laboratório de IA ou a sanção de um regulador são o fato, não a cobertura do fato. Descoberta não publica nada de original, revela o que outros publicaram, e serve para medir o tamanho de um assunto, não para formar opinião sobre ele.</p>
-    <p>A prioridade não mede qualidade, mede frequência de uso. Essencial é o que eu leio de forma recorrente. Forte é excelente, e o peso depende do papel de quem lê. Situacional é o que eu procuro quando o assunto aparece. Um veículo excelente pode ser situacional, e isso não é demérito: a ANPD e o Cetic.br publicam algumas vezes por ano, e quando publicam valem mais que um mês de notícia.</p>
-    <p>A camada brasileira de reguladores e institutos é a parte que uma curadoria de tecnologia quase nunca tem. ANPD, Anatel, CADE, Banco Central e MCTI publicam o documento original dias antes de a imprensa interpretá-lo, e a interpretação erra com frequência. Junto com Cetic.br, InternetLab e Data Privacy Brasil, é onde se descobre o que de fato está sendo decidido sobre tecnologia no país.</p>
-    <p>Ficaram de fora, de propósito, os portais brasileiros de alto volume e baixa apuração. Num agregador com pontuação dá para incluir e reduzir o peso deles; numa lista curada, incluir o que se pretende ignorar contradiz a promessa da lista. Pelo mesmo motivo, a revisão de outubro tirou três fontes: duas cujo próprio texto já admitia mais anúncio que apuração, e uma que repetia a pauta de outra da lista. Entraram treze, a maioria para cobrir o que faltava fora do eixo Estados Unidos e Europa Ocidental: América Latina, África, China e a pesquisa brasileira em ciência e direitos digitais.</p>
-    <p>A revisão de novembro tirou duas fontes e acrescentou catorze. As duas que saíram não tinham parado de publicar: a frequência real de cada feed foi medida e nenhum estava parado. Saíram por sobreposição, porque repetiam a pauta de outras que continuam na lista. Os catorze que entraram cobrem o que a lista tinha pior: ensino superior, tecnologia educacional, IA na educação, IA medida com dado, a ciência feita no Brasil e blockchain, este só no que tem lastro, com pesquisa e checagem no lugar de cotação. Também foram corrigidos os rótulos de cadência de algumas fontes, que publicam mais ou menos do que o cadastro afirmava, e a lista ganhou a cadência quinzenal. Depois entraram mais duas, Google Project Zero e METR, para reforçar a pesquisa primária em dois pontos que a lista cobria mais por notícia: a vulnerabilidade analisada por quem encontrou a falha e a avaliação independente do que agentes de IA conseguem fazer.</p>
-    <p>A ordem dos cards muda a cada visita, de propósito. Uma lista fixa ensina a ler sempre as mesmas cinco fontes do topo, e o objetivo aqui é o contrário: esbarrar com algo que eu ainda não li. O sorteio de cima evita o núcleo essencial e a ordem por prioridade continua a um clique de distância.</p>
-    <p>A curadoria é revisada periodicamente e cada revisão corta, não só acrescenta. Se você acha que falta alguma, ou que alguma aqui não merece mais o lugar, me escreve. Vamos cocriar?</p>
+    <p>Uma fonte entra quando consigo conferir como ela chegou a uma conclusão e quando ela traz algo que eu perderia lendo as outras. Volto à lista para ver onde há repetição e que perguntas ficaram sem resposta.</p>
+    <p>Uso os agregadores para descobrir uma pauta. Depois procuro a reportagem que apurou a história, o documento original e, quando existe, uma pesquisa independente. Uma análise assinada ajuda a entender onde há discordância.</p>
+    <p>Se uma plataforma promete melhorar a aprendizagem, por exemplo, começo pelo Porvir para entender o uso em sala. Na RBIE, procuro o que foi medido e com quais turmas. A TIC Educação, do Cetic.br, ajuda a conferir se as escolas brasileiras têm as condições que o estudo pressupõe.</p>
+    <p>A prioridade indica frequência de uso. As essenciais entram na leitura recorrente. As fortes ajudam a acompanhar um tema de perto. As situacionais respondem a perguntas específicas. Um documento da ANPD pode ser a leitura mais importante da semana em que uma escola precisa decidir como tratar os dados dos alunos.</p>
+    <p>Em dezembro de 2026, a RBIE entrou no lugar da página do C4AI da USP, cujos feeds em português e inglês terminavam em 2023. O Porvir passou para a leitura de domingo. O Exponential View continua disponível para consultas sobre tecnologia e geopolítica.</p>
+    <p>A ordem muda a cada visita para dar espaço às fontes menos conhecidas. Para montar seu próprio recorte, combine os filtros e baixe o OPML. Só entram no arquivo as fontes com feed cadastrado.</p>
+    <p>Que fonte mudou a sua leitura de um assunto? Me escreve.</p>
 
     </div>
     <div class="mp-cluster method-export" data-justify="between" data-gap="6">

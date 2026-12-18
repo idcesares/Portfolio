@@ -26,6 +26,13 @@ test('reads Atom entries (updated / published)', () => {
 	assert.equal(result.latest.toISOString().slice(0, 10), '2026-10-25');
 });
 
+test('prefers Atom publication dates even when updated comes first', () => {
+	for (const updated of ['2026-11-06', '2026-12-17']) {
+		const atom = '<feed><entry><updated>' + updated + '</updated><published>2026-12-15</published></entry></feed>';
+		assert.equal(analyzeFeed(atom).latest.toISOString().slice(0, 10), '2026-12-15');
+	}
+});
+
 test('reads RDF (RSS 1.0) with dc:date and CDATA dates', () => {
 	const rdf = `<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><channel/>
 <item><dc:date>2026-09-01T00:00:00Z</dc:date></item>
