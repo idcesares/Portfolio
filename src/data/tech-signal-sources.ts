@@ -1258,7 +1258,7 @@ export const SOURCES: SignalSource[] = [
 		url: 'https://www.derechosdigitales.org',
 		tier: 3,
 		kind: 'pesquisa',
-		cats: ['politica', 'brasil'],
+		cats: ['politica'],
 		desc: 'Organização sediada no Chile que acompanha direitos digitais em toda a América Latina, em espanhol e com parte do material em português. Mostra como Brasil, México e Colômbia regulam IA e plataformas em relação uns aos outros.',
 		cadence: 'Mensal',
 		access: 'aberto',

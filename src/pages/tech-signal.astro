@@ -49,7 +49,7 @@ const orderedSources: SignalSource[] = [...SOURCES].sort(
 );
 
 const brazilianCount = SOURCES.filter(
-  (source) => source.region === 'Brasil' || source.region === 'LATAM'
+  (source) => source.region === 'Brasil'
 ).length;
 
 const KIND_ORDER: SignalKind[] = ['jornalismo', 'analise', 'pesquisa', 'primaria', 'descoberta'];
