@@ -127,8 +127,6 @@ O site é uma execução do **[Membrane Palette](https://github.com/idcesares/Th
 O mesmo comando atualiza as ilustrações usadas na abertura e nos projetos em `public/assets/membrane-visuals/`, com arquivos claros e escuros da mesma revisão.
 O registro `data-tone="passage"` sinaliza uma mudança que o leitor pode acompanhar. Na página inicial, a escolha de material altera uma atividade de leitura e segue para o simulador pelo parâmetro `recurso`. Sem JavaScript, as três propostas ficam disponíveis para comparação. Ver [princípios de composição da versão 3](https://github.com/idcesares/The-Membrane-Palette/blob/v3.1.1/docs/composition/creative-latitude.md).
 
-Em [Antes do samba](https://www.dcesares.dev/#prainha), o leitor escolhe a fotografia que antecede a roda. A dupla conserva a altura e o enquadramento de cada foto. A seleção nativa funciona sem JavaScript e independe do carregamento das imagens. As [três fotografias de Isaac D’Césares](https://github.com/idcesares/art.dcesares.dev/tree/main/src/content/photographs) estão em `src/assets/prainha/`. O Astro gera os tamanhos de exibição.
-
 O portfólio mantém a versão aprovada de `design-system/PROFILE.md` para as informações biográficas e o SEO.
 
 Documentação:

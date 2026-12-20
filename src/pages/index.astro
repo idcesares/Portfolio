@@ -7,7 +7,6 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContactCTA from '../components/ContactCTA.astro';
 import ContentDateMeta from '../components/ContentDateMeta.astro';
-import PhotoSequence from '../components/PhotoSequence.astro';
 import FeaturedTheme from '../components/FeaturedTheme.astro';
 import GridEnhanced from '../components/GridEnhanced.astro';
 import Icon from '../components/Icon.astro';
@@ -103,9 +102,10 @@ const featuredTheme = await getEntry('themes', 'ia-na-educacao');
 					</li>
 				))}
 			</ul>
+			<div class="mp-cluster">
+				<a class="mp-link" data-variant="standalone" href="/dev/#creative">Conhecer meu trabalho em fotografia e arte</a>
+			</div>
 		</section>
-
-		<PhotoSequence galleryHref="/dev/#creative" />
 
 		<section class="mp-stack" data-gap="8" aria-labelledby="work-highlights-title">
 			<SectionHeader

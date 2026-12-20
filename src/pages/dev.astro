@@ -129,12 +129,9 @@ const coreTechnologies = [...technologyFrequency.entries()]
 				<div class="mp-grid" data-min="lg" data-gap="6">
 					{projects.map((project) => <DevProjectCard project={project} variant={projects.length === 1 ? 'featured' : 'default'} themeLinks={themeLinksFor(project.id)}>
 						{project.id === artProject.id && (
-							<div slot="actions" class="mp-cluster" data-gap="2">
-								<a class="mp-button" data-variant="secondary" data-size="sm" href="/#prainha">Montar uma dupla de fotos</a>
-								<a class="mp-button" data-variant="ghost" data-size="sm" href={SOCIAL_LINKS.instagramArt} rel="me">
-									Instagram @dcesares.art
-								</a>
-							</div>
+							<a slot="actions" class="mp-button" data-variant="secondary" data-size="sm" href={SOCIAL_LINKS.instagramArt} rel="me">
+								Instagram @dcesares.art
+							</a>
 						)}
 						{project.id === 'prof-gpt' && (
 							<p class="mp-card__body">
