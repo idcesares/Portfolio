@@ -27,12 +27,12 @@ const themeLinksFor = (projectId: string) => themes
 	.filter(({ data }) => data.project === projectId)
 	.map(({ id, data }) => ({ href: `/temas/${id}/`, title: data.title }));
 
-const featured = devProjects.filter((project) => project.featured);
+const featured = devProjects.filter((project) => project.featuredQuestion);
 const groups = projectCategories
 	.map((meta) => ({
 		meta,
 		projects: devProjects.filter(
-			(project) => project.category === meta.id && !project.featured
+			(project) => project.category === meta.id && !project.featuredQuestion
 		),
 	}))
 	.filter((group) => group.projects.length > 0);
@@ -101,8 +101,7 @@ const coreTechnologies = [...technologyFrequency.entries()]
 				<SectionHeader
 					id="featured-title"
 					overline="Agora em foco"
-					title="Três projetos, três maneiras de construir"
-					lede="Investigue indícios de greenwashing, escreva em dupla ou escolha o que levar de um desenho para um mapa."
+					title="Da pergunta ao código"
 				/>
 				<div class="mp-grid featured-grid" data-gap="6">
 					{featured.map((project, index) => (

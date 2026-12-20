@@ -52,6 +52,7 @@ const artwork = project.artwork ?? categoryArtwork[project.category];
 		</div>
 
 		<h3 class="mp-card__title">{project.title}</h3>
+		{project.featuredQuestion && <p class="type-body-lg">{project.featuredQuestion}</p>}
 		<p class="mp-card__body">{description}</p>
 		<slot />
 

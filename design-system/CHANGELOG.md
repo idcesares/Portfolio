@@ -7,6 +7,29 @@ Versioning follows semantic conventions: breaking token renames or removals incr
 
 ## [Unreleased]
 
+## [3.1.1] — 2026-12-20
+
+### Changed
+
+- The [generation guide](docs/composition/generative.md#choose-the-form) uses one courtyard to show when a sentence, a comparison or an interactive drawing helps the reader. The same guidance now reaches agents through `llms.txt`.
+- The [review rubric](docs/composition/rubric.md) asks what a control adds, how the layout defaults handle real content and whether choices and focus survive a delayed result. Existing 3.1.0 integrations need no markup changes.
+
+## [3.1.0] — 2026-12-19
+
+**Living Membrane.** Explore one idea across a film, an interface and a print. Existing 3.0 integrations can update their version pins without changing component markup.
+
+### Changed
+
+- [Membrane at a glance](docs/README.md) connects the showcase, guides, examples, agent brief and component reference. The revised README and social preview introduce the system across media.
+
+### Added
+
+- [Living Membrane](docs/composition/living.md) gives agents a way to choose timing across media. The showcase connects a walk to an evolving, downloadable print. Two captioned films, editable sources and timing choices in the brief extend the art direction studies.
+
+- [Art direction for social and print](docs/composition/art-direction.md) connects the agent brief to [Portuguese studies](examples/art-direction.html), a local brief composer, downloadable artwork and a two-sided card proof. The showcase lets visitors change the purpose of a photo post.
+
+- To let visitors discover how a drawing works at their own pace, the showcase now lets them trace Passage, Confluence, Field Notes and Learning Loop forward or backward. The [generation guide](docs/composition/generative.md#liveness-through-interaction) draws on the Portfolio examples to explain how a gesture can reveal a relationship. Reduced motion keeps the study usable with static markers.
+
 ## [3.0.0] — 2026-12-17
 
 A major release. The CDN pins and `package.json` move to 3.0.0 together in this release.
