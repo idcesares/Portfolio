@@ -1,0 +1,98 @@
+---
+import { Image } from 'astro:assets';
+import facades from '../assets/prainha/saude-balconies-and-tables.jpg';
+import tables from '../assets/prainha/prainha-umbrellas.jpg';
+import samba from '../assets/prainha/bafo-da-prainha-samba.jpg';
+
+interface Props {
+	galleryHref: string;
+}
+
+const { galleryHref } = Astro.props;
+---
+
+<section id="prainha" class="sequence" aria-labelledby="sequence-title" tabindex="-1">
+	<div class="mp-stack" data-gap="3">
+		<p class="mp-text type-label" data-tone="human">Fotografia · Saúde, Rio · 2026</p>
+		<h2 class="type-h1" id="sequence-title">Antes do <em>samba</em></h2>
+		<fieldset class="mp-fieldset">
+			<legend class="mp-fieldset__legend">Que foto você colocaria antes da roda?</legend>
+			<div class="mp-cluster" data-gap="5">
+				<label class="mp-choice">
+					<input class="mp-radio" type="radio" name="abertura" value="fachadas" aria-describedby="facades-note" checked />
+					As fachadas
+				</label>
+				<label class="mp-choice">
+					<input class="mp-radio" type="radio" name="abertura" value="mesas" aria-describedby="tables-note" />
+					As mesas
+				</label>
+			</div>
+		</fieldset>
+	</div>
+
+	<figure class="sequence__pair">
+		<Image class="facades" src={facades} alt="Sacadas de ferro sobre toldos coloridos e mesas na rua de pedras."
+			widths={[160, 256, 384, 575]} sizes="(min-width: 64rem) 240px, 27vw" loading="lazy" decoding="async" />
+		<Image class="tables" src={tables} alt="Uma lâmpada suspensa sobre guarda-sóis e pessoas à sombra. Na cadeira à direita, lê-se Bafo da Prainha."
+			widths={[160, 256, 384, 575]} sizes="(min-width: 64rem) 240px, 27vw" loading="lazy" decoding="async" />
+		<Image class="samba" src={samba} alt="À noite, músicos tocam em roda sob a luz amarela. A cadeira do centro traz o nome Bafo da Prainha."
+			widths={[320, 480, 640, 800, 1024]} sizes="(min-width: 64rem) 540px, 61vw" loading="lazy" decoding="async" />
+		<figcaption class="mp-text type-small" data-tone="muted">Largo São Francisco da Prainha</figcaption>
+	</figure>
+
+	<div class="mp-stack" data-gap="4">
+		<p class="mp-text type-body-lg facades" id="facades-note">Das sacadas até a mesa dos músicos, quantos passos você imagina dar?</p>
+		<p class="mp-text type-body-lg tables" id="tables-note">A cadeira do Bafo da Prainha sai do canto e ganha o centro. Você tinha reparado nela?</p>
+		<a class="mp-link" data-variant="standalone" href={galleryHref}>Conhecer a série da Saúde</a>
+	</div>
+</section>
+
+<style>
+	.sequence {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-4);
+		scroll-margin-block-start: var(--space-24);
+		border-block-end: var(--border-default);
+		padding-block-end: var(--space-10);
+	}
+
+	.sequence em { color: var(--color-human-text); }
+	.sequence .mp-choice { min-height: var(--size-touch-target); }
+	.sequence .mp-link { width: fit-content; }
+
+	/* The native selection works before scripts or photographs arrive. */
+	.sequence:not(:has([value="mesas"]:checked)) .tables,
+	.sequence:has([value="mesas"]:checked) .facades { display: none; }
+
+	/* Equal print heights, preserving the original 575:1024 and 1024:819 frames. */
+	.sequence__pair {
+		display: grid;
+		grid-template-columns: minmax(0, 0.562fr) minmax(0, 1.25fr);
+		gap: var(--space-2);
+	}
+
+	.sequence__pair img {
+		width: 100%;
+		height: auto;
+		border-radius: var(--radius-sm);
+	}
+
+	.sequence__pair figcaption { grid-column: 1 / -1; }
+
+	@media (width >= 64rem) {
+		.sequence {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+			column-gap: var(--space-12);
+			align-content: center;
+			padding-block-end: var(--space-16);
+		}
+
+		.sequence > :first-child { align-self: end; }
+		.sequence__pair {
+			grid-area: 1 / 2 / 3 / 3;
+			align-self: center;
+			gap: var(--space-3);
+		}
+	}
+</style>

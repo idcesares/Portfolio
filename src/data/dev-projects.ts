@@ -38,7 +38,7 @@ export interface DevProject {
 	availability?: string;
 	status: DevProjectStatus;
 	category: DevProjectCategory;
-	featured?: boolean;
+	featuredQuestion?: string;
 	year: number;
 }
 
@@ -152,7 +152,7 @@ export const devProjects: DevProject[] = [
 		description:
 			'Instrumento explicável para estimar risco de greenwashing em divulgações climáticas — com regras, evidências e proveniência abertas à inspeção.',
 		longDescription:
-			'Instrumento de pesquisa para estimar risco de greenwashing em divulgações climáticas: quando o discurso ambiental merece uma análise mais cuidadosa? Combina sinais do ClimateBERT e regras fuzzy em um escore auditável, com registro das regras acionadas e da proveniência. O resultado apoia a investigação humana; não é uma certificação nem uma conclusão de fraude.',
+			'Instrumento de pesquisa para estimar risco de greenwashing em divulgações climáticas. Combina sinais do ClimateBERT e regras fuzzy em um escore auditável, com registro das regras acionadas e da proveniência. O resultado apoia a investigação humana; não é uma certificação nem uma conclusão de fraude.',
 		techStack: [
 			{ name: 'Python' },
 			{ name: 'ClimateBERT' },
@@ -162,11 +162,11 @@ export const devProjects: DevProject[] = [
 		],
 		demoUrl: 'https://doi.org/10.5281/zenodo.21122389',
 		repoUrl: 'https://github.com/idcesares/GreenRisk',
-		primaryActionLabel: 'Artigo e versão',
+		primaryActionLabel: 'Ler o artigo',
 		repoActionLabel: 'Método e código',
 		status: 'published',
 		category: 'research',
-		featured: true,
+		featuredQuestion: 'Que trecho de um relatório climático merece uma segunda leitura?',
 		year: 2026,
 	},
 	{
@@ -212,14 +212,14 @@ export const devProjects: DevProject[] = [
 		repoActionLabel: 'Ver arquitetura',
 		status: 'live',
 		category: 'product',
-		featured: true,
+		featuredQuestion: 'Como escrever em dupla só com um link?',
 		year: 2026,
 	},
 	{
 		id: 'membrane-design-system',
 		title: 'The Membrane Palette',
 		description:
-			'O sistema de design deste portfólio. No exemplo interativo, você escolhe quais detalhes de um passeio passam do desenho para o mapa.',
+			'Este é o sistema de design do portfólio. No passeio interativo, você escolhe o que levar do desenho para o mapa. As escolhas mudam as dobras de uma gravura que você pode baixar.',
 		longDescription:
 			'Como transformar o que percebo em algo que outra pessoa possa experimentar? Na Membrane Palette 3, você decide quais detalhes de um passeio entram no mapa e pode conferir o que ficou só no desenho. Os 35 componentes, as fontes e os tokens de cor do sistema também dão forma a este portfólio.',
 		img: '/assets/blog_imgs/membrane-palette.webp',
@@ -231,13 +231,13 @@ export const devProjects: DevProject[] = [
 			{ name: 'CSS' },
 			{ name: 'WCAG AA' },
 		],
-		demoUrl: 'https://membrane-palette.dcesares.dev',
+		demoUrl: 'https://membrane-palette.dcesares.dev/#drawings',
 		repoUrl: 'https://github.com/idcesares/The-Membrane-Palette',
-		primaryActionLabel: 'Explorar o sistema',
-		repoActionLabel: 'Usar os tokens',
+		primaryActionLabel: 'Explorar o passeio',
+		repoActionLabel: 'Ver o sistema no GitHub',
 		status: 'live',
 		category: 'system',
-		featured: true,
+		featuredQuestion: 'O que se perde quando um desenho vira mapa?',
 		year: 2026,
 	},
 	{

@@ -46,10 +46,47 @@ test('without scripts all three classroom activities remain readable', async ({ 
   try {
     await page.goto('/');
     await expect(page.locator('[data-activity]:visible')).toHaveCount(3);
-    await expect(page.getByRole('radio')).toHaveCount(0);
+    await expect(page.locator('.theme-feature').getByRole('radio')).toHaveCount(0);
     await page.getByRole('link', { name: 'Montar o pedido à IA' }).click();
     await expect(page.locator('[data-prompt-part="recursos"]')).toContainText('Dois textos impressos');
   } finally {
+    await page.close();
+  }
+});
+
+test('the Prainha sequence works with a keyboard before photos load, without scripts', async ({ browser, baseURL }) => {
+  const page = await browser.newPage({
+    baseURL, javaScriptEnabled: false, reducedMotion: 'reduce', viewport: { width: 360, height: 800 },
+  });
+  let release!: () => void;
+  const pending = new Promise<void>(resolve => { release = resolve; });
+  try {
+    await page.route('**/*', async route => {
+      if (route.request().resourceType() === 'image') await pending;
+      await route.continue();
+    });
+    await page.goto('/#prainha', { waitUntil: 'domcontentloaded' });
+    const sequence = page.locator('#prainha');
+    const tables = sequence.getByRole('radio', { name: 'As mesas' });
+    const samba = sequence.locator('img.samba');
+    await expect(sequence.getByText(/Das sacadas/)).toBeVisible();
+    await sequence.getByRole('radio', { name: 'As fachadas' }).press('ArrowRight');
+    await expect(tables).toBeChecked();
+    await expect(sequence.getByText(/A cadeira do Bafo/)).toBeVisible();
+    await expect(sequence.locator('img.facades')).toBeHidden();
+    await expect(sequence.locator('img:visible')).toHaveCount(2);
+    await expect(samba).toHaveJSProperty('naturalWidth', 0);
+    release();
+    for (const photo of [samba, sequence.locator('img.tables')]) {
+      await expect.poll(() => photo.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    }
+    await expect(tables).toBeFocused();
+    await expect(tables).toBeChecked();
+    await tables.press('ArrowLeft');
+    await expect(sequence.locator('img.facades')).toBeVisible();
+    await expect(samba).toBeVisible();
+  } finally {
+    release();
     await page.close();
   }
 });

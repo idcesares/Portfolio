@@ -27,12 +27,12 @@ const themeLinksFor = (projectId: string) => themes
 	.filter(({ data }) => data.project === projectId)
 	.map(({ id, data }) => ({ href: `/temas/${id}/`, title: data.title }));
 
-const featured = devProjects.filter((project) => project.featured);
+const featured = devProjects.filter((project) => project.featuredQuestion);
 const groups = projectCategories
 	.map((meta) => ({
 		meta,
 		projects: devProjects.filter(
-			(project) => project.category === meta.id && !project.featured
+			(project) => project.category === meta.id && !project.featuredQuestion
 		),
 	}))
 	.filter((group) => group.projects.length > 0);
@@ -101,8 +101,7 @@ const coreTechnologies = [...technologyFrequency.entries()]
 				<SectionHeader
 					id="featured-title"
 					overline="Agora em foco"
-					title="Três projetos, três maneiras de construir"
-					lede="Investigue indícios de greenwashing, escreva em dupla ou escolha o que levar de um desenho para um mapa."
+					title="Da pergunta ao código"
 				/>
 				<div class="mp-grid featured-grid" data-gap="6">
 					{featured.map((project, index) => (
@@ -130,9 +129,12 @@ const coreTechnologies = [...technologyFrequency.entries()]
 				<div class="mp-grid" data-min="lg" data-gap="6">
 					{projects.map((project) => <DevProjectCard project={project} variant={projects.length === 1 ? 'featured' : 'default'} themeLinks={themeLinksFor(project.id)}>
 						{project.id === artProject.id && (
-							<a slot="actions" class="mp-button" data-variant="secondary" data-size="sm" href={SOCIAL_LINKS.instagramArt} rel="me">
-								Instagram @dcesares.art
-							</a>
+							<div slot="actions" class="mp-cluster" data-gap="2">
+								<a class="mp-button" data-variant="secondary" data-size="sm" href="/#prainha">Montar uma dupla de fotos</a>
+								<a class="mp-button" data-variant="ghost" data-size="sm" href={SOCIAL_LINKS.instagramArt} rel="me">
+									Instagram @dcesares.art
+								</a>
+							</div>
 						)}
 						{project.id === 'prof-gpt' && (
 							<p class="mp-card__body">

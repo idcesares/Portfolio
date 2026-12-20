@@ -7,7 +7,7 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContactCTA from '../components/ContactCTA.astro';
 import ContentDateMeta from '../components/ContentDateMeta.astro';
-import DevProjectCard from '../components/DevProjectCard.astro';
+import PhotoSequence from '../components/PhotoSequence.astro';
 import FeaturedTheme from '../components/FeaturedTheme.astro';
 import GridEnhanced from '../components/GridEnhanced.astro';
 import Icon from '../components/Icon.astro';
@@ -39,7 +39,7 @@ const site = Astro.site ?? new URL('https://www.dcesares.dev');
 const structuredData = getSiteStructuredData(site);
 const signalCount = SOURCES.length;
 const signalBrazilCount = SOURCES.filter((source) => source.region === 'Brasil' || source.region === 'LATAM').length;
-const featuredProjects = devProjects.filter((project) => project.featured).slice(0, 3);
+const featuredProjects = devProjects.filter((project) => project.featuredQuestion);
 const featuredTheme = await getEntry('themes', 'ia-na-educacao');
 ---
 
@@ -85,17 +85,27 @@ const featuredTheme = await getEntry('themes', 'ia-na-educacao');
 			<SectionHeader
 				id="projects-title"
 				title="Da pergunta ao código"
-				lede="O que vale investigar num relatório climático? Como escrever em dupla? Cada projeto começa com uma pergunta."
 				href="/dev/"
 				cta="Explorar todos os projetos"
 			/>
-			<div class="mp-grid" data-min="lg" data-gap="6">
-				{featuredProjects.map((project) => <DevProjectCard project={project} />)}
-			</div>
-			<div class="mp-cluster">
-				<a class="mp-link" data-variant="standalone" href="/dev/#creative">Conhecer meu trabalho em fotografia e arte</a>
-			</div>
+			<ul class="project-list">
+				{featuredProjects.map((project) => (
+					<li>
+						<h3 class="type-h3">
+							<a class="mp-link" data-variant="quiet" href={`/dev/#project-${project.id}`}>{project.title}</a>
+						</h3>
+						<p class="mp-text type-body-lg">{project.featuredQuestion}</p>
+						{project.demoUrl && (
+							<a class="mp-link" data-variant="standalone" href={project.demoUrl}>
+								{project.primaryActionLabel ?? 'Abrir projeto'}
+							</a>
+						)}
+					</li>
+				))}
+			</ul>
 		</section>
+
+		<PhotoSequence galleryHref="/dev/#creative" />
 
 		<section class="mp-stack" data-gap="8" aria-labelledby="work-highlights-title">
 			<SectionHeader
@@ -213,6 +223,7 @@ const featuredTheme = await getEntry('themes', 'ia-na-educacao');
 		filter: var(--photo-warmth);
 	}
 
+	.project-list,
 	.post-list {
 		list-style: none;
 		margin: 0;
@@ -220,6 +231,7 @@ const featuredTheme = await getEntry('themes', 'ia-na-educacao');
 		border-block-start: var(--border-default);
 	}
 
+	.project-list li,
 	.post-list li {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
@@ -227,6 +239,20 @@ const featuredTheme = await getEntry('themes', 'ia-na-educacao');
 		gap: var(--space-5);
 		padding-block: var(--space-6);
 		border-block-end: var(--border-default);
+	}
+
+	.project-list li {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(10.5rem, 0.65fr);
+	}
+
+	.project-list .mp-link[data-variant="standalone"] {
+		justify-self: end;
+	}
+
+	.project-list a {
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--size-touch-target);
 	}
 
 	.post-list a {
@@ -283,6 +309,10 @@ const featuredTheme = await getEntry('themes', 'ia-na-educacao');
 		.home-hero__artwork { display: none; }
 		.home-hero__portrait { transform: scale(1.25); transform-origin: 50% 20%; }
 
+		.project-list .mp-link[data-variant="standalone"] { justify-self: start; }
+		.project-list li { padding-block: var(--space-4); }
+
+		.project-list li,
 		.post-list li {
 			grid-template-columns: minmax(0, 1fr);
 			gap: var(--space-2);
