@@ -14,7 +14,7 @@ O overhaul de marca (playbook de fases) foi concluído e o arquivo de playbook f
 - [design-system/tokens/design-tokens.css](design-system/tokens/design-tokens.css) — fonte de verdade visual
 - [design-system/components/manifest.json](design-system/components/manifest.json) — catálogo da biblioteca de componentes (classes, opções `data-*` válidas, exemplos)
 
-O site é uma **execução da Membrane**: `design-system/` é a distribuição da biblioteca (v2.2.0, ver `design-system/membrane.lock.json`), vendorizada sem edição manual. Atualize com `pnpm sync:membrane` (de `../The-Membrane-Palette` ou `--ref <tag>` via jsDelivr).
+O site é uma **execução da Membrane**: `design-system/` é a distribuição da biblioteca (v2.2.0, ver `design-system/membrane.lock.json`), vendorizada sem edição manual. Atualize com `pnpm sync:membrane` (de `../The-Membrane`, ou `../The-Membrane-Palette` num clone antigo, ou `--ref <tag>` via jsDelivr).
 
 Os arquivos `isaac-dcesares-brand-essence-ultimate.md` e `idcesaresbranddesignguide.pdf` vivem no repo de marca, não aqui. Se precisar deles, peça ao Isaac.
 
