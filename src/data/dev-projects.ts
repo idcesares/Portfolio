@@ -232,7 +232,7 @@ export const devProjects: DevProject[] = [
 			{ name: 'WCAG AA' },
 		],
 		demoUrl: 'https://membrane-palette.dcesares.dev/#drawings',
-		repoUrl: 'https://github.com/idcesares/The-Membrane-Palette',
+		repoUrl: 'https://github.com/idcesares/The-Membrane',
 		primaryActionLabel: 'Explorar o passeio',
 		repoActionLabel: 'Ver o sistema no GitHub',
 		status: 'live',
