@@ -37,11 +37,13 @@ export const ALTERNATE_NAMES = ['idcesares', "Isaac D'Césares de Carvalho Lima"
 
 /**
  * Frase única de pesquisa: a ficha, o capítulo "Onde trabalho e o que investigo",
- * o JSON-LD e o llms.txt repetem esta mesma linha. Junta as palavras-chave do
- * mestrado no Lattes (ciência de dados, letramento de dados) com a IA explicável
- * da biografia do Lattes e do GreenRisk.
+ * a página de pesquisa, o JSON-LD e o llms.txt repetem esta mesma linha. O Isaac
+ * corrigiu em 23/12/2026: o mestrado segue só a linha do GreenRisk, de IA
+ * explicável aplicada à verificação de impacto socioambiental. Ela vale mais que
+ * as palavras-chave antigas do Lattes. Fica em nível público, sem detalhe interno.
  */
-export const RESEARCH_LINE = 'ciência de dados, letramento de dados e inteligência artificial explicável aplicados à educação';
+export const RESEARCH_LINE =
+  'inteligência artificial explicável para verificar impacto socioambiental, como o risco de greenwashing em relatórios climáticos';
 /** O que o Isaac começou a montar (palavras dele, 23/12/2026). Fica ao lado da pesquisa, sem virar linha do mestrado. */
 export const BUILDING_NOW = 'sistemas multiagentes';
 
@@ -58,6 +60,7 @@ export const TEACHING = 'Professor de Engenharia de Software no ensino superior,
 export const TOPICS: { name: string; tone: 'human' | 'digital' | 'passage' }[] = [
   { name: 'IA na educação', tone: 'passage' },
   { name: 'Letramento de dados', tone: 'passage' },
+  { name: 'Impacto socioambiental', tone: 'passage' },
   { name: 'Tecnologia educacional', tone: 'human' },
   { name: 'Aprendizagem criativa', tone: 'human' },
   { name: 'Educação maker e STEAM', tone: 'human' },
@@ -248,29 +251,43 @@ export interface ResearchFront {
   summary: string;
   /** Onde ela acontece e com quem. */
   context: string;
-  status: 'Em andamento' | 'Exploração';
+  status: 'Em andamento' | 'Coordenação' | 'Exploração';
   tone: 'human' | 'digital' | 'passage';
   /** Trabalhos do site que contam o caminho até aqui. */
   related?: { label: string; href: string }[];
 }
 
 /**
- * Pesquisas ativas, para /research/. Só entra o que já é público e que o Isaac
- * quer mostrar (pedido dele em 23/12/2026: "manter também a discrição"). Por
- * isso o mestrado aparece pela linha de pesquisa que já está no Lattes, sem o
- * tema da dissertação, e ficam de fora as frentes em replanejamento ou ainda
- * internas (CertChain, Minerv@s) até ele decidir. Fonte do que está ativo: o
- * banco Projects da base de contexto dele no Notion, conferido em 23/12/2026.
+ * Pesquisas ativas, para /research/. Só entra o que é público e que o Isaac quer
+ * mostrar (pedido dele em 23/12/2026: "manter também a discrição"). O mestrado
+ * aparece pela linha pública do GreenRisk, sem nome de arquitetura, plano ou
+ * resultado ainda não publicado. O Minerv@s Digitais tem perfil público
+ * (instagram.com/minervasdigitaisufrj, listado pelo Meninas Digitais da SBC).
+ * Fonte do que está ativo: o banco Projects da base de contexto dele no Notion.
  */
 export const RESEARCH_FRONTS: ResearchFront[] = [
   {
     id: 'mestrado',
-    name: 'Dados e IA explicável na educação',
-    summary: `Minha pesquisa de mestrado trata de ${RESEARCH_LINE}.`,
+    name: 'IA explicável e impacto socioambiental',
+    summary:
+      'Investigo como a inteligência artificial explicável pode ajudar a verificar promessas de impacto socioambiental, com evidência que outras pessoas consigam conferir. O GreenRisk, que estima o risco de greenwashing em relatórios climáticos, é o primeiro instrumento dessa linha.',
     context: `Mestrado em Ciência da Computação no PPGI/UFRJ, com orientação de ${ADVISORS}`,
     status: 'Em andamento',
     tone: 'passage',
-    related: [{ label: 'LearnChain, artigo de 2024', href: '#pub-4' }],
+    related: [
+      { label: 'GreenRisk, artigo e código', href: '/dev/#project-greenrisk' },
+      { label: 'Palestra sobre ReFi', href: '/work/refi-transformando-financas-para-um-futuro-sustentavel/' },
+    ],
+  },
+  {
+    id: 'minervas-blockchain',
+    name: 'Minerv@s Digitais, frente de Blockchain',
+    summary:
+      'Coordeno a frente de Blockchain do Minerv@s Digitais, projeto de extensão da UFRJ. Estudamos a tecnologia e construímos projetos com ela.',
+    context: 'Extensão universitária na UFRJ',
+    status: 'Coordenação',
+    tone: 'human',
+    related: [{ label: 'Minerv@s Digitais no Instagram', href: 'https://www.instagram.com/minervasdigitaisufrj/' }],
   },
   {
     id: 'sistemas-multiagentes',
