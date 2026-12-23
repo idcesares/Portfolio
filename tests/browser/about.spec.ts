@@ -22,6 +22,16 @@ test('the angle experiment and credentials work with the keyboard without script
   const trajectory = page.getByRole('region', { name: 'Trajetória' });
   await expect(trajectory.getByText('Especialização em Inovação em Engenharia de Software')).toBeVisible();
 
+  // The chapter index links to every chapter, and the panel's numbers lead to /research/.
+  const index = page.getByRole('navigation', { name: 'Nesta página' });
+  for (const link of await index.getByRole('link').all()) {
+    const hash = await link.getAttribute('href');
+    await expect(page.locator(`section[aria-labelledby="${hash!.slice(1)}"]`)).toHaveCount(1);
+  }
+  for (const link of await record.getByRole('navigation').getByRole('link').all()) {
+    expect(await link.getAttribute('href')).toMatch(/^\/research\/#/);
+  }
+
   // The machine view is a native disclosure that shows the same Person node as the head.
   const machine = record.getByText('Ler a ficha como os buscadores leem');
   const code = record.locator('pre code');

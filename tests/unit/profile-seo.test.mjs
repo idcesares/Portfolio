@@ -88,3 +88,17 @@ test('every publication has a year and a reference, and DOIs are well formed', a
 	assert.equal(new Set(nodes.map((node) => node['@id'])).size, PUBLICATIONS.length, 'âncoras repetidas');
 	for (const node of nodes) assert.equal(node.author['@id'], 'https://example.com/about/#person');
 });
+
+test('active research fronts have unique anchors, a status and reach llms.txt', async () => {
+	const { RESEARCH_FRONTS } = await import('../../src/data/profile.ts');
+	assert.ok(RESEARCH_FRONTS.length > 0);
+	assert.equal(new Set(RESEARCH_FRONTS.map(({ id }) => id)).size, RESEARCH_FRONTS.length, 'âncoras repetidas');
+	for (const { id, name, summary, context } of RESEARCH_FRONTS) {
+		assert.match(id, /^[a-z0-9-]+$/, `${name}: âncora inválida`);
+		assert.ok(summary && context, `${name}: sem resumo ou contexto`);
+		assert.ok(!id.startsWith('pub-'), `${name}: a âncora colide com as publicações`);
+	}
+	const markdown = seo.getProfileMarkdown('https://example.com');
+	for (const { name } of RESEARCH_FRONTS) assert.ok(markdown.includes(name), `${name}: fora do llms.txt`);
+	assert.equal(seo.RESEARCH_PATH, '/research/');
+});

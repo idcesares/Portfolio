@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 for (const path of [
   '/',
   '/about/',
-  '/publications/',
+  '/research/',
   '/work/',
   '/tech-signal/',
   '/work/papert-mindstorms-construcionismo-aprendizagem-criativa/',

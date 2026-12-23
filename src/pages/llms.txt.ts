@@ -29,7 +29,7 @@ ${getProfileMarkdown(baseUrl)}
 ## Navegação Essencial
 - [Início](${baseUrl}/): Visão geral e destaques profissionais
 - [Trabalhos](${baseUrl}/work/): Portfolio de projetos em tecnologia educacional
-- [Publicações](${baseUrl}/publications/): Artigos em anais com DOI, apresentações de trabalho e software, com referência para citar
+- [Pesquisa e publicações](${baseUrl}/research/): Pesquisas ativas, artigos em anais com DOI, apresentações de trabalho e software, com referência para citar
 - [Blog](${baseUrl}/blog/): Artigos sobre IA, educação e tecnologia
 - [Projetos](${baseUrl}/dev/): Projetos de desenvolvimento, design system e software autoral
 - [Sobre](${baseUrl}/about/): Trajetória profissional e formação acadêmica

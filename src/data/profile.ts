@@ -240,6 +240,70 @@ export const PUBLICATIONS: Publication[] = [
   },
 ];
 
+export interface ResearchFront {
+  /** Âncora estável em /research/. */
+  id: string;
+  name: string;
+  /** O que a frente investiga ou constrói, em uma ou duas frases. */
+  summary: string;
+  /** Onde ela acontece e com quem. */
+  context: string;
+  status: 'Em andamento' | 'Coordenação' | 'Exploração';
+  tone: 'human' | 'digital' | 'passage';
+  /** Trabalhos do site que contam o caminho até aqui. */
+  related?: { label: string; href: string }[];
+}
+
+/**
+ * Pesquisas ativas, para /research/. Fonte: o banco Projects do Mind (a base de
+ * contexto do Isaac no Notion), linhas Active das áreas Master's & research e
+ * CertChain, conferidas em 23/12/2026, mais os sistemas multiagentes que ele
+ * começou a montar (palavras dele, 23/12/2026). Só entra o que é público e dele.
+ */
+export const RESEARCH_FRONTS: ResearchFront[] = [
+  {
+    id: 'impacto-socioambiental',
+    name: 'Verificação de impacto socioambiental',
+    summary:
+      'Desenho uma arquitetura para registrar e verificar impacto socioambiental com blockchain, pelo método Design Science Research. Ela parte do que aprendi no LearnChain.',
+    context: `Dissertação no PPGI/UFRJ, com orientação de ${ADVISORS}`,
+    status: 'Em andamento',
+    tone: 'passage',
+    related: [
+      { label: 'LearnChain, artigo de 2024', href: '#pub-4' },
+      { label: 'Palestra sobre ReFi', href: '/work/refi-transformando-financas-para-um-futuro-sustentavel/' },
+    ],
+  },
+  {
+    id: 'certchain',
+    name: 'CertChain UFRJ',
+    summary:
+      'Emissão e validação pública de certificados acadêmicos. A prova de que o certificado é autêntico fica registrada em blockchain, e qualquer pessoa pode conferir.',
+    context: 'Projeto da frente de Blockchain do Minerv@s Digitais, na UFRJ',
+    status: 'Em andamento',
+    tone: 'digital',
+  },
+  {
+    id: 'minervas-blockchain',
+    name: 'Minerv@s Digitais, frente de Blockchain',
+    summary:
+      'Coordeno a frente de Blockchain deste projeto de extensão. O grupo se encontra a cada quinze dias para estudar e construir projetos como o CertChain.',
+    context: 'Extensão universitária na UFRJ',
+    status: 'Coordenação',
+    tone: 'human',
+    related: [{ label: 'Blockchain na educação, palestra', href: '/work/impacto-da-blockchain-na-educacao/' }],
+  },
+  {
+    id: 'sistemas-multiagentes',
+    name: 'Sistemas multiagentes',
+    summary:
+      'Comecei a montar sistemas em que vários agentes de IA dividem tarefas entre si e trabalham sobre um contexto compartilhado.',
+    context: 'Projeto pessoal, fora do mestrado',
+    status: 'Exploração',
+    tone: 'digital',
+  },
+];
+
 export interface Presentation {
   year: number;
   title: string;

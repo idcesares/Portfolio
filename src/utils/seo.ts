@@ -9,6 +9,7 @@ import {
   joinPt,
   LANGUAGES,
   PUBLICATIONS,
+  RESEARCH_FRONTS,
   RESEARCH_LINE,
   TEACHING,
   TOPICS,
@@ -113,9 +114,9 @@ export const getPersonStructuredData = (site: URL) => ({
   sameAs: getSameAs(),
 });
 
-export const PUBLICATIONS_PATH = '/publications/';
+export const RESEARCH_PATH = '/research/';
 
-/** Âncora estável de cada publicação em /publications/, usada no HTML e no @id. */
+/** Âncora estável de cada publicação em /research/, usada no HTML e no @id. */
 export const getPublicationAnchor = (index: number) => `pub-${PUBLICATIONS.length - index}`;
 
 /**
@@ -126,7 +127,7 @@ export const getPublicationStructuredData = (site: URL) =>
   PUBLICATIONS.map(({ title, venue, year, doi, lang }, index) => ({
     '@context': 'https://schema.org',
     '@type': 'ScholarlyArticle',
-    '@id': new URL(`${PUBLICATIONS_PATH}#${getPublicationAnchor(index)}`, site).toString(),
+    '@id': new URL(`${RESEARCH_PATH}#${getPublicationAnchor(index)}`, site).toString(),
     headline: title,
     datePublished: String(year),
     inLanguage: lang ?? SITE_LANGUAGE,
@@ -150,7 +151,8 @@ ${BIOS['pt-BR']}
 - Base: ${HOME_LOCATION}
 ${ACADEMIC_IDS.map(({ name, value, url }) => `- ${name}: [${value}](${url})`).join('\n')}
 - Formação concluída: ${TRAJECTORY.filter((item) => item.credential).map(({ title, place, when }) => `${title}, ${place} (${when})`).join('; ')}
-- Publicações (lista completa em ${baseUrl}${PUBLICATIONS_PATH}): ${PUBLICATIONS.map(({ authors, title, venue, year, doi }) => `${authors} ${title}. ${venue}, ${year}${doi ? `. https://doi.org/${doi}` : ''}`).join(' | ')}
+- Pesquisas ativas (em ${baseUrl}${RESEARCH_PATH}): ${RESEARCH_FRONTS.map(({ name, summary, context }) => `${name}: ${summary} ${context}.`).join(' | ')}
+- Publicações (lista completa em ${baseUrl}${RESEARCH_PATH}): ${PUBLICATIONS.map(({ authors, title, venue, year, doi }) => `${authors} ${title}. ${venue}, ${year}${doi ? `. https://doi.org/${doi}` : ''}`).join(' | ')}
 - Perfil completo e trajetória: ${baseUrl}${AUTHOR_PROFILE_PATH}
 `;
 

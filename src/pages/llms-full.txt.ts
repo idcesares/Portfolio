@@ -31,7 +31,7 @@ export const GET: APIRoute = async ({ site }) => {
 ${getProfileMarkdown(baseUrl)}
 ## Fontes
 - [Perfil de Isaac D'Césares](${baseUrl}/about/)
-- [Publicações](${baseUrl}/publications/)
+- [Pesquisa e publicações](${baseUrl}/research/)
 - [Tech Signal](${baseUrl}/tech-signal/)
 ${themes.map(({ id, data }) => `- [${data.title}](${baseUrl}/temas/${id}/): ${data.description}`).join('\n')}
 
