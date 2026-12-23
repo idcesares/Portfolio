@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Copies The Membrane Palette distribution into design-system/.
+// Copies The Membrane distribution into design-system/.
 //
 // The site is an execution of the Membrane, so it ships the library as is:
 // membrane.css (fonts + tokens + base + components), membrane.js (behaviors),

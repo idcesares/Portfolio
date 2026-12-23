@@ -14,7 +14,7 @@ O overhaul de marca (playbook de fases) foi concluído e o arquivo de playbook f
 - [design-system/tokens/design-tokens.css](design-system/tokens/design-tokens.css) — fonte de verdade visual
 - [design-system/components/manifest.json](design-system/components/manifest.json) — catálogo da biblioteca de componentes (classes, opções `data-*` válidas, exemplos)
 
-O site é uma **execução da Membrane Palette**: `design-system/` é a distribuição da biblioteca (v2.2.0, ver `design-system/membrane.lock.json`), vendorizada sem edição manual. Atualize com `pnpm sync:membrane` (de `../The-Membrane-Palette` ou `--ref <tag>` via jsDelivr).
+O site é uma **execução da Membrane**: `design-system/` é a distribuição da biblioteca (v2.2.0, ver `design-system/membrane.lock.json`), vendorizada sem edição manual. Atualize com `pnpm sync:membrane` (de `../The-Membrane-Palette` ou `--ref <tag>` via jsDelivr).
 
 Os arquivos `isaac-dcesares-brand-essence-ultimate.md` e `idcesaresbranddesignguide.pdf` vivem no repo de marca, não aqui. Se precisar deles, peça ao Isaac.
 
@@ -52,7 +52,7 @@ Os arquivos `isaac-dcesares-brand-essence-ultimate.md` e `idcesaresbranddesigngu
 - Campos de formulário: borda `var(--color-border-input)` (≥3:1, WCAG 1.4.11). Hover de botão preenchido: `--color-action-primary-hover` / `--color-action-secondary-hover`, nunca `filter: brightness()`.
 - Tamanhos de texto: `--text-small`, `--text-body`, `--text-h4`, `--text-h3`, `--text-h2`. Os aliases `--text-sm/base/md/lg/xl` estão depreciados.
 - Touch targets mínimo 44×44px. `:focus-visible` com `outline: var(--focus-ring)`.
-- Dark mode via `prefers-color-scheme` + `[data-theme="dark"|"light"]` no `<html>`. A classe `.theme-dark` está depreciada desde a v2.1 do Membrane Palette: não use.
+- Dark mode via `prefers-color-scheme` + `[data-theme="dark"|"light"]` no `<html>`. A classe `.theme-dark` está depreciada desde a v2.1 da Membrane: não use.
 - Motion: efeitos só de hover ficam dentro de `@media (hover: hover)`; movimento (lift, nudge) sai sob `prefers-reduced-motion`.
 
 ---
@@ -70,7 +70,7 @@ pnpm check:membrane       # Conformidade com a Membrane (manifest + tokens)
 pnpm test:browser         # Playwright: axe em todas as páginas (claro/escuro), overflow mobile, teclado, busca, tema, fontes, consentimento, Tech Signal
 pnpm test:unit            # node:test nos scripts (tests/unit/), sem rede
 pnpm check:feeds          # Tech Signal: requisição real em cada feed (200, é feed, tem itens, não está parado). Usa rede, sob demanda, fora do `check`
-pnpm sync:membrane        # Atualiza design-system/ a partir da Membrane Palette
+pnpm sync:membrane        # Atualiza design-system/ a partir da Membrane
 pnpm audit                # Dependências high+critical
 ```
 
@@ -93,10 +93,10 @@ Nunca rodar `pnpm build` ou deploy automaticamente. Deploy é decisão do Isaac.
 - `src/layouts/BaseLayout.astro` — layout único.
 - `src/components/` — componentes `PascalCase.astro` com `interface Props {}`.
 - `src/styles/` — estilos globais que consomem tokens.
-- `design-system/` — distribuição da Membrane Palette (somente leitura; atualizar com `pnpm sync:membrane`).
+- `design-system/` — distribuição da Membrane (somente leitura; atualizar com `pnpm sync:membrane`).
 - `public/assets/` — imagens. Paths absolutos em markdown (`/assets/...`), WebP preferido, `loading="lazy"`.
 
-Stack: Astro 7 SSR em Vercel, Membrane Palette (componentes `mp-*` + `membrane.js`), Tailwind v4 via `@tailwindcss/vite` com o tema da Membrane, Fuse.js client-side search. Sem React/UI kits: o site é intencionalmente Astro puro com pouco JS.
+Stack: Astro 7 SSR em Vercel, The Membrane (componentes `mp-*` + `membrane.js`), Tailwind v4 via `@tailwindcss/vite` com o tema da Membrane, Fuse.js client-side search. Sem React/UI kits: o site é intencionalmente Astro puro com pouco JS.
 
 Convenções: TS strict, sem `any`. Commits em inglês (`feat:`, `fix:`, `docs:`). PRs pequenos e focados em um escopo.
 
