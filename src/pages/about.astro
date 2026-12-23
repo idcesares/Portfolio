@@ -2,10 +2,36 @@
 export const prerender = true;
 
 import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import Portrait from '../assets/about/autorretrato.webp';
 import Workshop from '../assets/covers/aprendizagem-criativa-firjan.webp';
 import ContactCTA from '../components/ContactCTA.astro';
+import Icon from '../components/Icon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { AUTHOR_PROFILE_PATH, getPersonId, getSiteStructuredData, SOCIAL_LINKS } from '../utils/seo';
+import {
+	ACADEMIC_IDS,
+	ADVISORS,
+	BIOS,
+	CERTIFICATIONS,
+	COMPLEMENTARY_COURSES,
+	HOME_LOCATION,
+	LANGUAGES,
+	NETWORK,
+	PROFILE_REVIEWED,
+	RESEARCH_LINE,
+	SELECTED_TALKS,
+	TEACHING,
+	TRAJECTORY,
+	type TrajectoryKind,
+} from '../data/profile.ts';
+import {
+	AUTHOR_JOB_TITLE,
+	AUTHOR_PROFILE_PATH,
+	getPersonId,
+	getPersonStructuredData,
+	getSiteStructuredData,
+	SOCIAL_LINKS,
+} from '../utils/seo';
 
 const site = Astro.site ?? new URL('https://www.dcesares.dev');
 const pageUrl = new URL(AUTHOR_PROFILE_PATH, site).toString();
@@ -15,8 +41,62 @@ const structuredData = [
 		'@context': 'https://schema.org',
 		'@type': 'ProfilePage',
 		url: pageUrl,
+		dateModified: PROFILE_REVIEWED.iso,
 		mainEntity: { '@id': getPersonId(site) },
 	},
+];
+
+// The same node the head publishes, shown to readers who open "como os buscadores leem".
+const personJson = JSON.stringify(getPersonStructuredData(site), null, 2);
+
+// Topics as tags: human register for pedagogy, digital for technology, and the
+// passage between them for the subject that sits on the boundary.
+const topics: { label: string; tone: 'human' | 'digital' | 'passage' }[] = [
+	{ label: 'IA na educação', tone: 'passage' },
+	{ label: 'Aprendizagem criativa', tone: 'human' },
+	{ label: 'Tecnologia educacional', tone: 'human' },
+	{ label: 'Blockchain', tone: 'digital' },
+	{ label: 'Ciência de dados', tone: 'digital' },
+	{ label: 'Desenvolvimento de software', tone: 'digital' },
+];
+
+const records = [
+	...ACADEMIC_IDS.map(({ name, url }) => ({ name, url })),
+	{ name: 'GitHub', url: SOCIAL_LINKS.github },
+	{ name: 'LinkedIn', url: SOCIAL_LINKS.linkedin },
+];
+
+const languageList = LANGUAGES.map(({ label }) => label).join(' e ');
+const languages = languageList.charAt(0).toUpperCase() + languageList.slice(1);
+
+const kindLabels: Record<TrajectoryKind, string> = {
+	formação: 'Formação',
+	trabalho: 'Trabalho',
+	rede: 'Rede',
+};
+const kindSlugs: Record<TrajectoryKind, string> = {
+	formação: 'study',
+	trabalho: 'work',
+	rede: 'network',
+};
+
+const talks = await Promise.all(
+	SELECTED_TALKS.map(async ({ slug, venue }) => {
+		const entry = await getEntry('work', slug);
+		if (!entry) throw new Error(`about: o trabalho "${slug}" não existe em src/content/work`);
+		return {
+			href: `/work/${slug}/`,
+			// Titles like "… | AULA INAUGURAL 2024.1 Descomplica" repeat the venue.
+			title: entry.data.title.split(' | ')[0],
+			venue,
+			year: entry.data.publishDate.getFullYear(),
+		};
+	})
+);
+
+const bios = [
+	{ lang: 'pt-BR', label: 'Português', text: BIOS['pt-BR'] },
+	{ lang: 'en', label: 'English', text: BIOS.en },
 ];
 
 // Keep the same pair in the gallery when the reader starts a new comparison.
@@ -55,10 +135,12 @@ const stride = 96;
 				</p>
 			</div>
 			<div class="opening__photos">
-				<img
+				<Image
 					class="opening__portrait"
-					src="/assets/about/autorretrato.webp"
-					width="574" height="1024"
+					src={Portrait}
+					widths={[240, 360, 480, 574]}
+					sizes="(min-width: 48em) 18rem, 56vw"
+					quality={80}
 					alt="Autorretrato de Isaac D'Césares com a câmera junto ao rosto, refletido nos espelhos do teto."
 					loading="eager" decoding="async" fetchpriority="high"
 				/>
@@ -72,6 +154,81 @@ const stride = 96;
 				/>
 			</div>
 		</header>
+
+		<section class="chapter record" aria-labelledby="record">
+			<div class="mp-stack record__intro" data-gap="3">
+				<h2 class="type-h2" id="record">Em poucas linhas</h2>
+				<p class="mp-text type-body" data-tone="muted">O essencial, para quem chegou por uma busca. A história vem logo depois.</p>
+			</div>
+			<div class="mp-stack" data-gap="6">
+				<dl class="record__facts">
+					<div>
+						<dt>Trabalho</dt>
+						<dd>{AUTHOR_JOB_TITLE}</dd>
+					</div>
+					<div>
+						<dt>Docência</dt>
+						<dd>{TEACHING}</dd>
+					</div>
+					<div>
+						<dt>Pesquisa</dt>
+						<dd>Mestrando em Ciência da Computação no PPGI/UFRJ, com orientação de {ADVISORS}. Pesquiso {RESEARCH_LINE}.</dd>
+					</div>
+					<div>
+						<dt>Temas</dt>
+						<dd>
+							<ul class="mp-cluster" data-gap="2" role="list">
+								{topics.map(({ label, tone }) => <li class="mp-tag" data-tone={tone}>{label}</li>)}
+							</ul>
+						</dd>
+					</div>
+					<div>
+						<dt>Idiomas</dt>
+						<dd>{languages}</dd>
+					</div>
+					<div>
+						<dt>Base</dt>
+						<dd>{HOME_LOCATION}</dd>
+					</div>
+					<div>
+						<dt>Registros</dt>
+						<dd>
+							<ul class="mp-cluster" data-gap="4" role="list">
+								{records.map(({ name, url }) => (
+									<li><a class="mp-link" rel="me" href={url}>{name}</a></li>
+								))}
+							</ul>
+						</dd>
+					</div>
+				</dl>
+				<details class="mp-accordion record__machine">
+					<summary class="mp-accordion__summary">
+						<span class="mp-cluster" data-gap="2">
+							<Icon icon="code" size="sm" tone="digital" />
+							Ler a ficha como os buscadores leem
+						</span>
+					</summary>
+					<div class="mp-accordion__content mp-stack" data-gap="4">
+						<p class="type-small">
+							É o JSON-LD que esta página entrega a buscadores e agentes de IA. Cada campo repete algo escrito aqui.
+							O resumo do site para modelos de linguagem fica em <a class="mp-link" href="/llms.txt">/llms.txt</a>.
+						</p>
+						<figure class="mp-code-block" data-theme="dark">
+							<div class="mp-code-block__header">
+								<span>json-ld</span>
+								<button type="button" class="mp-button" data-variant="ghost" data-size="sm" data-icon-only data-copy-code="" aria-label="Copiar código">
+									<Icon icon="copy" />
+								</button>
+							</div>
+							<pre tabindex="0" aria-label="Código json-ld"><code>{personJson}</code></pre>
+						</figure>
+					</div>
+				</details>
+				<p class="mp-text type-small" data-tone="subtle">
+					Ficha revista em <time datetime={PROFILE_REVIEWED.iso}>{PROFILE_REVIEWED.label}</time>.
+				</p>
+			</div>
+		</section>
 
 		<section class="chapter experiment" aria-labelledby="motivation">
 			<h2 class="type-h2" id="motivation">O que me move</h2>
@@ -199,29 +356,94 @@ const stride = 96;
 			</div>
 		</section>
 
-		<details class="mp-accordion credentials">
-			<summary class="mp-accordion__summary">Formação, certificações e outras atividades</summary>
-			<div class="mp-accordion__content mp-stack" data-gap="6">
-				<div class="mp-stack" data-gap="2">
-					<h2 class="type-h4">Formação complementar</h2>
-					<ul class="mp-stack" data-gap="2">
-						<li>Educação Inovadora — Universidade de Stanford</li>
-						<li><span lang="en">Innovation Leadership — The Hebrew University of Jerusalem</span></li>
-						<li>Transformação Digital — Fundação Dom Cabral</li>
-						<li>Ciência de Dados — FGV</li>
-					</ul>
-				</div>
-				<div class="mp-stack" data-gap="2">
-					<h2 class="type-h4">Certificações</h2>
-					<p>Educador Inovador Google, <span lang="en">Microsoft Innovative Educator</span> e Instrutor Cisco.</p>
-				</div>
-				<div class="mp-stack" data-gap="2">
-					<h2 class="type-h4">Atuação em rede</h2>
-					<p>Sou articulador do Núcleo Rio da Rede Brasileira de Aprendizagem Criativa e voluntário em projetos socioeducativos.</p>
-					<p>Também trabalhei com educadores e estudantes em projetos alinhados à BNCC Computação e à Política Nacional de Educação Digital.</p>
+		<section class="chapter trajectory" aria-labelledby="trajectory">
+			<div class="mp-stack" data-gap="4">
+				<h2 class="type-h2" id="trajectory">Trajetória</h2>
+				<p class="type-body">Formação, trabalho e redes, na ordem em que aconteceram. Os marcadores cheios são o que continua em andamento.</p>
+				<ul class="mp-cluster trajectory__legend type-small" data-gap="4" role="list" aria-label="Legenda">
+					{(Object.keys(kindLabels) as TrajectoryKind[]).map((kind) => (
+						<li data-kind={kindSlugs[kind]}>{kindLabels[kind]}</li>
+					))}
+				</ul>
+			</div>
+			<div class="mp-stack" data-gap="10">
+				<ol class="trajectory__list" role="list">
+					{TRAJECTORY.map(({ when, kind, title, place, current }) => (
+						<li class="trajectory__item" data-kind={kindSlugs[kind]} data-current={current ? '' : undefined}>
+							<p class="trajectory__when">{when}</p>
+							<div class="mp-stack" data-gap="1">
+								<p class="trajectory__title">{title}</p>
+								<p class="mp-text type-small" data-tone="muted">
+									{place}<span class="mp-visually-hidden">. {kindLabels[kind]}{current ? ', em andamento' : ''}.</span>
+								</p>
+							</div>
+						</li>
+					))}
+				</ol>
+				<div class="trajectory__more">
+					<div class="mp-stack" data-gap="2">
+						<h3 class="type-h4">Formação complementar</h3>
+						<ul class="mp-stack" data-gap="2">
+							{COMPLEMENTARY_COURSES.map(({ title, place, lang }) => (
+								<li><span lang={lang}>{title}</span>, {place}</li>
+							))}
+						</ul>
+					</div>
+					<div class="mp-stack" data-gap="2">
+						<h3 class="type-h4">Certificações</h3>
+						<ul class="mp-stack" data-gap="2">
+							{CERTIFICATIONS.map(({ name, lang }) => <li lang={lang}>{name}</li>)}
+						</ul>
+					</div>
+					<div class="mp-stack" data-gap="2">
+						<h3 class="type-h4">Atuação em rede</h3>
+						<ul class="mp-stack" data-gap="2">
+							{NETWORK.map((line) => <li>{line}</li>)}
+						</ul>
+					</div>
 				</div>
 			</div>
-		</details>
+		</section>
+
+		<section class="chapter" aria-labelledby="talks">
+			<h2 class="type-h2" id="talks">Onde já falei</h2>
+			<div class="mp-stack" data-gap="5">
+				<ul class="talks" role="list">
+					{talks.map(({ href, title, venue, year }) => (
+						<li class="mp-stack" data-gap="1">
+							<a class="mp-link" href={href}>{title}</a>
+							<span class="mp-text type-small" data-tone="muted">{venue}, {year}</span>
+						</li>
+					))}
+				</ul>
+				<a class="mp-link" data-variant="standalone" href="/work/">Todos os trabalhos e palestras</a>
+			</div>
+		</section>
+
+		<section class="chapter bio" aria-labelledby="bio">
+			<div class="mp-stack" data-gap="4">
+				<h2 class="type-h2" id="bio">Para me apresentar</h2>
+				<p class="type-body">Se você vai me apresentar num evento ou numa publicação, pode usar um destes textos e o retrato.</p>
+				<a class="mp-button" data-variant="secondary" href="/assets/portrait.webp" download="isaac-dcesares.webp">
+					<Icon icon="download" size="sm" />
+					Baixar retrato
+				</a>
+			</div>
+			<div class="mp-stack" data-gap="5">
+				{bios.map(({ lang, label, text }) => (
+					<figure class="mp-code-block" data-theme="dark" data-wrap lang={lang}>
+						<div class="mp-code-block__header">
+							<span>{label}</span>
+							<button type="button" class="mp-button" data-variant="ghost" data-size="sm" data-copy-code="text" aria-label={`Copiar bio, ${label}`}>
+								<Icon icon="copy" size="sm" />
+								Copiar
+							</button>
+						</div>
+						<pre><code>{text}</code></pre>
+					</figure>
+				))}
+			</div>
+		</section>
 	</main>
 
 	<ContactCTA />
@@ -321,8 +543,107 @@ const stride = 96;
 	}
 
 	.photography .mp-cluster a { display: inline-flex; align-items: center; min-height: var(--size-touch-target); }
-	.credentials ul { margin: 0; padding-inline-start: var(--space-5); }
-	.credentials .mp-accordion__content { padding-block: var(--space-5) var(--space-8); }
+	/* Em poucas linhas: a ficha. Rótulos no registro digital, valores em texto corrido. */
+	.record__facts {
+		display: grid;
+		gap: var(--space-4);
+		margin: 0;
+	}
+
+	.record__facts > div {
+		display: grid;
+		gap: var(--space-1);
+		padding-block-end: var(--space-4);
+		border-block-end: var(--border-default);
+	}
+
+	.record__facts dt {
+		color: var(--color-digital-text);
+		font-family: var(--font-mono);
+		font-size: var(--text-small);
+		letter-spacing: var(--tracking-label);
+		text-transform: lowercase;
+	}
+
+	.record__facts dd { margin: 0; }
+	.record__facts ul, .trajectory__legend, .talks { margin: 0; padding: 0; list-style: none; }
+	.record__facts a { display: inline-flex; align-items: center; min-height: var(--size-touch-target); }
+	.record__machine .mp-accordion__summary > span { align-items: center; }
+	.record__machine pre { max-height: 24rem; }
+
+	/* Trajetória: uma linha que passa do registro humano ao digital. */
+	.trajectory__legend li { display: inline-flex; align-items: center; gap: var(--space-2); }
+	.trajectory__legend li::before,
+	.trajectory__item::before {
+		content: "";
+		flex: none;
+		width: var(--space-3);
+		height: var(--space-3);
+		border: var(--border-width-medium) solid var(--marker);
+		border-radius: var(--radius-full);
+		background-color: var(--color-bg-primary);
+	}
+
+	[data-kind="study"] { --marker: var(--color-human-text); }
+	[data-kind="work"] { --marker: var(--color-digital-text); }
+	[data-kind="network"] { --marker: var(--color-text-secondary); }
+
+	.trajectory__list {
+		position: relative;
+		display: grid;
+		gap: var(--space-5);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.trajectory__list::before {
+		content: "";
+		position: absolute;
+		inset-block: var(--space-2);
+		inset-inline-start: calc(var(--space-3) / 2 - var(--border-width-thin));
+		width: var(--border-width-medium);
+		border-radius: var(--radius-full);
+		background-image: linear-gradient(var(--color-passage-start), var(--color-passage-end));
+	}
+
+	.trajectory__item {
+		position: relative;
+		display: grid;
+		grid-template-columns: var(--space-3) minmax(0, 1fr);
+		column-gap: var(--space-4);
+		row-gap: var(--space-1);
+	}
+
+	.trajectory__item::before { grid-row: 1; margin-block-start: var(--space-1); }
+	.trajectory__item[data-current]::before { background-color: var(--marker); }
+	.trajectory__item > * { grid-column: 2; }
+
+	.trajectory__when {
+		grid-row: 1;
+		margin: 0;
+		color: var(--color-text-secondary);
+		font-family: var(--font-mono);
+		font-size: var(--text-small);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.trajectory__title {
+		margin: 0;
+		font-family: var(--font-serif);
+		font-size: var(--text-h4);
+		line-height: var(--leading-subheading);
+	}
+
+	.trajectory__more {
+		display: grid;
+		gap: var(--space-8);
+	}
+
+	.trajectory__more ul { margin: 0; padding-inline-start: var(--space-5); }
+
+	.talks { display: grid; gap: var(--space-5); }
+	.talks a { width: fit-content; }
 
 	@media (width >= 48rem) {
 		.opening, .chapter { gap: clamp(var(--space-8), 6vw, var(--space-24)); }
@@ -337,11 +658,16 @@ const stride = 96;
 		.chapter.experiment { row-gap: var(--space-6); grid-template-rows: auto 1fr; }
 		.experiment__copy { grid-area: 1 / 2 / 3 / 3; }
 		.photography { align-items: center; }
-		.credentials .mp-accordion__content {
-			display: grid;
-			grid-template-columns: 1.25fr 1fr 1fr;
-			gap: var(--space-8);
+		.record__facts > div {
+			grid-template-columns: 8rem minmax(0, 1fr);
+			gap: var(--space-4);
+			align-items: baseline;
 		}
+
+		.trajectory__item { grid-template-columns: var(--space-3) 7rem minmax(0, 1fr); }
+		.trajectory__item > * { grid-column: auto; }
+		.trajectory__when { grid-row: auto; }
+		.trajectory__more { grid-template-columns: 1.25fr 1fr 1fr; }
 	}
 
 	@media (width < 48rem) {

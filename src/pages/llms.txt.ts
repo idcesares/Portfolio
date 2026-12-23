@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { AUTHOR_EMAIL, SITE_DESCRIPTION, SOCIAL_LINKS, USAGE_TERMS } from '../utils/seo';
+import { AUTHOR_EMAIL, getProfileMarkdown, SITE_DESCRIPTION, SOCIAL_LINKS, USAGE_TERMS } from '../utils/seo';
 
 export const prerender = true;
 
@@ -25,6 +25,7 @@ Base URL: ${baseUrl}
 Idiomas: Português (pt-BR), termos técnicos em inglês
 Descrição: ${SITE_DESCRIPTION}
 
+${getProfileMarkdown(baseUrl)}
 ## Navegação Essencial
 - [Início](${baseUrl}/): Visão geral e destaques profissionais
 - [Trabalhos](${baseUrl}/work/): Portfolio de projetos em tecnologia educacional

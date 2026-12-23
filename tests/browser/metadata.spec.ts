@@ -86,7 +86,10 @@ test('profile links and the machine-readable identity agree', async ({ page }) =
     'https://www.linkedin.com/in/isaacdcesares',
     'https://www.youtube.com/@idcesares/',
     'https://twitter.com/idcesares',
+    'https://orcid.org/0000-0002-4048-1561',
+    'https://lattes.cnpq.br/7316333885330908',
   ]));
+  expect(person.identifier.map((id: { propertyID: string }) => id.propertyID)).toEqual(['ORCID', 'Lattes']);
   const profile = nodes.find((node) => node['@type'] === 'ProfilePage');
   expect(profile.mainEntity['@id']).toBe(person['@id']);
   expect(profile.url).toBe(person.url);

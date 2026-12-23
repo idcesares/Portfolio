@@ -50,3 +50,26 @@ test('public descriptions use the current identity and not the retired "construt
 		assert.doesNotMatch(read(file), /educador e construtor/i, `${file} ainda diz "educador e construtor"`);
 	}
 });
+
+test('the speaker bios are the approved PROFILE.md blocks, word for word', async () => {
+	const { BIOS } = await import('../../src/data/profile.ts');
+	const block = (heading) => profile.split(`### ${heading}`)[1]?.trim().split('\n\n')[0].trim();
+	assert.equal(BIOS['pt-BR'], block('Short, pt-BR'));
+	assert.equal(BIOS.en, block('Short, English'));
+});
+
+test('academic records are complete and the footer can mark each one as rel="me"', async () => {
+	const { ACADEMIC_IDS } = await import('../../src/data/profile.ts');
+	const orcid = ACADEMIC_IDS.find(({ name }) => name === 'ORCID');
+	assert.match(orcid.value, /^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/);
+	assert.equal(orcid.url, `https://orcid.org/${orcid.value}`);
+	const person = personNode();
+	for (const { url } of ACADEMIC_IDS) assert.ok(person.sameAs.includes(url), `${url} fora do sameAs`);
+	assert.match(read('src/components/Footer.astro'), /ACADEMIC_IDS\.map/);
+});
+
+test('credentials list only finished courses, and none of them is the master\'s', () => {
+	const person = personNode();
+	assert.ok(person.hasCredential.length > 0);
+	assert.ok(!person.hasCredential.some(({ name }) => /Mestrado/i.test(name)), 'o mestrado está em andamento');
+});

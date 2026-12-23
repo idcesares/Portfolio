@@ -1,4 +1,5 @@
 ---
+import { ACADEMIC_IDS } from '../data/profile.ts';
 import { CONTENT_LICENSE, SOCIAL_LINKS } from '../utils/seo';
 import BrandMark from './BrandMark.astro';
 import Icon, { type IconName } from './Icon.astro';
@@ -59,6 +60,11 @@ const socialLinks: { label: string; href: string; icon: IconName }[] = [
 				com <a class="mp-link" data-variant="quiet" href="https://membrane-palette.dcesares.dev">The Membrane Palette</a>.
 			</p>
 			<ul class="mp-cluster site-footer__links" data-gap="4">
+				{
+					ACADEMIC_IDS.map(({ name, url }) => (
+						<li><a class="mp-link" data-variant="quiet" rel="me" href={url}>{name}</a></li>
+					))
+				}
 				<li><a class="mp-link" data-variant="quiet" href="/tech-signal/">Tech Signal</a></li>
 				<li><a class="mp-link" data-variant="quiet" href="/deals/">Indico e uso</a></li>
 				<li>
