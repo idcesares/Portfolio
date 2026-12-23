@@ -258,7 +258,8 @@ const typeLabels: Record<Entry['type'], string> = { paper: 'Artigo', talk: 'Apre
 
 	.archive__options {
 		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		/* Duas colunas quando cabem; na tela de fora de um dobrável antigo, uma. */
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
 		gap: var(--space-3);
 	}
 
