@@ -50,3 +50,55 @@ test('public descriptions use the current identity and not the retired "construt
 		assert.doesNotMatch(read(file), /educador e construtor/i, `${file} ainda diz "educador e construtor"`);
 	}
 });
+
+test('the speaker bios are the approved PROFILE.md blocks, word for word', async () => {
+	const { BIOS } = await import('../../src/data/profile.ts');
+	const block = (heading) => profile.split(`### ${heading}`)[1]?.trim().split('\n\n')[0].trim();
+	assert.equal(BIOS['pt-BR'], block('Short, pt-BR'));
+	assert.equal(BIOS.en, block('Short, English'));
+});
+
+test('academic records are complete and the footer can mark each one as rel="me"', async () => {
+	const { ACADEMIC_IDS } = await import('../../src/data/profile.ts');
+	const orcid = ACADEMIC_IDS.find(({ name }) => name === 'ORCID');
+	assert.match(orcid.value, /^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/);
+	assert.equal(orcid.url, `https://orcid.org/${orcid.value}`);
+	const person = personNode();
+	for (const { url } of ACADEMIC_IDS) assert.ok(person.sameAs.includes(url), `${url} fora do sameAs`);
+	assert.match(read('src/components/Footer.astro'), /ACADEMIC_IDS\.map/);
+});
+
+test('credentials list only finished courses, and none of them is the master\'s', () => {
+	const person = personNode();
+	assert.ok(person.hasCredential.length > 0);
+	assert.ok(!person.hasCredential.some(({ name }) => /Mestrado/i.test(name)), 'o mestrado está em andamento');
+});
+
+test('every publication has a year and a reference, and DOIs are well formed', async () => {
+	const { PUBLICATIONS } = await import('../../src/data/profile.ts');
+	for (const { title, year, reference, doi } of PUBLICATIONS) {
+		assert.ok(year > 2000 && year < 2100, `${title}: ano inválido`);
+		assert.ok(reference.length > title.length, `${title}: sem referência`);
+		if (doi) {
+			assert.match(doi, /^10\.\d{4,9}\/\S+$/, `${title}: DOI malformado`);
+			assert.ok(reference.includes(doi), `${title}: a referência não traz o DOI`);
+		}
+	}
+	const nodes = seo.getPublicationStructuredData(new URL('https://example.com'));
+	assert.equal(new Set(nodes.map((node) => node['@id'])).size, PUBLICATIONS.length, 'âncoras repetidas');
+	for (const node of nodes) assert.equal(node.author['@id'], 'https://example.com/about/#person');
+});
+
+test('active research fronts have unique anchors, a status and reach llms.txt', async () => {
+	const { RESEARCH_FRONTS } = await import('../../src/data/profile.ts');
+	assert.ok(RESEARCH_FRONTS.length > 0);
+	assert.equal(new Set(RESEARCH_FRONTS.map(({ id }) => id)).size, RESEARCH_FRONTS.length, 'âncoras repetidas');
+	for (const { id, name, summary, context } of RESEARCH_FRONTS) {
+		assert.match(id, /^[a-z0-9-]+$/, `${name}: âncora inválida`);
+		assert.ok(summary && context, `${name}: sem resumo ou contexto`);
+		assert.ok(!id.startsWith('pub-'), `${name}: a âncora colide com as publicações`);
+	}
+	const markdown = seo.getProfileMarkdown('https://example.com');
+	for (const { name } of RESEARCH_FRONTS) assert.ok(markdown.includes(name), `${name}: fora do llms.txt`);
+	assert.equal(seo.RESEARCH_PATH, '/research/');
+});

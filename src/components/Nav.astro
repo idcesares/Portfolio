@@ -7,6 +7,7 @@ import ThemeToggle from './ThemeToggle.astro';
 const links = [
 	{ label: 'Início', href: '/' },
 	{ label: 'Trabalhos', href: '/work/' },
+	{ label: 'Pesquisa', href: '/research/' },
 	{ label: 'Blog', href: '/blog/' },
 	{ label: 'Projetos', href: '/dev/' },
 	{ label: 'Sobre', href: '/about/' },
@@ -71,6 +72,18 @@ const isCurrent = (href: string) =>
 <SearchBox />
 
 <style>
+	/* Between the narrow row and a roomy desktop, seven links only fit on one
+	   line with tighter padding. Without this, the inner screen of a foldable
+	   (about 880 px) wraps the last link onto a second line. */
+	@container (48rem < width <= 60rem) {
+		.mp-navbar__inner { gap: var(--space-4); }
+		.mp-navbar__link { padding-inline: var(--space-2); }
+	}
+
+	@container (48rem < width <= 52rem) {
+		.mp-navbar__link { padding-inline: var(--space-1); }
+	}
+
 	@container (max-width: 48rem) {
 		.mp-navbar__nav {
 			display: flex;

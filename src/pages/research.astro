@@ -1,0 +1,349 @@
+---
+export const prerender = true;
+
+import ContactCTA from '../components/ContactCTA.astro';
+import Hero from '../components/Hero.astro';
+import Icon from '../components/Icon.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+	ACADEMIC_IDS,
+	PRESENTATIONS,
+	PROFILE_REVIEWED,
+	PUBLICATIONS,
+	RESEARCH_FRONTS,
+	SOFTWARE,
+	type Publication,
+	type ResearchFront,
+} from '../data/profile.ts';
+import {
+	getBreadcrumbStructuredData,
+	getPersonId,
+	getPublicationAnchor,
+	getPublicationStructuredData,
+	getSiteStructuredData,
+	RESEARCH_PATH,
+} from '../utils/seo';
+
+const site = Astro.site ?? new URL('https://www.dcesares.dev');
+const pageUrl = new URL(RESEARCH_PATH, site).toString();
+const articles = getPublicationStructuredData(site);
+
+const structuredData = [
+	...getSiteStructuredData(site),
+	{
+		'@context': 'https://schema.org',
+		'@type': 'CollectionPage',
+		url: pageUrl,
+		name: "Pesquisa e publicações de Isaac D'Césares",
+		dateModified: PROFILE_REVIEWED.iso,
+		about: RESEARCH_FRONTS.map(({ id, name, summary }) => ({
+			'@type': 'ResearchProject',
+			'@id': `${pageUrl}#${id}`,
+			name,
+			description: summary,
+			member: { '@id': getPersonId(site) },
+		})),
+		mainEntity: {
+			'@type': 'ItemList',
+			numberOfItems: articles.length,
+			itemListElement: articles.map((article, index) => ({
+				'@type': 'ListItem',
+				position: index + 1,
+				item: { '@id': article['@id'] },
+			})),
+		},
+	},
+	...articles,
+	getBreadcrumbStructuredData(site, [
+		{ name: 'Início', path: '/' },
+		{ name: 'Pesquisa e publicações', path: RESEARCH_PATH },
+	]),
+];
+
+const statusTones: Record<ResearchFront['status'], string> = {
+	'Em andamento': 'success',
+	Coordenação: 'human',
+	Exploração: 'digital',
+};
+
+const paperLabels: Record<Publication['kind'], string> = {
+	artigo: 'Trabalho completo em anais',
+	resumo: 'Resumo em anais',
+};
+
+// Isaac's name stands out in each author line.
+const authorParts = (authors: string) => authors.split(/(D'Césares, I\.)/);
+
+// One record, three kinds, grouped by year. The filter only hides; every item stays in the HTML.
+type Entry =
+	| { type: 'paper'; year: number; paper: Publication; anchor: string }
+	| { type: 'talk'; year: number; talk: (typeof PRESENTATIONS)[number] }
+	| { type: 'software'; year: number; software: (typeof SOFTWARE)[number] };
+
+const entries: Entry[] = [
+	...PUBLICATIONS.map((paper, index) => ({ type: 'paper' as const, year: paper.year, paper, anchor: getPublicationAnchor(index) })),
+	...PRESENTATIONS.map((talk) => ({ type: 'talk' as const, year: talk.year, talk })),
+	...SOFTWARE.map((software) => ({ type: 'software' as const, year: software.year, software })),
+];
+const order: Record<Entry['type'], number> = { paper: 0, talk: 1, software: 2 };
+const years = [...new Set(entries.map(({ year }) => year))]
+	.sort((a, b) => b - a)
+	.map((year) => ({
+		year,
+		entries: entries.filter((entry) => entry.year === year).sort((a, b) => order[a.type] - order[b.type]),
+	}));
+
+const filters = [
+	{ id: 'show-all', type: 'all', label: 'Tudo', value: entries.length },
+	{ id: 'show-papers', type: 'paper', label: 'Artigos e resumos', value: PUBLICATIONS.length },
+	{ id: 'show-talks', type: 'talk', label: 'Apresentações', value: PRESENTATIONS.length },
+	{ id: 'show-software', type: 'software', label: 'Software', value: SOFTWARE.length },
+];
+const typeLabels: Record<Entry['type'], string> = { paper: 'Artigo', talk: 'Apresentação', software: 'Software' };
+---
+
+<BaseLayout
+	title="Pesquisa e publicações"
+	description="O que Isaac D'Césares pesquisa agora, no mestrado no PPGI/UFRJ e fora dele, e o que já publicou: artigos em anais com DOI, apresentações e software, com referência pronta para citar."
+	structuredData={structuredData}
+>
+	<main id="main-content" tabindex="-1" class="mp-container mp-section mp-stack research" data-gap="16">
+		<Hero
+			title="Pesquisa e publicações"
+			artwork="field-notes"
+			tagline="O que estou investigando agora e o que já publiquei. Artigos, apresentações e software seguem o meu Currículo Lattes, com DOI e referência para citar."
+			align="start"
+		>
+			<ul class="mp-cluster" data-gap="5" role="list">
+				{ACADEMIC_IDS.map(({ name, value, url }) => (
+					<li><a class="mp-link" data-variant="standalone" rel="me" href={url}>{name} {value}</a></li>
+				))}
+			</ul>
+		</Hero>
+
+		<section class="mp-stack" data-gap="6" aria-labelledby="active">
+			<div class="mp-stack" data-gap="2">
+				<h2 class="type-h2" id="active">Pesquisas ativas</h2>
+				<p class="mp-text type-body" data-tone="muted" data-measure>
+					O que estou investigando agora, dentro e fora do mestrado. Quando uma pesquisa vira artigo ou fala, ela aparece no arquivo logo abaixo.
+				</p>
+			</div>
+			<ul class="fronts" role="list">
+				{RESEARCH_FRONTS.map(({ id, name, summary, context, status, tone, related }) => (
+					<li class="mp-card front" data-tone={tone} id={id}>
+						<span class="mp-badge" data-variant="dot" data-tone={statusTones[status]}>{status}</span>
+						<h3 class="type-h3 front__title">{name}</h3>
+						<p class="type-body">{summary}</p>
+						<p class="mp-text type-small" data-tone="muted">{context}.</p>
+						{related && (
+							<ul class="mp-cluster front__related" data-gap="4" role="list">
+								{related.map(({ label, href }) => (
+									<li><a class="mp-link" href={href}>{label}</a></li>
+								))}
+							</ul>
+						)}
+					</li>
+				))}
+			</ul>
+		</section>
+
+		<section class="mp-stack archive" data-gap="8" aria-labelledby="archive">
+			<div class="mp-stack" data-gap="2">
+				<h2 class="type-h2" id="archive">O que já publiquei</h2>
+				<p class="mp-text type-body" data-tone="muted" data-measure>
+					Artigos, apresentações e software, do mais recente ao mais antigo. Quando há relato no site, o título leva até ele.
+				</p>
+			</div>
+
+			<fieldset class="mp-fieldset archive__filter">
+				<legend class="mp-fieldset__legend">Mostrar</legend>
+				<div class="archive__options">
+					{filters.map(({ id, type, label, value }) => (
+						<label class="mp-stat archive__option" for={id}>
+							<input class="archive__radio" type="radio" name="archive-filter" id={id} value={type} checked={type === 'all'} />
+							<span class="mp-stat__label">{label}</span>
+							<span class="mp-stat__value">{value}</span>
+						</label>
+					))}
+				</div>
+			</fieldset>
+
+			<div class="mp-stack" data-gap="10">
+				{years.map(({ year, entries }) => (
+					<section class="year" aria-labelledby={`year-${year}`}>
+						<h3 class="year__label" id={`year-${year}`}>{year}</h3>
+						<ol class="year__list" role="list">
+							{entries.map((entry) => (
+								<li class="entry" data-type={entry.type} id={entry.type === 'paper' ? entry.anchor : undefined}>
+									<p class="mp-text type-label entry__kind" data-tone={entry.type === 'talk' ? 'human' : 'digital'}>
+										{entry.type === 'paper' ? paperLabels[entry.paper.kind] : typeLabels[entry.type]}
+									</p>
+									{entry.type === 'paper' && (
+										<div class="mp-stack" data-gap="2">
+											<h4 class="type-h4 entry__title" lang={entry.paper.lang}>{entry.paper.title}</h4>
+											<p class="type-small">
+												{authorParts(entry.paper.authors).map((part) => (part === "D'Césares, I." ? <strong>{part}</strong> : part))}
+											</p>
+											<p class="mp-text type-small" data-tone="muted">{entry.paper.venue}, {entry.paper.year}.</p>
+											<div class="mp-cluster" data-gap="4">
+												{entry.paper.doi && (
+													<a class="mp-link" data-variant="standalone" href={`https://doi.org/${entry.paper.doi}`}>DOI {entry.paper.doi}</a>
+												)}
+												{entry.paper.href && <a class="mp-link" data-variant="standalone" href={entry.paper.href}>Sobre o trabalho</a>}
+											</div>
+											<details class="mp-accordion entry__cite">
+												<summary class="mp-accordion__summary">Citar</summary>
+												<div class="mp-accordion__content">
+													<figure class="mp-code-block" data-theme="dark" data-wrap>
+														<div class="mp-code-block__header">
+															<span>Referência do Lattes</span>
+															<button type="button" class="mp-button" data-variant="ghost" data-size="sm" data-copy-code="text" aria-label={`Copiar referência: ${entry.paper.title}`}>
+																<Icon icon="copy" size="sm" />
+																Copiar
+															</button>
+														</div>
+														<pre><code>{entry.paper.reference}</code></pre>
+													</figure>
+												</div>
+											</details>
+										</div>
+									)}
+									{entry.type === 'talk' && (
+										<div class="mp-stack" data-gap="1">
+											{entry.talk.href ? <a class="mp-link entry__name" href={entry.talk.href}>{entry.talk.title}</a> : <p class="entry__name">{entry.talk.title}</p>}
+											<p class="mp-text type-small" data-tone="muted">{entry.talk.kind}{entry.talk.coauthors ? `, ${entry.talk.coauthors}` : ''}</p>
+										</div>
+									)}
+									{entry.type === 'software' && (
+										<div class="mp-stack" data-gap="1">
+											<a class="mp-link entry__name" href={entry.software.href}>{entry.software.name}</a>
+											<p class="mp-text type-small" data-tone="muted">{entry.software.note}</p>
+										</div>
+									)}
+								</li>
+							))}
+						</ol>
+					</section>
+				))}
+			</div>
+		</section>
+
+		<p class="mp-text type-small" data-tone="subtle">
+			Revisto em <time datetime={PROFILE_REVIEWED.iso}>{PROFILE_REVIEWED.label}</time>. A fonte completa das publicações é o
+			<a class="mp-link" href={ACADEMIC_IDS.find(({ name }) => name === 'Lattes')?.url}>Currículo Lattes</a>.
+		</p>
+	</main>
+	<ContactCTA />
+</BaseLayout>
+
+<style>
+	/* Pesquisas ativas: cartões no tom de cada frente. */
+	.fronts {
+		display: grid;
+		gap: var(--space-5);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.front { gap: var(--space-3); scroll-margin-block-start: var(--space-24); }
+	.front .mp-badge { align-self: flex-start; }
+	.front p { margin: 0; }
+	.front__title { margin: 0; text-wrap: balance; }
+	.front__related { margin: 0; padding: 0; list-style: none; }
+	.front__related a { display: inline-flex; align-items: center; min-height: var(--size-touch-target); }
+
+	/* Filtro: os números são os botões. Sem script, :has() esconde o que não foi escolhido. */
+	.archive__filter { margin: 0; }
+
+	.archive__options {
+		display: grid;
+		/* Duas colunas quando cabem; na tela de fora de um dobrável antigo, uma. */
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+		gap: var(--space-3);
+	}
+
+	.archive__option {
+		padding: var(--space-4) var(--space-5);
+		border: var(--border-default);
+		border-radius: var(--radius-lg);
+		cursor: pointer;
+		transition: background-color var(--transition-fast), border-color var(--transition-fast);
+	}
+
+	.archive__option:has(:checked) {
+		border-color: var(--color-action-primary);
+		background-color: var(--color-bg-secondary);
+		box-shadow: inset 0 0 0 var(--border-width-thin) var(--color-action-primary);
+	}
+
+	/* The radio keeps its keyboard behavior; the tile shows its state and focus. */
+	.archive__radio {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+		opacity: 0;
+	}
+
+	.archive__option { position: relative; }
+	.archive__option:has(:focus-visible) { outline: var(--focus-ring); outline-offset: var(--focus-ring-offset); }
+
+	@media (hover: hover) {
+		.archive__option:hover { background-color: var(--color-bg-hover); }
+	}
+
+	.archive:has(#show-papers:checked) .entry:not([data-type="paper"]),
+	.archive:has(#show-talks:checked) .entry:not([data-type="talk"]),
+	.archive:has(#show-software:checked) .entry:not([data-type="software"]),
+	.archive:has(#show-papers:checked) .year:not(:has([data-type="paper"])),
+	.archive:has(#show-talks:checked) .year:not(:has([data-type="talk"])),
+	.archive:has(#show-software:checked) .year:not(:has([data-type="software"])) {
+		display: none;
+	}
+
+	/* Arquivo por ano: o ano à esquerda, os itens empilhados à direita. */
+	.year {
+		display: grid;
+		gap: var(--space-4);
+		padding-block-start: var(--space-5);
+		border-block-start: var(--border-default);
+	}
+
+	.year__label {
+		margin: 0;
+		color: var(--color-digital-text);
+		font-family: var(--font-mono);
+		font-size: var(--text-h4);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.year__list {
+		display: grid;
+		gap: var(--space-6);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.entry { display: grid; gap: var(--space-1); scroll-margin-block-start: var(--space-24); }
+	.entry p, .entry__title { margin: 0; }
+	.entry__title { text-wrap: balance; }
+	.entry strong { color: var(--color-text-primary); font-weight: var(--weight-semibold); }
+	.entry .mp-link[data-variant="standalone"] { display: inline-flex; align-items: center; min-height: var(--size-touch-target); }
+	.entry__cite { max-width: var(--measure); }
+
+	.entry__name {
+		font-size: var(--text-body);
+		font-weight: var(--weight-medium);
+		line-height: var(--leading-small);
+	}
+
+	@media (width >= 48rem) {
+		.fronts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		.archive__options { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+		.year { grid-template-columns: 6rem minmax(0, 1fr); gap: var(--space-6); }
+	}
+</style>

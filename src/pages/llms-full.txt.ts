@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { devProjects, statusLabels } from '../data/dev-projects';
-import { AUTHOR_EMAIL, SITE_DESCRIPTION, SOCIAL_LINKS, USAGE_TERMS } from '../utils/seo';
+import { AUTHOR_EMAIL, getProfileMarkdown, SITE_DESCRIPTION, SOCIAL_LINKS, USAGE_TERMS } from '../utils/seo';
 
 export const prerender = true;
 
@@ -28,8 +28,10 @@ export const GET: APIRoute = async ({ site }) => {
 
 ---
 
+${getProfileMarkdown(baseUrl)}
 ## Fontes
 - [Perfil de Isaac D'Césares](${baseUrl}/about/)
+- [Pesquisa e publicações](${baseUrl}/research/)
 - [Tech Signal](${baseUrl}/tech-signal/)
 ${themes.map(({ id, data }) => `- [${data.title}](${baseUrl}/temas/${id}/): ${data.description}`).join('\n')}
 

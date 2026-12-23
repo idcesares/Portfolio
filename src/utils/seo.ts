@@ -1,4 +1,20 @@
 import type { CollectionEntry } from 'astro:content';
+import {
+  ACADEMIC_IDS,
+  ADVISORS,
+  BUILDING_NOW,
+  ALTERNATE_NAMES,
+  BIOS,
+  HOME_LOCATION,
+  joinPt,
+  LANGUAGES,
+  PUBLICATIONS,
+  RESEARCH_FRONTS,
+  RESEARCH_LINE,
+  TEACHING,
+  TOPICS,
+  TRAJECTORY,
+} from '../data/profile.ts';
 
 export const SITE_NAME = "Isaac D'Césares";
 export const SITE_TITLE = "Isaac D'Césares: pesquisa, educação e tecnologia";
@@ -54,6 +70,92 @@ export const getAuthor = (site: URL) => ({
 export const resolveImageSrc = (img: string | { src: string }) =>
   typeof img === 'string' ? img : img.src;
 
+/**
+ * A pessoa por trás do site, como buscadores e agentes de IA a leem. Cada campo
+ * repete algo visível em /about/ (ficha, trajetória ou bio): markup que diz mais
+ * que a página não ajuda e pode tirar a página dos resultados enriquecidos.
+ */
+export const getPersonStructuredData = (site: URL) => ({
+  '@context': 'https://schema.org',
+  ...getAuthor(site),
+  alternateName: ALTERNATE_NAMES,
+  description: BIOS['pt-BR'],
+  image: new URL('/assets/portrait.webp', site).toString(),
+  email: AUTHOR_EMAIL,
+  jobTitle: AUTHOR_JOB_TITLE,
+  worksFor: {
+    '@type': 'Organization',
+    name: AUTHOR_ORG,
+  },
+  // O mestrado está em andamento: vínculo, não diploma (nunca em alumniOf).
+  affiliation: {
+    '@type': 'CollegeOrUniversity',
+    name: 'Universidade Federal do Rio de Janeiro',
+    department: {
+      '@type': 'Organization',
+      name: 'Programa de Pós-Graduação em Informática (PPGI)',
+    },
+  },
+  homeLocation: { '@type': 'Place', name: HOME_LOCATION },
+  knowsLanguage: LANGUAGES.map(({ code }) => code),
+  knowsAbout: [...TOPICS.map(({ name }) => name), 'Transformação digital', 'Pensamento computacional'],
+  identifier: ACADEMIC_IDS.map(({ name, value, url }) => ({
+    '@type': 'PropertyValue',
+    propertyID: name,
+    value,
+    url,
+  })),
+  hasCredential: TRAJECTORY.filter((item) => item.credential).map((item) => ({
+    '@type': 'EducationalOccupationalCredential',
+    name: item.title,
+    credentialCategory: item.credential,
+    recognizedBy: { '@type': 'EducationalOrganization', name: item.place },
+  })),
+  sameAs: getSameAs(),
+});
+
+export const RESEARCH_PATH = '/research/';
+
+/** Âncora estável de cada publicação em /research/, usada no HTML e no @id. */
+export const getPublicationAnchor = (index: number) => `pub-${PUBLICATIONS.length - index}`;
+
+/**
+ * Artigos e resumos em anais como ScholarlyArticle, autoria ligada a /about/#person.
+ * O DOI entra em `sameAs`, para o leitor e o buscador chegarem ao registro oficial.
+ */
+export const getPublicationStructuredData = (site: URL) =>
+  PUBLICATIONS.map(({ title, venue, year, doi, lang }, index) => ({
+    '@context': 'https://schema.org',
+    '@type': 'ScholarlyArticle',
+    '@id': new URL(`${RESEARCH_PATH}#${getPublicationAnchor(index)}`, site).toString(),
+    headline: title,
+    datePublished: String(year),
+    inLanguage: lang ?? SITE_LANGUAGE,
+    isPartOf: { '@type': 'PublicationIssue', name: venue },
+    ...(doi ? { sameAs: `https://doi.org/${doi}`, identifier: { '@type': 'PropertyValue', propertyID: 'DOI', value: doi } } : {}),
+    author: { '@id': getPersonId(site) },
+  }));
+
+/** Perfis da mesma pessoa: redes, fotografia e registros acadêmicos. O rodapé marca cada um com rel="me". */
+export const getSameAs = () => [...Object.values(SOCIAL_LINKS), ...ACADEMIC_IDS.map(({ url }) => url)];
+
+/** A ficha de /about/ em Markdown, para llms.txt e llms-full.txt. */
+export const getProfileMarkdown = (baseUrl: string) => `## Sobre Isaac
+${BIOS['pt-BR']}
+
+- Trabalho: ${AUTHOR_JOB_TITLE}
+- Docência: ${TEACHING}
+- Pesquisa: mestrando em Ciência da Computação no PPGI/UFRJ, com orientação de ${ADVISORS}. Pesquisa ${RESEARCH_LINE}. Começou a montar ${BUILDING_NOW}.
+- Temas: ${TOPICS.map(({ name }) => name).join(', ')}
+- Idiomas: ${joinPt(LANGUAGES.map(({ label }) => label))}
+- Base: ${HOME_LOCATION}
+${ACADEMIC_IDS.map(({ name, value, url }) => `- ${name}: [${value}](${url})`).join('\n')}
+- Formação concluída: ${TRAJECTORY.filter((item) => item.credential).map(({ title, place, when }) => `${title}, ${place} (${when})`).join('; ')}
+- Pesquisas ativas (em ${baseUrl}${RESEARCH_PATH}): ${RESEARCH_FRONTS.map(({ name, summary, context }) => `${name}: ${summary} ${context}.`).join(' | ')}
+- Publicações (lista completa em ${baseUrl}${RESEARCH_PATH}): ${PUBLICATIONS.map(({ authors, title, venue, year, doi }) => `${authors} ${title}. ${venue}, ${year}${doi ? `. https://doi.org/${doi}` : ''}`).join(' | ')}
+- Perfil completo e trajetória: ${baseUrl}${AUTHOR_PROFILE_PATH}
+`;
+
 export const getSiteStructuredData = (site: URL) => [
   {
     '@context': 'https://schema.org',
@@ -64,25 +166,7 @@ export const getSiteStructuredData = (site: URL) => [
     inLanguage: SITE_LANGUAGE,
     publisher: { '@id': getPersonId(site) },
   },
-  {
-    '@context': 'https://schema.org',
-    ...getAuthor(site),
-    image: new URL('/assets/portrait.webp', site).toString(),
-    email: AUTHOR_EMAIL,
-    jobTitle: AUTHOR_JOB_TITLE,
-    worksFor: {
-      '@type': 'Organization',
-      name: AUTHOR_ORG,
-    },
-    knowsAbout: [
-      'Inteligência Artificial na Educação',
-      'Blockchain Educacional',
-      'Tecnologia Educacional',
-      'Aprendizagem Criativa',
-      'Transformação Digital',
-    ],
-    sameAs: Object.values(SOCIAL_LINKS),
-  },
+  getPersonStructuredData(site),
 ];
 
 export const getBreadcrumbStructuredData = (

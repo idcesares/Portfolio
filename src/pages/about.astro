@@ -2,10 +2,45 @@
 export const prerender = true;
 
 import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import Portrait from '../assets/about/autorretrato.webp';
 import Workshop from '../assets/covers/aprendizagem-criativa-firjan.webp';
 import ContactCTA from '../components/ContactCTA.astro';
+import Icon from '../components/Icon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { AUTHOR_PROFILE_PATH, getPersonId, getSiteStructuredData, SOCIAL_LINKS } from '../utils/seo';
+import {
+	ACADEMIC_IDS,
+	ADVISORS,
+	BUILDING_NOW,
+	BIOS,
+	CERTIFICATIONS,
+	COMPLEMENTARY_COURSES,
+	HOME_LOCATION,
+	LANGUAGES,
+	joinPt,
+	NETWORK,
+	PROFILE_REVIEWED,
+	PRESENTATIONS,
+	PUBLICATIONS,
+	RESEARCH_FRONTS,
+	RESEARCH_LINE,
+	SOFTWARE,
+	SELECTED_TALKS,
+	TEACHING,
+	TOPICS,
+	TRAJECTORY,
+	type TrajectoryKind,
+} from '../data/profile.ts';
+import {
+	AUTHOR_JOB_TITLE,
+	AUTHOR_PROFILE_PATH,
+	getPersonId,
+	getPersonStructuredData,
+	getPublicationStructuredData,
+	getSiteStructuredData,
+	RESEARCH_PATH,
+	SOCIAL_LINKS,
+} from '../utils/seo';
 
 const site = Astro.site ?? new URL('https://www.dcesares.dev');
 const pageUrl = new URL(AUTHOR_PROFILE_PATH, site).toString();
@@ -15,8 +50,53 @@ const structuredData = [
 		'@context': 'https://schema.org',
 		'@type': 'ProfilePage',
 		url: pageUrl,
+		dateModified: PROFILE_REVIEWED.iso,
 		mainEntity: { '@id': getPersonId(site) },
 	},
+	...getPublicationStructuredData(site),
+];
+
+// The same node the head publishes, shown to readers who open "como os buscadores leem".
+const personJson = JSON.stringify(getPersonStructuredData(site), null, 2);
+
+const records = [
+	...ACADEMIC_IDS.map(({ name, url }) => ({ name, url })),
+	{ name: 'GitHub', url: SOCIAL_LINKS.github },
+	{ name: 'LinkedIn', url: SOCIAL_LINKS.linkedin },
+];
+
+const languageList = joinPt(LANGUAGES.map(({ label }) => label));
+const languages = languageList.charAt(0).toUpperCase() + languageList.slice(1);
+
+const kindLabels: Record<TrajectoryKind, string> = {
+	formação: 'Formação',
+	trabalho: 'Trabalho',
+	rede: 'Rede',
+};
+const kindSlugs: Record<TrajectoryKind, string> = {
+	formação: 'study',
+	trabalho: 'work',
+	rede: 'network',
+};
+
+const talks = await Promise.all(
+	SELECTED_TALKS.map(async ({ slug, title, venue, year }) => {
+		if (!slug) return { href: undefined, title: title ?? '', venue, year };
+		const entry = await getEntry('work', slug);
+		if (!entry) throw new Error(`about: o trabalho "${slug}" não existe em src/content/work`);
+		return {
+			href: `/work/${slug}/`,
+			// Titles like "… | AULA INAUGURAL 2024.1 Descomplica" repeat the venue.
+			title: entry.data.title.split(' | ')[0],
+			venue,
+			year: entry.data.publishDate.getFullYear(),
+		};
+	})
+);
+
+const bios = [
+	{ lang: 'pt-BR', label: 'Português', text: BIOS['pt-BR'] },
+	{ lang: 'en', label: 'English', text: BIOS.en },
 ];
 
 // Keep the same pair in the gallery when the reader starts a new comparison.
@@ -35,6 +115,27 @@ comparison.searchParams.set('left', photographs[0].slug);
 comparison.searchParams.set('right', photographs[1].slug);
 
 const stride = 96;
+
+// The chapter index: one link per section, in reading order.
+const chapters = [
+	{ id: 'record', label: 'Em poucas linhas' },
+	{ id: 'motivation', label: 'O que me move' },
+	{ id: 'research', label: 'Trabalho e pesquisa' },
+	{ id: 'software', label: 'O que construo' },
+	{ id: 'photography', label: 'Fotografia' },
+	{ id: 'trajectory', label: 'Trajetória' },
+	{ id: 'talks', label: 'Falas e artigos' },
+	{ id: 'bio', label: 'Para me apresentar' },
+];
+
+// The panel's numbers, each one a way into /research/.
+const counts = [
+	{ label: 'pesquisas ativas', value: RESEARCH_FRONTS.length, href: `${RESEARCH_PATH}#active` },
+	{ label: 'artigos e resumos', value: PUBLICATIONS.length, href: `${RESEARCH_PATH}#archive` },
+	{ label: 'apresentações', value: PRESENTATIONS.length, href: `${RESEARCH_PATH}#archive` },
+	{ label: 'softwares', value: SOFTWARE.length, href: `${RESEARCH_PATH}#archive` },
+];
+const multiAgent = RESEARCH_FRONTS.find(({ name }) => name === 'Sistemas multiagentes');
 ---
 
 <BaseLayout
@@ -55,10 +156,12 @@ const stride = 96;
 				</p>
 			</div>
 			<div class="opening__photos">
-				<img
+				<Image
 					class="opening__portrait"
-					src="/assets/about/autorretrato.webp"
-					width="574" height="1024"
+					src={Portrait}
+					widths={[240, 360, 480, 574]}
+					sizes="(min-width: 48em) 18rem, 56vw"
+					quality={80}
 					alt="Autorretrato de Isaac D'Césares com a câmera junto ao rosto, refletido nos espelhos do teto."
 					loading="eager" decoding="async" fetchpriority="high"
 				/>
@@ -72,6 +175,107 @@ const stride = 96;
 				/>
 			</div>
 		</header>
+
+		<nav class="mp-tabs about-index" aria-label="Nesta página">
+			<ol class="mp-tabs__list about-index__list" role="list">
+				{chapters.map(({ id, label }) => (
+					<li><a class="mp-tabs__tab about-index__link" href={`#${id}`}>{label}</a></li>
+				))}
+			</ol>
+		</nav>
+
+		<section class="chapter record" aria-labelledby="record">
+			<div class="mp-stack record__intro" data-gap="3">
+				<h2 class="type-h2" id="record">Em poucas linhas</h2>
+				<p class="mp-text type-body" data-tone="muted">O essencial, para quem chegou por uma busca. A história vem logo depois.</p>
+			</div>
+			<div class="mp-stack" data-gap="6">
+				<dl class="panel">
+					<div class="panel__tile" data-span="2">
+						<dt>Trabalho</dt>
+						<dd>{AUTHOR_JOB_TITLE}</dd>
+					</div>
+					<div class="panel__tile" data-span="2">
+						<dt>Docência</dt>
+						<dd>{TEACHING}</dd>
+					</div>
+					<div class="panel__tile" data-span="2">
+						<dt>Pesquisa</dt>
+						<dd>
+							Mestrando em Ciência da Computação no PPGI/UFRJ, com orientação de {ADVISORS}. Pesquiso {RESEARCH_LINE}.
+							<a class="mp-link panel__more" href={`${RESEARCH_PATH}#active`}>Ver as pesquisas ativas</a>
+						</dd>
+					</div>
+					<div class="panel__tile" data-span="2" data-tone="passage">
+						<dt>Construindo agora</dt>
+						<dd>
+							Comecei a montar {BUILDING_NOW}: vários agentes de IA dividindo tarefas sobre um contexto compartilhado.
+							{multiAgent && <a class="mp-link panel__more" href={`${RESEARCH_PATH}#${multiAgent.id}`}>Sobre essa frente</a>}
+						</dd>
+					</div>
+					<div class="panel__tile" data-span="4">
+						<dt>Temas</dt>
+						<dd>
+							<ul class="mp-cluster" data-gap="2" role="list">
+								{TOPICS.map(({ name, tone }) => <li class="mp-tag" data-tone={tone}>{name}</li>)}
+							</ul>
+						</dd>
+					</div>
+					<div class="panel__tile">
+						<dt>Idiomas</dt>
+						<dd>{languages}</dd>
+					</div>
+					<div class="panel__tile">
+						<dt>Base</dt>
+						<dd>{HOME_LOCATION}</dd>
+					</div>
+					<div class="panel__tile" data-span="2">
+						<dt>Registros</dt>
+						<dd>
+							<ul class="mp-cluster" data-gap="4" role="list">
+								{records.map(({ name, url }) => (
+									<li><a class="mp-link" rel="me" href={url}>{name}</a></li>
+								))}
+							</ul>
+						</dd>
+					</div>
+				</dl>
+				<nav class="panel__counts" aria-label="Pesquisa e publicações em números">
+					{counts.map(({ label, value, href }) => (
+						<a class="mp-stat panel__count" href={href}>
+							<span class="mp-stat__value">{value}</span>
+							<span class="mp-stat__label">{label}</span>
+						</a>
+					))}
+				</nav>
+				<details class="mp-accordion record__machine">
+					<summary class="mp-accordion__summary">
+						<span class="mp-cluster" data-gap="2">
+							<Icon icon="code" size="sm" tone="digital" />
+							Ler a ficha como os buscadores leem
+						</span>
+					</summary>
+					<div class="mp-accordion__content mp-stack" data-gap="4">
+						<p class="type-small">
+							É o JSON-LD que esta página entrega a buscadores e agentes de IA. Cada campo repete algo escrito aqui.
+							O resumo do site para modelos de linguagem fica em <a class="mp-link" href="/llms.txt">/llms.txt</a>.
+						</p>
+						<figure class="mp-code-block" data-theme="dark">
+							<div class="mp-code-block__header">
+								<span>json-ld</span>
+								<button type="button" class="mp-button" data-variant="ghost" data-size="sm" data-icon-only data-copy-code="" aria-label="Copiar código">
+									<Icon icon="copy" />
+								</button>
+							</div>
+							<pre tabindex="0" aria-label="Código json-ld"><code>{personJson}</code></pre>
+						</figure>
+					</div>
+				</details>
+				<p class="mp-text type-small" data-tone="subtle">
+					Ficha revista em <time datetime={PROFILE_REVIEWED.iso}>{PROFILE_REVIEWED.label}</time>.
+				</p>
+			</div>
+		</section>
 
 		<section class="chapter experiment" aria-labelledby="motivation">
 			<h2 class="type-h2" id="motivation">O que me move</h2>
@@ -140,12 +344,14 @@ const stride = 96;
 					para problemas socioambientais.
 				</p>
 				<p>
-					Também sou mestrando em Ciência da Computação no PPGI/UFRJ. Pesquiso inteligência artificial,
-					blockchain e ciência de dados. No <a class="mp-link" href="/work/learnchain-educacao-festival-ufrj-2024/">LearnChain</a>,
+					Também sou mestrando em Ciência da Computação no PPGI/UFRJ. Pesquiso {RESEARCH_LINE}. Antes, no <a class="mp-link" href="/work/learnchain-educacao-festival-ufrj-2024/">LearnChain</a>, um projeto em blockchain,
 					investigamos como os autores podem definir as regras de compartilhamento
 					dos materiais educativos que criam.
 				</p>
-				<a class="mp-link" data-variant="standalone" href="/work/">Ver trabalhos e palestras</a>
+				<div class="mp-cluster" data-gap="5">
+					<a class="mp-link" data-variant="standalone" href={`${RESEARCH_PATH}#active`}>Ver as pesquisas ativas</a>
+					<a class="mp-link" data-variant="standalone" href="/work/">Ver trabalhos e palestras</a>
+				</div>
 			</div>
 		</section>
 
@@ -199,33 +405,154 @@ const stride = 96;
 			</div>
 		</section>
 
-		<details class="mp-accordion credentials">
-			<summary class="mp-accordion__summary">Formação, certificações e outras atividades</summary>
-			<div class="mp-accordion__content mp-stack" data-gap="6">
-				<div class="mp-stack" data-gap="2">
-					<h2 class="type-h4">Formação complementar</h2>
-					<ul class="mp-stack" data-gap="2">
-						<li>Educação Inovadora — Universidade de Stanford</li>
-						<li><span lang="en">Innovation Leadership — The Hebrew University of Jerusalem</span></li>
-						<li>Transformação Digital — Fundação Dom Cabral</li>
-						<li>Ciência de Dados — FGV</li>
-					</ul>
-				</div>
-				<div class="mp-stack" data-gap="2">
-					<h2 class="type-h4">Certificações</h2>
-					<p>Educador Inovador Google, <span lang="en">Microsoft Innovative Educator</span> e Instrutor Cisco.</p>
-				</div>
-				<div class="mp-stack" data-gap="2">
-					<h2 class="type-h4">Atuação em rede</h2>
-					<p>Sou articulador do Núcleo Rio da Rede Brasileira de Aprendizagem Criativa e voluntário em projetos socioeducativos.</p>
-					<p>Também trabalhei com educadores e estudantes em projetos alinhados à BNCC Computação e à Política Nacional de Educação Digital.</p>
+		<section class="chapter trajectory" aria-labelledby="trajectory">
+			<div class="mp-stack" data-gap="4">
+				<h2 class="type-h2" id="trajectory">Trajetória</h2>
+				<p class="type-body">Formação, trabalho e redes, na ordem em que aconteceram. Os marcadores cheios são o que continua em andamento.</p>
+				<ul class="mp-cluster trajectory__legend type-small" data-gap="4" role="list" aria-label="Legenda">
+					{(Object.keys(kindLabels) as TrajectoryKind[]).map((kind) => (
+						<li data-kind={kindSlugs[kind]}>{kindLabels[kind]}</li>
+					))}
+				</ul>
+			</div>
+			<div class="mp-stack" data-gap="10">
+				<ol class="trajectory__list" role="list">
+					{TRAJECTORY.map(({ when, kind, title, place, current }) => (
+						<li class="trajectory__item" data-kind={kindSlugs[kind]} data-current={current ? '' : undefined}>
+							<p class="trajectory__when">{when}</p>
+							<div class="mp-stack" data-gap="1">
+								<p class="trajectory__title">{title}</p>
+								<p class="mp-text type-small" data-tone="muted">
+									{place}<span class="mp-visually-hidden">. {kindLabels[kind]}{current ? ', em andamento' : ''}.</span>
+								</p>
+							</div>
+						</li>
+					))}
+				</ol>
+				<div class="trajectory__more">
+					<div class="mp-stack" data-gap="2">
+						<h3 class="type-h4">Formação complementar</h3>
+						<ul class="mp-stack" data-gap="2">
+							{COMPLEMENTARY_COURSES.map(({ title, place, lang }) => (
+								<li><span lang={lang}>{title}</span>, {place}</li>
+							))}
+						</ul>
+					</div>
+					<div class="mp-stack" data-gap="2">
+						<h3 class="type-h4">Certificações</h3>
+						<ul class="mp-stack" data-gap="2">
+							{CERTIFICATIONS.map(({ name, lang }) => <li lang={lang}>{name}</li>)}
+						</ul>
+					</div>
+					<div class="mp-stack" data-gap="2">
+						<h3 class="type-h4">Atuação em rede</h3>
+						<ul class="mp-stack" data-gap="2">
+							{NETWORK.map((line) => <li>{line}</li>)}
+						</ul>
+					</div>
 				</div>
 			</div>
-		</details>
+		</section>
+
+		<section class="chapter" aria-labelledby="talks">
+			<h2 class="type-h2" id="talks">Onde já falei e publiquei</h2>
+			<div class="mp-stack" data-gap="8">
+				<div class="mp-stack" data-gap="4">
+					<h3 class="type-h4">Palestras</h3>
+					<ul class="talks" role="list">
+						{talks.map(({ href, title, venue, year }) => (
+							<li class="mp-stack" data-gap="1">
+								{href ? <a class="mp-link" href={href}>{title}</a> : <span lang="en">{title}</span>}
+								<span class="mp-text type-small" data-tone="muted">{venue}, {year}</span>
+							</li>
+						))}
+					</ul>
+					<a class="mp-link" data-variant="standalone" href="/work/">Todos os trabalhos e palestras</a>
+				</div>
+				<div class="mp-stack" data-gap="4">
+					<h3 class="type-h4">Artigos em anais</h3>
+					<ul class="talks" role="list">
+						{PUBLICATIONS.filter(({ kind }) => kind === 'artigo').map(({ title, venue, year, doi, lang }) => (
+							<li class="mp-stack" data-gap="1">
+								{doi ? <a class="mp-link" href={`https://doi.org/${doi}`} lang={lang}>{title}</a> : <span lang={lang}>{title}</span>}
+								<span class="mp-text type-small" data-tone="muted">{venue}, {year}</span>
+							</li>
+						))}
+					</ul>
+					<a class="mp-link" data-variant="standalone" href={RESEARCH_PATH}>Pesquisa e publicações, com referência para citar</a>
+				</div>
+			</div>
+		</section>
+
+		<section class="chapter bio" aria-labelledby="bio">
+			<div class="mp-stack" data-gap="4">
+				<h2 class="type-h2" id="bio">Para me apresentar</h2>
+				<p class="type-body">Se você vai me apresentar num evento ou numa publicação, pode usar um destes textos e o retrato.</p>
+				<a class="mp-button" data-variant="secondary" href="/assets/portrait.webp" download="isaac-dcesares.webp">
+					<Icon icon="download" size="sm" />
+					Baixar retrato
+				</a>
+			</div>
+			<div class="mp-stack" data-gap="5">
+				{bios.map(({ lang, label, text }) => (
+					<figure class="mp-code-block" data-theme="dark" data-wrap lang={lang}>
+						<div class="mp-code-block__header">
+							<span>{label}</span>
+							<button type="button" class="mp-button" data-variant="ghost" data-size="sm" data-copy-code="text" aria-label={`Copiar bio, ${label}`}>
+								<Icon icon="copy" size="sm" />
+								Copiar
+							</button>
+						</div>
+						<pre><code>{text}</code></pre>
+					</figure>
+				))}
+			</div>
+		</section>
 	</main>
 
 	<ContactCTA />
 </BaseLayout>
+
+<script>
+	// Lights up the chapter being read. Without the script the index is a plain list of links.
+	const index = document.querySelector<HTMLElement>('.about-index');
+	const navbar = document.querySelector<HTMLElement>('.mp-navbar');
+	if (index && navbar) {
+		const place = () => document.documentElement.style.setProperty('--about-index-top', `${navbar.getBoundingClientRect().height}px`);
+		place();
+		new ResizeObserver(place).observe(navbar);
+	}
+	const list = index?.querySelector<HTMLElement>('ol');
+	if (index && list && 'IntersectionObserver' in window) {
+		const links = new Map([...index.querySelectorAll<HTMLAnchorElement>('a')].map((link) => [link.hash.slice(1), link]));
+		const visible = new Set<string>();
+		const update = () => {
+			const current = [...links.keys()].find((id) => visible.has(id));
+			for (const [id, link] of links) {
+				if (id === current) link.setAttribute('aria-current', 'true');
+				else link.removeAttribute('aria-current');
+			}
+			const link = current ? links.get(current) : undefined;
+			if (link) list.scrollTo({ left: link.offsetLeft - link.offsetWidth / 2 });
+		};
+		const observer = new IntersectionObserver(
+			(entries) => {
+				for (const entry of entries) {
+					const id = entry.target.getAttribute('aria-labelledby');
+					if (!id) continue;
+					if (entry.isIntersecting) visible.add(id);
+					else visible.delete(id);
+				}
+				update();
+			},
+			{ rootMargin: '-35% 0px -60% 0px' },
+		);
+		for (const id of links.keys()) {
+			const section = document.querySelector(`section[aria-labelledby="${id}"]`);
+			if (section) observer.observe(section);
+		}
+	}
+</script>
 
 <style>
 	.about {
@@ -321,8 +648,180 @@ const stride = 96;
 	}
 
 	.photography .mp-cluster a { display: inline-flex; align-items: center; min-height: var(--size-touch-target); }
-	.credentials ul { margin: 0; padding-inline-start: var(--space-5); }
-	.credentials .mp-accordion__content { padding-block: var(--space-5) var(--space-8); }
+	/* Índice dos capítulos: a lista de abas da Membrane, presa logo abaixo da
+	   navegação. A altura da navegação muda com a largura (no celular ela tem duas
+	   linhas), então o script mede e guarda em --about-index-top. */
+	:global(html:has(.about-index)) {
+		--about-index-top: var(--size-nav);
+		scroll-padding-top: calc(var(--about-index-top) + var(--size-control-md) + var(--space-6));
+	}
+
+	.about-index {
+		position: sticky;
+		top: var(--about-index-top);
+		z-index: var(--z-sticky);
+		/* O mesmo vidro da navegação da Membrane, para as duas barras lerem como uma. */
+		background-color: color-mix(in srgb, var(--color-bg-primary) 88%, transparent);
+		backdrop-filter: blur(var(--blur-backdrop));
+	}
+
+	.about-index__list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		scrollbar-width: none;
+	}
+
+	.about-index__list > li { display: flex; flex: none; }
+	.about-index__link { text-decoration: none; }
+
+	.about-index__link[aria-current] {
+		border-block-end-color: var(--mp-tabs-indicator);
+		color: var(--mp-tabs-fg-selected);
+	}
+
+	@media (pointer: coarse) {
+		.about-index__link { min-height: var(--size-touch-target); }
+	}
+
+	/* Em poucas linhas: um painel de blocos. Rótulos no registro digital, valores em texto corrido. */
+	.panel {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-3);
+		margin: 0;
+	}
+
+	/* No celular, os blocos largos ocupam a linha; idiomas e base dividem uma. */
+	.panel__tile[data-span] { grid-column: 1 / -1; }
+
+	.panel__tile {
+		display: grid;
+		align-content: start;
+		gap: var(--space-2);
+		min-width: 0;
+		padding: var(--space-5);
+		border: var(--border-default);
+		border-radius: var(--radius-lg);
+		background-color: var(--color-bg-secondary);
+	}
+
+	.panel__tile[data-tone="passage"] {
+		border: var(--border-width-medium) dotted var(--color-passage-end);
+	}
+
+	.panel dt {
+		color: var(--color-digital-text);
+		font-family: var(--font-mono);
+		font-size: var(--text-small);
+		letter-spacing: var(--tracking-label);
+		text-transform: lowercase;
+	}
+
+	.panel__tile[data-tone="passage"] dt { color: var(--color-passage-start); }
+	.panel dd { margin: 0; }
+	.panel ul { margin: 0; padding: 0; list-style: none; }
+	.panel a { display: inline-flex; align-items: center; min-height: var(--size-touch-target); }
+	.panel a.panel__more { display: flex; width: fit-content; margin-block-start: var(--space-1); }
+
+	.panel__counts {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-3);
+	}
+
+	.panel__count {
+		padding: var(--space-4) var(--space-5);
+		border: var(--border-default);
+		border-radius: var(--radius-lg);
+		color: inherit;
+		text-decoration: none;
+		transition: background-color var(--transition-fast);
+	}
+
+	@media (hover: hover) {
+		.panel__count:hover { background-color: var(--color-bg-hover); }
+	}
+
+	.panel__count:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-ring-offset); }
+
+	.trajectory__legend, .talks { margin: 0; padding: 0; list-style: none; }
+	.record__machine .mp-accordion__summary > span { align-items: center; }
+	.record__machine pre { max-height: 24rem; }
+
+	/* Trajetória: uma linha que passa do registro humano ao digital. */
+	.trajectory__legend li { display: inline-flex; align-items: center; gap: var(--space-2); }
+	.trajectory__legend li::before,
+	.trajectory__item::before {
+		content: "";
+		flex: none;
+		width: var(--space-3);
+		height: var(--space-3);
+		border: var(--border-width-medium) solid var(--marker);
+		border-radius: var(--radius-full);
+		background-color: var(--color-bg-primary);
+	}
+
+	[data-kind="study"] { --marker: var(--color-human-text); }
+	[data-kind="work"] { --marker: var(--color-digital-text); }
+	[data-kind="network"] { --marker: var(--color-text-secondary); }
+
+	.trajectory__list {
+		position: relative;
+		display: grid;
+		gap: var(--space-5);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.trajectory__list::before {
+		content: "";
+		position: absolute;
+		inset-block: var(--space-2);
+		inset-inline-start: calc(var(--space-3) / 2 - var(--border-width-thin));
+		width: var(--border-width-medium);
+		border-radius: var(--radius-full);
+		background-image: linear-gradient(var(--color-passage-start), var(--color-passage-end));
+	}
+
+	.trajectory__item {
+		position: relative;
+		display: grid;
+		grid-template-columns: var(--space-3) minmax(0, 1fr);
+		column-gap: var(--space-4);
+		row-gap: var(--space-1);
+	}
+
+	.trajectory__item::before { grid-row: 1; margin-block-start: var(--space-1); }
+	.trajectory__item[data-current]::before { background-color: var(--marker); }
+	.trajectory__item > * { grid-column: 2; }
+
+	.trajectory__when {
+		grid-row: 1;
+		margin: 0;
+		color: var(--color-text-secondary);
+		font-family: var(--font-mono);
+		font-size: var(--text-small);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.trajectory__title {
+		margin: 0;
+		font-family: var(--font-serif);
+		font-size: var(--text-h4);
+		line-height: var(--leading-subheading);
+	}
+
+	.trajectory__more {
+		display: grid;
+		gap: var(--space-8);
+	}
+
+	.trajectory__more ul { margin: 0; padding-inline-start: var(--space-5); }
+
+	.talks { display: grid; gap: var(--space-5); }
+	.talks a { width: fit-content; }
 
 	@media (width >= 48rem) {
 		.opening, .chapter { gap: clamp(var(--space-8), 6vw, var(--space-24)); }
@@ -337,11 +836,17 @@ const stride = 96;
 		.chapter.experiment { row-gap: var(--space-6); grid-template-rows: auto 1fr; }
 		.experiment__copy { grid-area: 1 / 2 / 3 / 3; }
 		.photography { align-items: center; }
-		.credentials .mp-accordion__content {
-			display: grid;
-			grid-template-columns: 1.25fr 1fr 1fr;
-			gap: var(--space-8);
-		}
+		.chapter.record { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-8); }
+		.record__intro h2 { max-width: none; }
+		.panel { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+		.panel__tile[data-span="2"] { grid-column: auto / span 2; }
+		.panel__tile[data-span="4"] { grid-column: auto / span 4; }
+		.panel__counts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+		.trajectory__item { grid-template-columns: var(--space-3) 7rem minmax(0, 1fr); }
+		.trajectory__item > * { grid-column: auto; }
+		.trajectory__when { grid-row: auto; }
+		.trajectory__more { grid-template-columns: 1.25fr 1fr 1fr; }
 	}
 
 	@media (width < 48rem) {

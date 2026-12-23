@@ -16,11 +16,33 @@ test('the angle experiment and credentials work with the keyboard without script
   await example.getByRole('radio', { name: '144°' }).press('ArrowLeft');
   await expect(result).toHaveText('Pentágono', { useInnerText: true });
 
-  const credentials = page.getByText('Formação, certificações e outras atividades');
-  const course = page.getByText('Educação Inovadora — Universidade de Stanford');
-  await expect(course).toBeHidden();
-  await credentials.press('Enter');
-  await expect(course).toBeVisible();
+  // The record and the trajectory are plain text: no script, no disclosure to open.
+  const record = page.getByRole('region', { name: 'Em poucas linhas' });
+  await expect(record.getByText('Mestrando em Ciência da Computação no PPGI/UFRJ', { exact: false })).toBeVisible();
+  const trajectory = page.getByRole('region', { name: 'Trajetória' });
+  await expect(trajectory.getByText('Especialização em Inovação em Engenharia de Software')).toBeVisible();
+
+  // The chapter index links to every chapter, and the panel's numbers lead to /research/.
+  const index = page.getByRole('navigation', { name: 'Nesta página' });
+  for (const link of await index.getByRole('link').all()) {
+    const hash = await link.getAttribute('href');
+    await expect(page.locator(`section[aria-labelledby="${hash!.slice(1)}"]`)).toHaveCount(1);
+  }
+  for (const link of await record.getByRole('navigation').getByRole('link').all()) {
+    expect(await link.getAttribute('href')).toMatch(/^\/research\/#/);
+  }
+
+  // The machine view is a native disclosure that shows the same Person node as the head.
+  const machine = record.getByText('Ler a ficha como os buscadores leem');
+  const code = record.locator('pre code');
+  await expect(code).toBeHidden();
+  await machine.press('Enter');
+  await expect(code).toBeVisible();
+  const shown = JSON.parse(await code.innerText());
+  const published = await page.locator('head script[type="application/ld+json"]').evaluateAll(
+    (scripts) => scripts.map((script) => JSON.parse(script.textContent!)).find((node) => node['@type'] === 'Person'),
+  );
+  expect(shown).toEqual(published);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });
 
@@ -73,4 +95,16 @@ test('the gallery opens with the photographs in the same order as the essay', as
     await photo.scrollIntoViewIfNeeded();
     await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
   }
+});
+
+test('the speaker bios are the approved ones and copy as plain text', async ({ page, context, browserName }) => {
+  test.skip(browserName !== 'chromium', 'clipboard permissions are Chromium-only here');
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/about/');
+  const bio = page.getByRole('region', { name: 'Para me apresentar' });
+  const portuguese = bio.locator('figure[lang="pt-BR"]');
+  await expect(portuguese.locator('pre code')).toContainText('pesquisador, educador e desenvolvedor');
+  await portuguese.getByRole('button', { name: 'Copiar bio, Português' }).click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("Isaac D'Césares é pesquisador");
+  await expect(bio.getByRole('link', { name: 'Baixar retrato' })).toHaveAttribute('download', 'isaac-dcesares.webp');
 });
