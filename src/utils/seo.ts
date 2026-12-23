@@ -1,5 +1,18 @@
 import type { CollectionEntry } from 'astro:content';
-import { ACADEMIC_IDS, ADVISORS, BIOS, HOME_LOCATION, LANGUAGES, RESEARCH_LINE, TEACHING, TOPICS, TRAJECTORY } from '../data/profile.ts';
+import {
+  ACADEMIC_IDS,
+  ADVISORS,
+  ALTERNATE_NAMES,
+  BIOS,
+  HOME_LOCATION,
+  joinPt,
+  LANGUAGES,
+  PUBLICATIONS,
+  RESEARCH_LINE,
+  TEACHING,
+  TOPICS,
+  TRAJECTORY,
+} from '../data/profile.ts';
 
 export const SITE_NAME = "Isaac D'Césares";
 export const SITE_TITLE = "Isaac D'Césares: pesquisa, educação e tecnologia";
@@ -63,7 +76,7 @@ export const resolveImageSrc = (img: string | { src: string }) =>
 export const getPersonStructuredData = (site: URL) => ({
   '@context': 'https://schema.org',
   ...getAuthor(site),
-  alternateName: 'idcesares',
+  alternateName: ALTERNATE_NAMES,
   description: BIOS['pt-BR'],
   image: new URL('/assets/portrait.webp', site).toString(),
   email: AUTHOR_EMAIL,
@@ -99,6 +112,18 @@ export const getPersonStructuredData = (site: URL) => ({
   sameAs: getSameAs(),
 });
 
+/** Artigos com DOI, para a página Sobre: o leitor e o buscador ligam o texto à mesma pessoa. */
+export const getPublicationStructuredData = (site: URL) =>
+  PUBLICATIONS.filter(({ doi }) => doi).map(({ title, venue, year, doi }) => ({
+    '@context': 'https://schema.org',
+    '@type': 'ScholarlyArticle',
+    headline: title,
+    datePublished: String(year),
+    isPartOf: { '@type': 'PublicationIssue', name: venue },
+    sameAs: `https://doi.org/${doi}`,
+    author: { '@id': getPersonId(site) },
+  }));
+
 /** Perfis da mesma pessoa: redes, fotografia e registros acadêmicos. O rodapé marca cada um com rel="me". */
 export const getSameAs = () => [...Object.values(SOCIAL_LINKS), ...ACADEMIC_IDS.map(({ url }) => url)];
 
@@ -110,10 +135,11 @@ ${BIOS['pt-BR']}
 - Docência: ${TEACHING}
 - Pesquisa: mestrando em Ciência da Computação no PPGI/UFRJ, com orientação de ${ADVISORS}. Pesquisa ${RESEARCH_LINE}.
 - Temas: ${TOPICS.join(', ')}
-- Idiomas: ${LANGUAGES.map(({ code }) => code).join(', ')}
+- Idiomas: ${joinPt(LANGUAGES.map(({ label }) => label))}
 - Base: ${HOME_LOCATION}
 ${ACADEMIC_IDS.map(({ name, value, url }) => `- ${name}: [${value}](${url})`).join('\n')}
 - Formação concluída: ${TRAJECTORY.filter((item) => item.credential).map(({ title, place, when }) => `${title}, ${place} (${when})`).join('; ')}
+- Publicações: ${PUBLICATIONS.map(({ authors, title, venue, year, doi }) => `${authors} ${title}. ${venue}, ${year}${doi ? `. https://doi.org/${doi}` : ''}`).join(' | ')}
 - Perfil completo e trajetória: ${baseUrl}${AUTHOR_PROFILE_PATH}
 `;
 

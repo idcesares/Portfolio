@@ -20,7 +20,7 @@ test('the angle experiment and credentials work with the keyboard without script
   const record = page.getByRole('region', { name: 'Em poucas linhas' });
   await expect(record.getByText('Mestrando em Ciência da Computação no PPGI/UFRJ', { exact: false })).toBeVisible();
   const trajectory = page.getByRole('region', { name: 'Trajetória' });
-  await expect(trajectory.getByText('MBA em Engenharia de Software')).toBeVisible();
+  await expect(trajectory.getByText('Especialização em Inovação em Engenharia de Software')).toBeVisible();
 
   // The machine view is a native disclosure that shows the same Person node as the head.
   const machine = record.getByText('Ler a ficha como os buscadores leem');

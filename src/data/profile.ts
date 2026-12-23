@@ -2,10 +2,10 @@
 //
 // O PROFILE.md da Membrane continua sendo a autoridade sobre cargo, vínculo com
 // a UFRJ e identidade pública. Este arquivo acrescenta o que o PROFILE.md não
-// cobre (formação, identificadores acadêmicos, trajetória), tirado do currículo
-// do Isaac (nov/2024), do perfil público do GitHub e dos textos do próprio site.
-// Uma linha só entra aqui com fonte. Ao mudar algo, a página, o JSON-LD e o
-// llms.txt mudam juntos.
+// cobre (formação, identificadores acadêmicos, trajetória, publicações). A fonte
+// é o Currículo Lattes público do Isaac, atualizado por ele em 23/12/2026
+// (lattes.cnpq.br/7316333885330908). Uma linha só entra aqui com fonte. Ao mudar
+// algo, a página, o JSON-LD e o llms.txt mudam juntos.
 //
 // Sem imports de `astro:*` nem `?raw`: os testes de tests/unit leem este módulo
 // direto no Node.
@@ -17,7 +17,7 @@ export interface Identifier {
   url: string;
 }
 
-/** ORCID declarado no perfil público do GitHub; Lattes no currículo e no material do LearnChain. */
+/** Os dois registros que o Lattes mostra no cabeçalho; o ORCID também está no GitHub. */
 export const ACADEMIC_IDS: Identifier[] = [
   { name: 'ORCID', value: '0000-0002-4048-1561', url: 'https://orcid.org/0000-0002-4048-1561' },
   { name: 'Lattes', value: '7316333885330908', url: 'https://lattes.cnpq.br/7316333885330908' },
@@ -25,22 +25,29 @@ export const ACADEMIC_IDS: Identifier[] = [
 
 export const HOME_LOCATION = 'Rio de Janeiro, Brasil';
 
+/** Lattes: português e inglês "bem" nas quatro habilidades; espanhol "razoavelmente". */
 export const LANGUAGES = [
   { code: 'pt-BR', label: 'português' },
   { code: 'en', label: 'inglês' },
+  { code: 'es', label: 'espanhol intermediário' },
 ] as const;
 
-/** Mesma formulação do capítulo "Onde trabalho e o que investigo". */
-export const RESEARCH_LINE = 'inteligência artificial, blockchain e ciência de dados';
-export const ADVISORS = 'Maria Luiza Campos e Sergio Serra da Cruz';
+/** Nome completo e formas de citação do Lattes, para casar o site com registros acadêmicos. */
+export const ALTERNATE_NAMES = ['idcesares', "Isaac D'Césares de Carvalho Lima", "D'CÉSARES, ISAAC", 'LIMA, I. D. C.'];
 
-export const TEACHING = 'Professor do ensino superior em computação, na Estácio';
+/** Palavras-chave do mestrado no Lattes. */
+export const RESEARCH_LINE = 'ciência de dados e letramento de dados';
+export const ADVISORS = 'Maria Luiza Machado Campos e coorientação de Sérgio Manuel Serra da Cruz';
+
+export const TEACHING = 'Professor de Engenharia de Software no ensino superior, na Estácio';
 
 /** Temas que aparecem na ficha e em `knowsAbout`. */
 export const TOPICS = [
   'Inteligência Artificial na Educação',
   'Blockchain Educacional',
   'Ciência de Dados',
+  'Letramento de Dados',
+  'IA Explicável',
   'Aprendizagem Criativa',
   'Tecnologia Educacional',
   'Transformação Digital',
@@ -61,8 +68,14 @@ export interface TrajectoryItem {
   credential?: 'Graduação' | 'Especialização' | 'Curso';
 }
 
-/** Ordem cronológica. Datas do currículo de nov/2024; Insper pelo post de dez/2026. */
+/** Ordem cronológica, como no Lattes (formação acadêmica e atuação profissional). */
 export const TRAJECTORY: TrajectoryItem[] = [
+  {
+    when: '2013–2022',
+    kind: 'trabalho',
+    title: 'Analista de Tecnologias Educacionais',
+    place: 'Polo Educacional Sesc',
+  },
   {
     when: '2015–2018',
     kind: 'formação',
@@ -71,37 +84,17 @@ export const TRAJECTORY: TrajectoryItem[] = [
     credential: 'Graduação',
   },
   {
-    when: '2016–2022',
-    kind: 'trabalho',
-    title: 'Analista de Tecnologias Educacionais e Inovação',
-    place: 'Polo Educacional Sesc',
-  },
-  {
     when: '2018',
     kind: 'formação',
-    title: 'Programas educacionais maker, com a abordagem FabLearn',
+    title: 'Planejamento, design e implementação de programas educacionais maker',
     place: 'Universidade de Stanford',
     credential: 'Curso',
   },
   {
-    when: '2019–2021',
+    when: '2019–2020',
     kind: 'formação',
-    title: 'MBA em Engenharia de Software',
+    title: 'Especialização em Inovação em Engenharia de Software',
     place: 'Universidade Federal do Rio de Janeiro (UFRJ)',
-    credential: 'Especialização',
-  },
-  {
-    when: '2021',
-    kind: 'formação',
-    title: 'Especialização em Ciência de Dados',
-    place: 'PUC-Rio',
-    credential: 'Especialização',
-  },
-  {
-    when: '2021',
-    kind: 'formação',
-    title: 'Especialização em Transformação Digital',
-    place: 'Fundação Dom Cabral',
     credential: 'Especialização',
   },
   {
@@ -112,11 +105,10 @@ export const TRAJECTORY: TrajectoryItem[] = [
     current: true,
   },
   {
-    when: 'desde 2023',
+    when: '2023–2025',
     kind: 'trabalho',
-    title: 'Professor do ensino superior em computação',
-    place: 'Hoje na Estácio',
-    current: true,
+    title: 'Professor tutor de tecnologia',
+    place: 'Descomplica Faculdade Digital',
   },
   {
     when: 'desde 2024',
@@ -126,47 +118,99 @@ export const TRAJECTORY: TrajectoryItem[] = [
     current: true,
   },
   {
-    when: '2026',
-    kind: 'formação',
-    title: 'IA Aplicada aos Negócios, educação executiva',
-    place: 'Insper',
-    credential: 'Curso',
+    when: 'desde 2026',
+    kind: 'trabalho',
+    title: 'Professor de Engenharia de Software',
+    place: 'Universidade Estácio de Sá',
+    current: true,
   },
   {
-    when: 'agora',
+    when: 'desde 2026',
     kind: 'formação',
-    title: 'Mestrado em Ciência da Computação, em andamento',
-    place: 'PPGI/UFRJ',
+    title: 'Mestrado no PPGI/UFRJ, em andamento',
+    place: 'Programa de Pós-Graduação em Informática, UFRJ',
     current: true,
   },
 ];
 
+/** Seleção da formação complementar do Lattes, da mais recente à mais antiga. */
 export const COMPLEMENTARY_COURSES = [
-  { title: 'Innovation Leadership', place: 'The Hebrew University of Jerusalem', lang: 'en' },
+  { title: 'IA Aplicada aos Negócios', place: 'Insper, 2026' },
+  { title: 'AI for Business', place: 'Ibmec, 2026', lang: 'en' },
+  { title: 'Innovation Leadership Program', place: 'The Hebrew University of Jerusalem, 2025', lang: 'en' },
+  { title: 'Web3 Bootcamp', place: 'Chainlink, 2024', lang: 'en' },
   { title: 'Business Intelligence e Business Analytics', place: 'FGV, 2022' },
-  { title: 'Novas Tecnologias para Novas Pedagogias', place: 'PUCRS, 2021' },
+  { title: 'Transformação Digital', place: 'Fundação Dom Cabral, 2021' },
+  { title: 'Analista de Machine Learning', place: 'IGTI, 2020' },
 ];
 
+/** "Prêmios e títulos" e biografia do Lattes. */
 export const CERTIFICATIONS = [
+  { name: 'Microsoft Educator Trainer, 2023', lang: 'en' },
+  { name: 'Google Professional Workspace Administrator, 2022', lang: 'en' },
+  { name: 'Microsoft Innovative Educator, 2020', lang: 'en' },
+  { name: 'Cisco Networking Academy Instructor, 2020', lang: 'en' },
   { name: 'Educador Inovador Google' },
-  { name: 'Microsoft Innovative Educator', lang: 'en' },
-  { name: 'Instrutor Cisco Networking Academy' },
-  { name: 'Google Workspace Administrator', lang: 'en' },
 ];
 
 export const NETWORK = [
   'Membro fundador do Herdeiros de Turing Hack Club, desde 2022.',
-  'Voluntário em projetos socioeducativos.',
+  'Organizei o International Girls in ICT Day no Polo Educacional Sesc, em 2022.',
+  'Coordenei o projeto Líder Docente STEM 2030, da UNESCO no Brasil, em 2022.',
   'Trabalhei com educadores e estudantes em projetos alinhados à BNCC Computação e à Política Nacional de Educação Digital.',
+  'Voluntário em projetos socioeducativos.',
 ];
 
-/** Trabalhos do /work/ que entram em "Onde já falei", do mais recente ao mais antigo. O local vem da descrição de cada um. */
-export const SELECTED_TALKS = [
+/** "a, b e c", para listas em texto corrido. */
+export const joinPt = (items: readonly string[]) =>
+  items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} e ${items.at(-1)}`;
+
+export interface Publication {
+  authors: string;
+  title: string;
+  venue: string;
+  year: number;
+  doi?: string;
+}
+
+/** Trabalhos completos em anais, do Lattes. */
+export const PUBLICATIONS: Publication[] = [
+  {
+    authors: "D'Césares, I.; Campos, M. L. M.; Cruz, S. M. S.",
+    title: 'LearnChain: Building the next generation of the Knowledge-Based Economy',
+    venue: 'II Colóquio em Blockchain e Web Descentralizada (CBlockchain 2024)',
+    year: 2024,
+    doi: '10.5753/cblockchain.2024.3113',
+  },
+  {
+    authors: "D'Césares, I.; Pimentel, C.",
+    title: 'Clube de Matemática do Polo Educacional Sesc: uma implementação extracurricular da abordagem STEM',
+    venue: 'II Congresso Mundial de Educação Sesc RJ',
+    year: 2021,
+  },
+  {
+    authors: "Ceotto, P.; D'Césares, I.; Laranja, F.",
+    title: 'Active Learning',
+    venue: 'FabLearn 2019, Nova York',
+    year: 2019,
+    doi: '10.1145/3311890.3311899',
+  },
+];
+
+/**
+ * "Onde já falei", do mais recente ao mais antigo. Com `slug`, o título vem do
+ * trabalho em /work/; sem ele, do Lattes. O local vem da descrição ou do Lattes.
+ */
+export const SELECTED_TALKS: { slug?: string; title?: string; venue: string; year?: number }[] = [
   { slug: 'refi-transformando-financas-para-um-futuro-sustentavel', venue: '8ª Semana da Computação da UFRJ' },
   { slug: 'aprendizagem-criativa-3-encontro-educadores-firjan', venue: 'Encontro de Educadores do Século XXI, Casa Firjan' },
+  {
+    title: 'Navigating the Future: The Impact of AI on Education',
+    venue: 'WLSA Global Educators Conference, como convidado',
+    year: 2024,
+  },
   { slug: 'impacto-da-blockchain-na-educacao', venue: 'Congresso do Senac Pernambuco' },
   { slug: 'learnchain-educacao-festival-ufrj-2024', venue: 'Festival do Conhecimento da UFRJ' },
-  { slug: 'aumentar-produtividade-com-ia-40', venue: 'Aula inaugural 2024.1, Descomplica' },
 ];
 
 /**
@@ -180,4 +224,4 @@ export const BIOS = {
 } as const;
 
 /** Última revisão humana da ficha: vira `dateModified` do ProfilePage e aparece na página. */
-export const PROFILE_REVIEWED = { iso: '2026-12-23', label: 'dezembro de 2026' } as const;
+export const PROFILE_REVIEWED = { iso: '2026-12-23', label: 'dezembro de 2026, a partir do Lattes' } as const;

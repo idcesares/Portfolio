@@ -16,8 +16,10 @@ import {
 	COMPLEMENTARY_COURSES,
 	HOME_LOCATION,
 	LANGUAGES,
+	joinPt,
 	NETWORK,
 	PROFILE_REVIEWED,
+	PUBLICATIONS,
 	RESEARCH_LINE,
 	SELECTED_TALKS,
 	TEACHING,
@@ -29,6 +31,7 @@ import {
 	AUTHOR_PROFILE_PATH,
 	getPersonId,
 	getPersonStructuredData,
+	getPublicationStructuredData,
 	getSiteStructuredData,
 	SOCIAL_LINKS,
 } from '../utils/seo';
@@ -44,6 +47,7 @@ const structuredData = [
 		dateModified: PROFILE_REVIEWED.iso,
 		mainEntity: { '@id': getPersonId(site) },
 	},
+	...getPublicationStructuredData(site),
 ];
 
 // The same node the head publishes, shown to readers who open "como os buscadores leem".
@@ -57,6 +61,7 @@ const topics: { label: string; tone: 'human' | 'digital' | 'passage' }[] = [
 	{ label: 'Tecnologia educacional', tone: 'human' },
 	{ label: 'Blockchain', tone: 'digital' },
 	{ label: 'Ciência de dados', tone: 'digital' },
+	{ label: 'Letramento de dados', tone: 'passage' },
 	{ label: 'Desenvolvimento de software', tone: 'digital' },
 ];
 
@@ -66,7 +71,7 @@ const records = [
 	{ name: 'LinkedIn', url: SOCIAL_LINKS.linkedin },
 ];
 
-const languageList = LANGUAGES.map(({ label }) => label).join(' e ');
+const languageList = joinPt(LANGUAGES.map(({ label }) => label));
 const languages = languageList.charAt(0).toUpperCase() + languageList.slice(1);
 
 const kindLabels: Record<TrajectoryKind, string> = {
@@ -81,7 +86,8 @@ const kindSlugs: Record<TrajectoryKind, string> = {
 };
 
 const talks = await Promise.all(
-	SELECTED_TALKS.map(async ({ slug, venue }) => {
+	SELECTED_TALKS.map(async ({ slug, title, venue, year }) => {
+		if (!slug) return { href: undefined, title: title ?? '', venue, year };
 		const entry = await getEntry('work', slug);
 		if (!entry) throw new Error(`about: o trabalho "${slug}" não existe em src/content/work`);
 		return {
@@ -406,17 +412,31 @@ const stride = 96;
 		</section>
 
 		<section class="chapter" aria-labelledby="talks">
-			<h2 class="type-h2" id="talks">Onde já falei</h2>
-			<div class="mp-stack" data-gap="5">
-				<ul class="talks" role="list">
-					{talks.map(({ href, title, venue, year }) => (
-						<li class="mp-stack" data-gap="1">
-							<a class="mp-link" href={href}>{title}</a>
-							<span class="mp-text type-small" data-tone="muted">{venue}, {year}</span>
-						</li>
-					))}
-				</ul>
-				<a class="mp-link" data-variant="standalone" href="/work/">Todos os trabalhos e palestras</a>
+			<h2 class="type-h2" id="talks">Onde já falei e publiquei</h2>
+			<div class="mp-stack" data-gap="8">
+				<div class="mp-stack" data-gap="4">
+					<h3 class="type-h4">Palestras</h3>
+					<ul class="talks" role="list">
+						{talks.map(({ href, title, venue, year }) => (
+							<li class="mp-stack" data-gap="1">
+								{href ? <a class="mp-link" href={href}>{title}</a> : <span lang="en">{title}</span>}
+								<span class="mp-text type-small" data-tone="muted">{venue}, {year}</span>
+							</li>
+						))}
+					</ul>
+					<a class="mp-link" data-variant="standalone" href="/work/">Todos os trabalhos e palestras</a>
+				</div>
+				<div class="mp-stack" data-gap="4">
+					<h3 class="type-h4">Artigos em anais</h3>
+					<ul class="talks" role="list">
+						{PUBLICATIONS.map(({ authors, title, venue, year, doi }) => (
+							<li class="mp-stack" data-gap="1">
+								{doi ? <a class="mp-link" href={`https://doi.org/${doi}`}>{title}</a> : <span>{title}</span>}
+								<span class="mp-text type-small" data-tone="muted">{authors} {venue}, {year}.</span>
+							</li>
+						))}
+					</ul>
+				</div>
 			</div>
 		</section>
 
