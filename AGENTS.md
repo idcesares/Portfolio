@@ -33,7 +33,7 @@ Este é o **portfólio profissional de tecnologia educacional** do Isaac D'Césa
 ├── .github/
 │   ├── copilot-instructions.md
 │   └── workflows/          # CI (astro check + build) e Docker test
-├── design-system/          # Distribuição da Membrane Palette v3.1.1 (membrane.css, components/, tokens/, fonts/, brand/, specs) — gerada por `pnpm sync:membrane`, não editar
+├── design-system/          # Distribuição da Membrane v3.1.1 (membrane.css, components/, tokens/, fonts/, brand/, specs) — gerada por `pnpm sync:membrane`, não editar
 ├── docker/                 # Docs e scripts Docker
 ├── astro.config.mjs        # Configuração Astro + integrações
 ├── docker-compose.yml      # Compose dev
@@ -175,7 +175,7 @@ pnpm audit
 
 **Styling**: 
 - Tailwind v4 via `@tailwindcss/vite`
-- O site é uma execução da Membrane Palette: use os componentes `mp-*` da biblioteca (catálogo em `design-system/components/manifest.json`) antes de escrever CSS. Layout com `mp-container`, `mp-stack`, `mp-cluster`, `mp-grid`, `mp-section` (`data-gap` na escala 0–16).
+- O site é uma execução da Membrane: use os componentes `mp-*` da biblioteca (catálogo em `design-system/components/manifest.json`) antes de escrever CSS. Layout com `mp-container`, `mp-stack`, `mp-cluster`, `mp-grid`, `mp-section` (`data-gap` na escala 0–16).
 - Opções como `data-*` com valores do manifest; estado só por atributos nativos/ARIA. CSS próprio consome tokens semânticos (nunca primitivos como `--color-teal`).
 - Tailwind só com o tema da Membrane (`design-system/tokens/membrane-tailwind.css`): utilitários `mp-` (ex.: `bg-mp-surface`, `text-mp-fg`); a paleta padrão do Tailwind não existe.
 - `pnpm check:membrane` valida tudo isso.

@@ -2,11 +2,11 @@
 
 Atualizado em 13 de dezembro de 2026. Site: https://www.dcesares.dev/.
 
-Este é o documento único de estado e prioridades. Ele substitui a análise de 2 de outubro (`site-review.md`), que descrevia a fase anterior (pré-2.2): correção de acessibilidade, desempenho e curadoria. A base agora é a Membrane Palette 2.2.0 e a fase é outra: consolidar a base nova, medir o que ela entrega e abrir o site para parcerias internacionais.
+Este é o documento único de estado e prioridades. Ele substitui a análise de 2 de outubro (`site-review.md`), que descrevia a fase anterior (pré-2.2): correção de acessibilidade, desempenho e curadoria. A base agora é a Membrane 2.2.0 e a fase é outra: consolidar a base nova, medir o que ela entrega e abrir o site para parcerias internacionais.
 
 ## Onde estamos
 
-- **Base:** o site roda sobre a Membrane Palette 2.2.0 (`design-system/membrane.lock.json`), com componentes `mp-*`, fontes auto-hospedadas e checagem de conformidade (`pnpm check:membrane`).
+- **Base:** o site roda sobre a Membrane 2.2.0 (`design-system/membrane.lock.json`), com componentes `mp-*`, fontes auto-hospedadas e checagem de conformidade (`pnpm check:membrane`).
 - **Identidade pública:** Pesquisador · Educador · Desenvolvedor. Fatos sobre Isaac vêm de `design-system/PROFILE.md`, voz de `VOICE.md` e `BRAND-VOICE.md`. O PR #127 já trouxe "Desenvolvedor" ao hero.
 - **Propósito e público:** apresentar a atuação para educadores, pesquisadores e parceiros, com três caminhos claros: conhecer a pessoa, explorar a produção, entrar em contato.
 - **Áreas:** Home e Sobre, Trabalhos, Blog, Dev, Tech Signal (79 fontes, 62 feeds, OPML), Contato.

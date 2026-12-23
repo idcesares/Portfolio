@@ -1,6 +1,6 @@
 /* ============================================================
    dcesares.dev — global styles
-   The site is an execution of The Membrane Palette: membrane.css
+   The site is an execution of The Membrane: membrane.css
    (self-hosted fonts + tokens + base + component library) is the
    whole global layer. Tailwind contributes only on-brand utilities
    from the Membrane theme; its preflight is left out because the

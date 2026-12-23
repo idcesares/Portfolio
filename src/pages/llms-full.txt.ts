@@ -67,7 +67,7 @@ ${devProjects.map(project => `- [${project.title}](${baseUrl}/dev/#project-${pro
 **R:** Sim: endpoint /search-data.json com dados estruturados para busca, RSS feed em /rss.xml, sitemap XML para indexação e dados estruturados (schema.org) nas páginas de perfil e publicações.
 
 **P: Existe uma seção dedicada a projetos de desenvolvimento?**
-**R:** Sim. A rota /dev apresenta projetos autorais de software, incluindo o próprio dcesares.dev e o sistema de design Membrane Palette.
+**R:** Sim. A rota /dev apresenta projetos autorais de software, incluindo o próprio dcesares.dev e o sistema de design The Membrane.
 
 **P: Isaac oferece consultoria ou palestras?**
 **R:** Sim, para projetos alinhados com educação tecnológica inovadora. Contato através dos canais oficiais para discussão de oportunidades.

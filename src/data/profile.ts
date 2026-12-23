@@ -330,7 +330,7 @@ export const PRESENTATIONS: Presentation[] = [
 /** Programas de computador sem registro, do Lattes, com o card de cada um em /dev/. */
 export const SOFTWARE = [
   { year: 2026, name: 'GreenRisk', note: 'Pontuação explicável de risco de greenwashing em relatórios climáticos', href: '/dev/#project-greenrisk' },
-  { year: 2026, name: 'The Membrane Palette', note: 'Design system que dá forma a este site', href: '/dev/#project-membrane-design-system' },
+  { year: 2026, name: 'The Membrane', note: 'Design system que dá forma a este site', href: '/dev/#project-membrane-design-system' },
   { year: 2026, name: 'Padline', note: 'Blocos de texto colaborativos em Markdown, abertos por um endereço', href: '/dev/#project-padline' },
   { year: 2024, name: 'Base64 Encoder/Decoder', note: 'Ferramenta web para codificar e decodificar Base64', href: '/dev/#project-base64-encoder-decoder' },
   { year: 2020, name: 'Sistema de Sorteio Eletrônico', note: 'Sorteio web reproduzível para distribuir vagas', href: '/dev/#project-sistema-de-sorteio' },
