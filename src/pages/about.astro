@@ -23,6 +23,7 @@ import {
 	RESEARCH_LINE,
 	SELECTED_TALKS,
 	TEACHING,
+	TOPICS,
 	TRAJECTORY,
 	type TrajectoryKind,
 } from '../data/profile.ts';
@@ -52,18 +53,6 @@ const structuredData = [
 
 // The same node the head publishes, shown to readers who open "como os buscadores leem".
 const personJson = JSON.stringify(getPersonStructuredData(site), null, 2);
-
-// Topics as tags: human register for pedagogy, digital for technology, and the
-// passage between them for the subject that sits on the boundary.
-const topics: { label: string; tone: 'human' | 'digital' | 'passage' }[] = [
-	{ label: 'IA na educação', tone: 'passage' },
-	{ label: 'Aprendizagem criativa', tone: 'human' },
-	{ label: 'Tecnologia educacional', tone: 'human' },
-	{ label: 'Blockchain', tone: 'digital' },
-	{ label: 'Ciência de dados', tone: 'digital' },
-	{ label: 'Letramento de dados', tone: 'passage' },
-	{ label: 'Desenvolvimento de software', tone: 'digital' },
-];
 
 const records = [
 	...ACADEMIC_IDS.map(({ name, url }) => ({ name, url })),
@@ -184,7 +173,7 @@ const stride = 96;
 						<dt>Temas</dt>
 						<dd>
 							<ul class="mp-cluster" data-gap="2" role="list">
-								{topics.map(({ label, tone }) => <li class="mp-tag" data-tone={tone}>{label}</li>)}
+								{TOPICS.map(({ name, tone }) => <li class="mp-tag" data-tone={tone}>{name}</li>)}
 							</ul>
 						</dd>
 					</div>
@@ -303,8 +292,7 @@ const stride = 96;
 					para problemas socioambientais.
 				</p>
 				<p>
-					Também sou mestrando em Ciência da Computação no PPGI/UFRJ. Pesquiso inteligência artificial,
-					blockchain e ciência de dados. No <a class="mp-link" href="/work/learnchain-educacao-festival-ufrj-2024/">LearnChain</a>,
+					Também sou mestrando em Ciência da Computação no PPGI/UFRJ. Pesquiso {RESEARCH_LINE}. No <a class="mp-link" href="/work/learnchain-educacao-festival-ufrj-2024/">LearnChain</a>, um projeto em blockchain,
 					investigamos como os autores podem definir as regras de compartilhamento
 					dos materiais educativos que criam.
 				</p>

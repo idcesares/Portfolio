@@ -35,23 +35,33 @@ export const LANGUAGES = [
 /** Nome completo e formas de citação do Lattes, para casar o site com registros acadêmicos. */
 export const ALTERNATE_NAMES = ['idcesares', "Isaac D'Césares de Carvalho Lima", "D'CÉSARES, ISAAC", 'LIMA, I. D. C.'];
 
-/** Palavras-chave do mestrado no Lattes. */
-export const RESEARCH_LINE = 'ciência de dados e letramento de dados';
+/**
+ * Frase única de pesquisa: a ficha, o capítulo "Onde trabalho e o que investigo",
+ * o JSON-LD e o llms.txt repetem esta mesma linha. Junta as palavras-chave do
+ * mestrado no Lattes (ciência de dados, letramento de dados) com a IA explicável
+ * da biografia do Lattes e do GreenRisk.
+ */
+export const RESEARCH_LINE = 'ciência de dados, letramento de dados e inteligência artificial explicável aplicados à educação';
 export const ADVISORS = 'Maria Luiza Machado Campos e coorientação de Sérgio Manuel Serra da Cruz';
 
 export const TEACHING = 'Professor de Engenharia de Software no ensino superior, na Estácio';
 
-/** Temas que aparecem na ficha e em `knowsAbout`. */
-export const TOPICS = [
-  'Inteligência Artificial na Educação',
-  'Blockchain Educacional',
-  'Ciência de Dados',
-  'Letramento de Dados',
-  'IA Explicável',
-  'Aprendizagem Criativa',
-  'Tecnologia Educacional',
-  'Transformação Digital',
-  'Desenvolvimento de Software',
+/**
+ * Temas do perfil inteiro, na ficha (como tags) e em `knowsAbout`. Escolhidos
+ * pelo que aparece no Lattes, nos trabalhos do site e nas buscas que trazem
+ * gente para cá, com o termo mais usado em português para cada um. O tom marca o
+ * registro: humano (pedagogia), digital (tecnologia) ou passagem (os dois).
+ */
+export const TOPICS: { name: string; tone: 'human' | 'digital' | 'passage' }[] = [
+  { name: 'IA na educação', tone: 'passage' },
+  { name: 'Letramento de dados', tone: 'passage' },
+  { name: 'Tecnologia educacional', tone: 'human' },
+  { name: 'Aprendizagem criativa', tone: 'human' },
+  { name: 'Educação maker e STEAM', tone: 'human' },
+  { name: 'Ciência de dados', tone: 'digital' },
+  { name: 'IA explicável', tone: 'digital' },
+  { name: 'Blockchain na educação', tone: 'digital' },
+  { name: 'Engenharia de software', tone: 'digital' },
 ];
 
 export type TrajectoryKind = 'formação' | 'trabalho' | 'rede';

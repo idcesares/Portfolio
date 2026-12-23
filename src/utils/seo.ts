@@ -96,7 +96,7 @@ export const getPersonStructuredData = (site: URL) => ({
   },
   homeLocation: { '@type': 'Place', name: HOME_LOCATION },
   knowsLanguage: LANGUAGES.map(({ code }) => code),
-  knowsAbout: TOPICS,
+  knowsAbout: [...TOPICS.map(({ name }) => name), 'Transformação digital', 'Pensamento computacional'],
   identifier: ACADEMIC_IDS.map(({ name, value, url }) => ({
     '@type': 'PropertyValue',
     propertyID: name,
@@ -134,7 +134,7 @@ ${BIOS['pt-BR']}
 - Trabalho: ${AUTHOR_JOB_TITLE}
 - Docência: ${TEACHING}
 - Pesquisa: mestrando em Ciência da Computação no PPGI/UFRJ, com orientação de ${ADVISORS}. Pesquisa ${RESEARCH_LINE}.
-- Temas: ${TOPICS.join(', ')}
+- Temas: ${TOPICS.map(({ name }) => name).join(', ')}
 - Idiomas: ${joinPt(LANGUAGES.map(({ label }) => label))}
 - Base: ${HOME_LOCATION}
 ${ACADEMIC_IDS.map(({ name, value, url }) => `- ${name}: [${value}](${url})`).join('\n')}
