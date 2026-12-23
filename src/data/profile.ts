@@ -42,6 +42,9 @@ export const ALTERNATE_NAMES = ['idcesares', "Isaac D'Césares de Carvalho Lima"
  * da biografia do Lattes e do GreenRisk.
  */
 export const RESEARCH_LINE = 'ciência de dados, letramento de dados e inteligência artificial explicável aplicados à educação';
+/** O que o Isaac começou a montar (palavras dele, 23/12/2026). Fica ao lado da pesquisa, sem virar linha do mestrado. */
+export const BUILDING_NOW = 'sistemas multiagentes';
+
 export const ADVISORS = 'Maria Luiza Machado Campos e coorientação de Sérgio Manuel Serra da Cruz';
 
 export const TEACHING = 'Professor de Engenharia de Software no ensino superior, na Estácio';
@@ -60,6 +63,7 @@ export const TOPICS: { name: string; tone: 'human' | 'digital' | 'passage' }[] =
   { name: 'Educação maker e STEAM', tone: 'human' },
   { name: 'Ciência de dados', tone: 'digital' },
   { name: 'IA explicável', tone: 'digital' },
+  { name: 'Sistemas multiagentes', tone: 'digital' },
   { name: 'Blockchain na educação', tone: 'digital' },
   { name: 'Engenharia de software', tone: 'digital' },
 ];

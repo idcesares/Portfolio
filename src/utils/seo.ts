@@ -2,6 +2,7 @@ import type { CollectionEntry } from 'astro:content';
 import {
   ACADEMIC_IDS,
   ADVISORS,
+  BUILDING_NOW,
   ALTERNATE_NAMES,
   BIOS,
   HOME_LOCATION,
@@ -133,7 +134,7 @@ ${BIOS['pt-BR']}
 
 - Trabalho: ${AUTHOR_JOB_TITLE}
 - Docência: ${TEACHING}
-- Pesquisa: mestrando em Ciência da Computação no PPGI/UFRJ, com orientação de ${ADVISORS}. Pesquisa ${RESEARCH_LINE}.
+- Pesquisa: mestrando em Ciência da Computação no PPGI/UFRJ, com orientação de ${ADVISORS}. Pesquisa ${RESEARCH_LINE}. Começou a montar ${BUILDING_NOW}.
 - Temas: ${TOPICS.map(({ name }) => name).join(', ')}
 - Idiomas: ${joinPt(LANGUAGES.map(({ label }) => label))}
 - Base: ${HOME_LOCATION}
