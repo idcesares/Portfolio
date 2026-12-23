@@ -73,3 +73,18 @@ test('credentials list only finished courses, and none of them is the master\'s'
 	assert.ok(person.hasCredential.length > 0);
 	assert.ok(!person.hasCredential.some(({ name }) => /Mestrado/i.test(name)), 'o mestrado está em andamento');
 });
+
+test('every publication has a year and a reference, and DOIs are well formed', async () => {
+	const { PUBLICATIONS } = await import('../../src/data/profile.ts');
+	for (const { title, year, reference, doi } of PUBLICATIONS) {
+		assert.ok(year > 2000 && year < 2100, `${title}: ano inválido`);
+		assert.ok(reference.length > title.length, `${title}: sem referência`);
+		if (doi) {
+			assert.match(doi, /^10\.\d{4,9}\/\S+$/, `${title}: DOI malformado`);
+			assert.ok(reference.includes(doi), `${title}: a referência não traz o DOI`);
+		}
+	}
+	const nodes = seo.getPublicationStructuredData(new URL('https://example.com'));
+	assert.equal(new Set(nodes.map((node) => node['@id'])).size, PUBLICATIONS.length, 'âncoras repetidas');
+	for (const node of nodes) assert.equal(node.author['@id'], 'https://example.com/about/#person');
+});

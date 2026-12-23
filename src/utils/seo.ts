@@ -113,15 +113,25 @@ export const getPersonStructuredData = (site: URL) => ({
   sameAs: getSameAs(),
 });
 
-/** Artigos com DOI, para a página Sobre: o leitor e o buscador ligam o texto à mesma pessoa. */
+export const PUBLICATIONS_PATH = '/publications/';
+
+/** Âncora estável de cada publicação em /publications/, usada no HTML e no @id. */
+export const getPublicationAnchor = (index: number) => `pub-${PUBLICATIONS.length - index}`;
+
+/**
+ * Artigos e resumos em anais como ScholarlyArticle, autoria ligada a /about/#person.
+ * O DOI entra em `sameAs`, para o leitor e o buscador chegarem ao registro oficial.
+ */
 export const getPublicationStructuredData = (site: URL) =>
-  PUBLICATIONS.filter(({ doi }) => doi).map(({ title, venue, year, doi }) => ({
+  PUBLICATIONS.map(({ title, venue, year, doi, lang }, index) => ({
     '@context': 'https://schema.org',
     '@type': 'ScholarlyArticle',
+    '@id': new URL(`${PUBLICATIONS_PATH}#${getPublicationAnchor(index)}`, site).toString(),
     headline: title,
     datePublished: String(year),
+    inLanguage: lang ?? SITE_LANGUAGE,
     isPartOf: { '@type': 'PublicationIssue', name: venue },
-    sameAs: `https://doi.org/${doi}`,
+    ...(doi ? { sameAs: `https://doi.org/${doi}`, identifier: { '@type': 'PropertyValue', propertyID: 'DOI', value: doi } } : {}),
     author: { '@id': getPersonId(site) },
   }));
 
@@ -140,7 +150,7 @@ ${BIOS['pt-BR']}
 - Base: ${HOME_LOCATION}
 ${ACADEMIC_IDS.map(({ name, value, url }) => `- ${name}: [${value}](${url})`).join('\n')}
 - Formação concluída: ${TRAJECTORY.filter((item) => item.credential).map(({ title, place, when }) => `${title}, ${place} (${when})`).join('; ')}
-- Publicações: ${PUBLICATIONS.map(({ authors, title, venue, year, doi }) => `${authors} ${title}. ${venue}, ${year}${doi ? `. https://doi.org/${doi}` : ''}`).join(' | ')}
+- Publicações (lista completa em ${baseUrl}${PUBLICATIONS_PATH}): ${PUBLICATIONS.map(({ authors, title, venue, year, doi }) => `${authors} ${title}. ${venue}, ${year}${doi ? `. https://doi.org/${doi}` : ''}`).join(' | ')}
 - Perfil completo e trajetória: ${baseUrl}${AUTHOR_PROFILE_PATH}
 `;
 

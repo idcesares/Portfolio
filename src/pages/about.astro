@@ -418,13 +418,14 @@ const stride = 96;
 				<div class="mp-stack" data-gap="4">
 					<h3 class="type-h4">Artigos em anais</h3>
 					<ul class="talks" role="list">
-						{PUBLICATIONS.map(({ authors, title, venue, year, doi }) => (
+						{PUBLICATIONS.filter(({ kind }) => kind === 'artigo').map(({ title, venue, year, doi, lang }) => (
 							<li class="mp-stack" data-gap="1">
-								{doi ? <a class="mp-link" href={`https://doi.org/${doi}`}>{title}</a> : <span>{title}</span>}
-								<span class="mp-text type-small" data-tone="muted">{authors} {venue}, {year}.</span>
+								{doi ? <a class="mp-link" href={`https://doi.org/${doi}`} lang={lang}>{title}</a> : <span lang={lang}>{title}</span>}
+								<span class="mp-text type-small" data-tone="muted">{venue}, {year}</span>
 							</li>
 						))}
 					</ul>
+					<a class="mp-link" data-variant="standalone" href="/publications/">Todas as publicações, com referência para citar</a>
 				</div>
 			</div>
 		</section>

@@ -180,35 +180,100 @@ export const joinPt = (items: readonly string[]) =>
   items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} e ${items.at(-1)}`;
 
 export interface Publication {
+  kind: 'artigo' | 'resumo';
+  /** Autores como aparecem na citação, Isaac incluído. */
   authors: string;
   title: string;
   venue: string;
   year: number;
   doi?: string;
+  /** Página do próprio site sobre o trabalho, quando existe. */
+  href?: string;
+  lang?: string;
+  /** Referência copiada do Lattes, para o botão de citar. */
+  reference: string;
 }
 
-/** Trabalhos completos em anais, do Lattes. */
+/** Produção bibliográfica do Lattes: trabalhos completos e resumos em anais. */
 export const PUBLICATIONS: Publication[] = [
   {
+    kind: 'artigo',
     authors: "D'Césares, I.; Campos, M. L. M.; Cruz, S. M. S.",
     title: 'LearnChain: Building the next generation of the Knowledge-Based Economy',
     venue: 'II Colóquio em Blockchain e Web Descentralizada (CBlockchain 2024)',
     year: 2024,
     doi: '10.5753/cblockchain.2024.3113',
+    href: '/work/learnchain-educacao-festival-ufrj-2024/',
+    lang: 'en',
+    reference:
+      "D'CÉSARES, ISAAC; CAMPOS, MARIA LUIZA MACHADO; CRUZ, SÉRGIO MANUEL SERRA DA. LearnChain: Building the next generation of the Knowledge-Based Economy. In: Colóquio em Blockchain e Web Descentralizada, 2024, Brasil. Anais do II Colóquio em Blockchain e Web Descentralizada (CBlockchain 2024), 2024. p. 38. DOI: 10.5753/cblockchain.2024.3113.",
   },
   {
+    kind: 'artigo',
     authors: "D'Césares, I.; Pimentel, C.",
     title: 'Clube de Matemática do Polo Educacional Sesc: uma implementação extracurricular da abordagem STEM',
-    venue: 'II Congresso Mundial de Educação Sesc RJ',
+    venue: 'II Congresso Mundial de Educação Sesc RJ: Essa Escola Chamada Vida, Rio de Janeiro',
     year: 2021,
+    reference:
+      "D'CÉSARES, ISAAC; PIMENTEL, CHARLES. Clube de Matemática do Polo Educacional Sesc: uma implementação extracurricular da abordagem STEM. In: II Congresso Mundial de Educação Sesc RJ: Essa Escola Chamada Vida, 2021, Rio de Janeiro.",
   },
   {
+    kind: 'resumo',
+    authors: "D'Césares, I.; Pimentel, C.",
+    title: 'Clube de STEM + IA',
+    venue: 'Painel Rede.S, Ensino Híbrido e os novos caminhos da Educação, v. 2, Rio de Janeiro',
+    year: 2021,
+    href: '/dev/#project-clube-stem-ia',
+    reference:
+      "D'CÉSARES, ISAAC; PIMENTEL, CHARLES. Clube de STEM + IA. In: Painel Rede.S, 2021, Rio de Janeiro. Ensino Híbrido e os novos caminhos da Educação, 2021. v. 2. p. 1-90.",
+  },
+  {
+    kind: 'artigo',
     authors: "Ceotto, P.; D'Césares, I.; Laranja, F.",
     title: 'Active Learning',
-    venue: 'FabLearn 2019, Nova York',
+    venue: 'FabLearn 2019, Nova York. Proceedings of FabLearn 2019',
     year: 2019,
     doi: '10.1145/3311890.3311899',
+    lang: 'en',
+    reference:
+      "CEOTTO, PAULO; D'CÉSARES, ISAAC; LARANJA, FELIPE. Active Learning. In: FabLearn 2019, 2019, New York. Proceedings of FabLearn 2019 on - FL2019, 2019. p. 65. DOI: 10.1145/3311890.3311899.",
   },
+];
+
+export interface Presentation {
+  year: number;
+  title: string;
+  /** Natureza como o Lattes registra. */
+  kind: 'Congresso' | 'Conferência ou palestra' | 'Simpósio' | 'Outra';
+  coauthors?: string;
+  href?: string;
+}
+
+/** Apresentações de trabalho do Lattes, da mais recente à mais antiga. */
+export const PRESENTATIONS: Presentation[] = [
+  { year: 2026, title: 'ReFi: Transformando Finanças para um Futuro Sustentável', kind: 'Outra', href: '/work/refi-transformando-financas-para-um-futuro-sustentavel/' },
+  { year: 2025, title: 'Aprendizagem Criativa para o Impacto Social', kind: 'Congresso', coauthors: 'com C. R. A. Machado' },
+  { year: 2025, title: 'Web3 para um Futuro Sustentável: Modelos de Negócio Descentralizados e Equitativos', kind: 'Conferência ou palestra', coauthors: 'com M. L. M. Campos e S. M. S. Cruz' },
+  { year: 2024, title: 'A utilização da inteligência artificial (IA) na construção do saber em escolas de governo', kind: 'Conferência ou palestra' },
+  { year: 2024, title: 'A inteligência artificial como instrumento de ensino', kind: 'Outra' },
+  { year: 2024, title: 'Design Thinking e Inteligência Artificial aplicadas à inclusão', kind: 'Conferência ou palestra' },
+  { year: 2024, title: 'Learnchain: Educação Descentralizada', kind: 'Conferência ou palestra', href: '/work/learnchain-educacao-festival-ufrj-2024/' },
+  { year: 2024, title: 'Blockchain na Educação: Potencialidades e Desafios para o Futuro do Ensino', kind: 'Congresso' },
+  { year: 2024, title: 'Habilidades Digitais e a Inteligência Artificial na Educação', kind: 'Simpósio', href: '/work/habilidades-digitais-e-ia-na-educacao/' },
+  { year: 2023, title: 'Máquinas podem pensar? Como a inteligência artificial está mudando a maneira como pensamos sobre a criatividade', kind: 'Congresso' },
+  { year: 2023, title: 'Como a Inteligência Artificial está mudando a maneira como pensamos sobre a criatividade', kind: 'Conferência ou palestra' },
+  { year: 2021, title: 'Oficina Arduíno, IoT e IA: protótipos inteligentes e reativos, Arduino Day Rio de Janeiro', kind: 'Conferência ou palestra', href: '/dev/#project-arduino-iot-ia' },
+  { year: 2021, title: 'Matemática e Robótica: uma investigação realizada por meio de um programa de iniciação científica na educação básica', kind: 'Congresso' },
+  { year: 2021, title: 'A implementação de ações virtuais extracurriculares: os clubes de matemática do Polo Educacional Sesc', kind: 'Congresso', coauthors: 'com C. Pimentel' },
+];
+
+/** Programas de computador sem registro, do Lattes, com o card de cada um em /dev/. */
+export const SOFTWARE = [
+  { year: 2026, name: 'GreenRisk', note: 'Pontuação explicável de risco de greenwashing em relatórios climáticos', href: '/dev/#project-greenrisk' },
+  { year: 2026, name: 'The Membrane Palette', note: 'Design system que dá forma a este site', href: '/dev/#project-membrane-design-system' },
+  { year: 2026, name: 'Padline', note: 'Blocos de texto colaborativos em Markdown, abertos por um endereço', href: '/dev/#project-padline' },
+  { year: 2024, name: 'Base64 Encoder/Decoder', note: 'Ferramenta web para codificar e decodificar Base64', href: '/dev/#project-base64-encoder-decoder' },
+  { year: 2020, name: 'Sistema de Sorteio Eletrônico', note: 'Sorteio web reproduzível para distribuir vagas', href: '/dev/#project-sistema-de-sorteio' },
 ];
 
 /**
