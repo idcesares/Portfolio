@@ -176,10 +176,10 @@ const multiAgent = RESEARCH_FRONTS.find(({ name }) => name === 'Sistemas multiag
 			</div>
 		</header>
 
-		<nav class="about-index" aria-label="Nesta página">
-			<ol class="about-index__list" role="list">
+		<nav class="mp-tabs about-index" aria-label="Nesta página">
+			<ol class="mp-tabs__list about-index__list" role="list">
 				{chapters.map(({ id, label }) => (
-					<li><a class="about-index__link" href={`#${id}`}>{label}</a></li>
+					<li><a class="mp-tabs__tab about-index__link" href={`#${id}`}>{label}</a></li>
 				))}
 			</ol>
 		</nav>
@@ -516,6 +516,12 @@ const multiAgent = RESEARCH_FRONTS.find(({ name }) => name === 'Sistemas multiag
 <script>
 	// Lights up the chapter being read. Without the script the index is a plain list of links.
 	const index = document.querySelector<HTMLElement>('.about-index');
+	const navbar = document.querySelector<HTMLElement>('.mp-navbar');
+	if (index && navbar) {
+		const place = () => document.documentElement.style.setProperty('--about-index-top', `${navbar.getBoundingClientRect().height}px`);
+		place();
+		new ResizeObserver(place).observe(navbar);
+	}
 	const list = index?.querySelector<HTMLElement>('ol');
 	if (index && list && 'IntersectionObserver' in window) {
 		const links = new Map([...index.querySelectorAll<HTMLAnchorElement>('a')].map((link) => [link.hash.slice(1), link]));
@@ -642,62 +648,52 @@ const multiAgent = RESEARCH_FRONTS.find(({ name }) => name === 'Sistemas multiag
 	}
 
 	.photography .mp-cluster a { display: inline-flex; align-items: center; min-height: var(--size-touch-target); }
-	/* Índice dos capítulos: fixo logo abaixo da navegação, rola na horizontal no celular. */
+	/* Índice dos capítulos: a lista de abas da Membrane, presa logo abaixo da
+	   navegação. A altura da navegação muda com a largura (no celular ela tem duas
+	   linhas), então o script mede e guarda em --about-index-top. */
 	:global(html:has(.about-index)) {
-		scroll-padding-top: calc(var(--size-nav) + var(--size-touch-target) + var(--space-6));
+		--about-index-top: var(--size-nav);
+		scroll-padding-top: calc(var(--about-index-top) + var(--size-control-md) + var(--space-6));
 	}
 
 	.about-index {
 		position: sticky;
-		top: var(--size-nav);
+		top: var(--about-index-top);
 		z-index: var(--z-sticky);
-		border-block-end: var(--border-default);
-		background-color: var(--color-bg-primary);
+		/* O mesmo vidro da navegação da Membrane, para as duas barras lerem como uma. */
+		background-color: color-mix(in srgb, var(--color-bg-primary) 88%, transparent);
+		backdrop-filter: blur(var(--blur-backdrop));
 	}
 
 	.about-index__list {
-		position: relative;
-		display: flex;
-		gap: var(--space-1);
 		margin: 0;
-		padding: var(--space-2) 0;
-		overflow-x: auto;
+		padding: 0;
 		list-style: none;
 		scrollbar-width: none;
 	}
 
-	.about-index__link {
-		display: inline-flex;
-		align-items: center;
-		min-height: var(--size-touch-target);
-		padding-inline: var(--space-3);
-		border-radius: var(--radius-full);
-		color: var(--color-text-secondary);
-		font-size: var(--text-small);
-		font-weight: var(--weight-medium);
-		text-decoration: none;
-		white-space: nowrap;
-		transition: background-color var(--transition-fast), color var(--transition-fast);
-	}
-
-	@media (hover: hover) {
-		.about-index__link:hover { background-color: var(--color-bg-hover); color: var(--color-text-primary); }
-	}
-
-	.about-index__link:focus-visible { outline: var(--focus-ring); outline-offset: calc(var(--focus-ring-offset) * -1); }
+	.about-index__list > li { display: flex; flex: none; }
+	.about-index__link { text-decoration: none; }
 
 	.about-index__link[aria-current] {
-		background-color: var(--color-bg-secondary);
-		color: var(--color-human-text);
-		box-shadow: inset 0 0 0 var(--border-width-thin) var(--color-border-emphasis);
+		border-block-end-color: var(--mp-tabs-indicator);
+		color: var(--mp-tabs-fg-selected);
+	}
+
+	@media (pointer: coarse) {
+		.about-index__link { min-height: var(--size-touch-target); }
 	}
 
 	/* Em poucas linhas: um painel de blocos. Rótulos no registro digital, valores em texto corrido. */
 	.panel {
 		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: var(--space-3);
 		margin: 0;
 	}
+
+	/* No celular, os blocos largos ocupam a linha; idiomas e base dividem uma. */
+	.panel__tile[data-span] { grid-column: 1 / -1; }
 
 	.panel__tile {
 		display: grid;
@@ -726,7 +722,7 @@ const multiAgent = RESEARCH_FRONTS.find(({ name }) => name === 'Sistemas multiag
 	.panel dd { margin: 0; }
 	.panel ul { margin: 0; padding: 0; list-style: none; }
 	.panel a { display: inline-flex; align-items: center; min-height: var(--size-touch-target); }
-	.panel__more { margin-inline-start: var(--space-1); }
+	.panel a.panel__more { display: flex; width: fit-content; margin-block-start: var(--space-1); }
 
 	.panel__counts {
 		display: grid;
@@ -843,8 +839,8 @@ const multiAgent = RESEARCH_FRONTS.find(({ name }) => name === 'Sistemas multiag
 		.chapter.record { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-8); }
 		.record__intro h2 { max-width: none; }
 		.panel { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-		.panel__tile[data-span="2"] { grid-column: span 2; }
-		.panel__tile[data-span="4"] { grid-column: span 4; }
+		.panel__tile[data-span="2"] { grid-column: auto / span 2; }
+		.panel__tile[data-span="4"] { grid-column: auto / span 4; }
 		.panel__counts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
 		.trajectory__item { grid-template-columns: var(--space-3) 7rem minmax(0, 1fr); }
