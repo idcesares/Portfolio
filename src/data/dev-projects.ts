@@ -217,11 +217,11 @@ export const devProjects: DevProject[] = [
 	},
 	{
 		id: 'membrane-design-system',
-		title: 'The Membrane Palette',
+		title: 'The Membrane',
 		description:
 			'Este é o sistema de design do portfólio. No passeio interativo, você escolhe o que levar do desenho para o mapa. As escolhas mudam as dobras de uma gravura que você pode baixar.',
 		longDescription:
-			'Como transformar o que percebo em algo que outra pessoa possa experimentar? Na Membrane Palette 3, você decide quais detalhes de um passeio entram no mapa e pode conferir o que ficou só no desenho. Os 35 componentes, as fontes e os tokens de cor do sistema também dão forma a este portfólio.',
+			'Como transformar o que percebo em algo que outra pessoa possa experimentar? Na Membrane 3, você decide quais detalhes de um passeio entram no mapa e pode conferir o que ficou só no desenho. Os 35 componentes, as fontes e os tokens de cor do sistema também dão forma a este portfólio.',
 		img: '/assets/blog_imgs/membrane-palette.webp',
 		imgAlt: 'Três peças da Membrane: um arco aberto, o mesmo arco como sol sobre ondas e como guarda-chuva na chuva.',
 		techStack: [
@@ -232,7 +232,7 @@ export const devProjects: DevProject[] = [
 			{ name: 'WCAG AA' },
 		],
 		demoUrl: 'https://membrane-palette.dcesares.dev/#drawings',
-		repoUrl: 'https://github.com/idcesares/The-Membrane-Palette',
+		repoUrl: 'https://github.com/idcesares/The-Membrane',
 		primaryActionLabel: 'Explorar o passeio',
 		repoActionLabel: 'Ver o sistema no GitHub',
 		status: 'live',

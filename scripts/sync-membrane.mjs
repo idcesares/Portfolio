@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// Copies The Membrane Palette distribution into design-system/.
+// Copies The Membrane distribution into design-system/.
 //
 // The site is an execution of the Membrane, so it ships the library as is:
 // membrane.css (fonts + tokens + base + components), membrane.js (behaviors),
 // the Tailwind v4 theme, the self-hosted fonts and the brand marks. The site’s
 // artwork is copied from the same upstream revision into public/assets/.
 //
-//   node scripts/sync-membrane.mjs --from ../The-Membrane-Palette
+//   node scripts/sync-membrane.mjs --from ../The-Membrane
 //   node scripts/sync-membrane.mjs --ref <tag or commit>     (via jsDelivr)
 //
 // Writes design-system/membrane.lock.json with the version and source.
@@ -18,7 +18,10 @@ import { fileURLToPath } from 'node:url';
 const repoRoot = fileURLToPath(new URL('..', import.meta.url));
 const target = join(repoRoot, 'design-system');
 const artworkTarget = join(repoRoot, 'public/assets/membrane-visuals');
-const REPO = 'idcesares/The-Membrane-Palette';
+const REPO = 'idcesares/The-Membrane';
+// The repository was called The-Membrane-Palette until 23/12/2026; a checkout
+// cloned before the rename keeps that folder name, so both are looked for.
+const LOCAL_CHECKOUTS = ['../The-Membrane', '../The-Membrane-Palette'];
 
 const FONTS = ['fraunces', 'instrument-sans', 'jetbrains-mono'].flatMap((family) =>
 	['latin', 'latin-ext'].flatMap((subset) =>
@@ -71,7 +74,10 @@ function parseArgs(argv) {
 		if (argv[i] === '--from') args.from = argv[++i];
 		else if (argv[i] === '--ref') args.ref = argv[++i];
 	}
-	if (!args.from && !args.ref) args.from = resolve(repoRoot, '../The-Membrane-Palette');
+	if (!args.from && !args.ref) {
+		const found = LOCAL_CHECKOUTS.map((dir) => resolve(repoRoot, dir)).find((dir) => existsSync(join(dir, 'membrane.css')));
+		args.from = found ?? resolve(repoRoot, LOCAL_CHECKOUTS[0]);
+	}
 	return args;
 }
 
@@ -113,8 +119,10 @@ for (const [out, contents] of sources) {
 }
 
 const manifest = JSON.parse(readFileSync(join(target, 'components/manifest.json'), 'utf8'));
+// The package name follows the synced revision (it changed with the repository rename).
+const sourcePackage = JSON.parse((await readSource(args, 'package.json')).toString('utf8'));
 const lock = {
-	package: '@idcesares/the-membrane-palette',
+	package: sourcePackage.name,
 	version: manifest.version,
 	repository: `https://github.com/${REPO}`,
 	ref: args.ref ?? gitCommit(args.from),

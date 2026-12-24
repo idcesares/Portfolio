@@ -1,6 +1,6 @@
 # Portfolio Isaac D'Césares
 
-Portfólio profissional, blog técnico e vitrine de projetos de Isaac D'Césares, pesquisador, educador e coordenador de tecnologia educacional. O site reúne produção autoral sobre IA, educação, segurança digital e desenvolvimento, com foco em performance, acessibilidade e uma identidade visual própria baseada no design system Membrane Palette.
+Portfólio profissional, blog técnico e vitrine de projetos de Isaac D'Césares, pesquisador, educador e coordenador de tecnologia educacional. O site reúne produção autoral sobre IA, educação, segurança digital e desenvolvimento, com foco em performance, acessibilidade e uma identidade visual própria baseada no design system The Membrane.
 
 [![Website](https://img.shields.io/badge/Website-www.dcesares.dev-blue?style=for-the-badge)](https://www.dcesares.dev)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-isaacdcesares-0077B5?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/isaacdcesares)
@@ -35,7 +35,7 @@ Principais entregas já implementadas:
 
 - listagens de blog e work com filtros por tags, busca textual, ordenação e toggle de visualização;
 - página `/dev` dedicada a projetos de software e design system;
-- Membrane Palette aplicado em toda a interface;
+- The Membrane aplicado em toda a interface;
 - animações CSS com scroll reveal e respeito a `prefers-reduced-motion`;
 - SEO com `astro-seo`, sitemap, JSON-LD e RSS;
 - Google Analytics via Partytown e Speed Insights da Vercel;
@@ -116,7 +116,7 @@ Esse índice alimenta a experiência client-side com Fuse.js e é entregue com c
 
 ### Design system
 
-O site é uma execução do **[Membrane Palette](https://github.com/idcesares/The-Membrane-Palette)** v3.1.1. A distribuição da biblioteca fica em [`design-system/`](./design-system/) (versão e commit em `membrane.lock.json`) e é atualizada com `pnpm sync:membrane`:
+O site é uma execução do **[The Membrane](https://github.com/idcesares/The-Membrane)** v3.1.1. A distribuição da biblioteca fica em [`design-system/`](./design-system/) (versão e commit em `membrane.lock.json`) e é atualizada com `pnpm sync:membrane`:
 
 - `membrane.css`: fontes auto-hospedadas com fallbacks métricos, tokens, base e os componentes `mp-*`, importado por `src/styles/global.css` como camada global única;
 - `components/membrane.js`: comportamentos (dialog da busca, toasts);
@@ -125,7 +125,7 @@ O site é uma execução do **[Membrane Palette](https://github.com/idcesares/Th
 - `brand/`: marcas outline usadas no cabeçalho, rodapé e favicon.
 
 O mesmo comando atualiza as ilustrações usadas na abertura e nos projetos em `public/assets/membrane-visuals/`, com arquivos claros e escuros da mesma revisão.
-O registro `data-tone="passage"` sinaliza uma mudança que o leitor pode acompanhar. Na página inicial, a escolha de material altera uma atividade de leitura e segue para o simulador pelo parâmetro `recurso`. Sem JavaScript, as três propostas ficam disponíveis para comparação. Ver [princípios de composição da versão 3](https://github.com/idcesares/The-Membrane-Palette/blob/v3.1.1/docs/composition/creative-latitude.md).
+O registro `data-tone="passage"` sinaliza uma mudança que o leitor pode acompanhar. Na página inicial, a escolha de material altera uma atividade de leitura e segue para o simulador pelo parâmetro `recurso`. Sem JavaScript, as três propostas ficam disponíveis para comparação. Ver [princípios de composição da versão 3](https://github.com/idcesares/The-Membrane/blob/v3.1.1/docs/composition/creative-latitude.md).
 
 O portfólio mantém a versão aprovada de `design-system/PROFILE.md` para as informações biográficas e o SEO.
 
@@ -167,7 +167,7 @@ Portfolio/
 ├── public/
 │   ├── assets/               # Imagens estáticas otimizadas
 │   └── certificates/         # PDFs públicos
-├── design-system/            # Membrane Palette
+├── design-system/            # The Membrane
 ├── docker/                   # Documentação e scripts Docker
 ├── .github/workflows/        # CI
 ├── astro.config.mjs

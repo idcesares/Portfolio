@@ -32,6 +32,7 @@ A Membrane chegou à versão 3 em dezembro. Cada versão resolveu um problema di
 - **2.0, em julho:** todos os valores passaram a sair de um único arquivo JSON, no formato DTCG. O CSS virou resultado do build, com cores em OKLCH e modo escuro resolvido em cada token.
 - **2.2, em outubro:** a camada verbal ganhou três arquivos separados, um para fatos sobre mim, um para o jeito como escrevo e um para a aplicação pública da marca.
 - **3.0, em dezembro:** a definição da própria membrana mudou, e o showcase passou a ser algo que se faz, além de algo que se lê.
+- **3.2, também em dezembro:** o sistema passou a se chamar The Membrane, sem mudar nenhuma classe nem token.
 
 A 2.2 nasceu de um problema bem concreto. Biografia, voz e exemplos fictícios moravam no mesmo lugar, e um agente que lesse o repositório podia tomar um exemplo ilustrativo como fato sobre mim. Separar `PROFILE.md`, `VOICE.md` e `BRAND-VOICE.md` resolveu isso. O primeiro diz o que é verdade, o segundo descreve como eu escrevo e o terceiro trata de como essa voz aparece em público.
 
@@ -39,7 +40,7 @@ A 3.0 mexeu na ideia. Até ali, eu descrevia a membrana como uma zona de traduç
 
 ## Como ela organiza este portfólio
 
-Este site é uma execução da Membrane. A pasta `design-system/` do repositório traz a biblioteca exatamente como ela é publicada, com a versão fixada num arquivo de trava. Quando a Membrane muda, o portfólio recebe a mudança por um comando de sincronização, e não por edição manual. Os cards da [página de projetos](/dev/), a curadoria do [Tech Signal](/tech-signal/) e este post usam os mesmos componentes, como `mp-card`, `mp-tag` e `mp-button`.
+Este site é uma execução da Membrane. A pasta `design-system/` do repositório traz a biblioteca exatamente como ela é publicada, com a versão fixada num arquivo de trava. Quando a Membrane muda, o portfólio recebe a mudança por um comando de sincronização, e não por edição manual. Os cards da [página de projetos](/dev/), a curadoria do [Tech Signal](/tech-signal/) e este post usam os mesmos componentes, como `mp-card`, `mp-tag` e `mp-button`. O meu site de fotografia, o [art.dcesares.dev](https://art.dcesares.dev/), também instala a Membrane direto do repositório.
 
 Antes de cada build, o `pnpm check:membrane` confere o código do site contra o catálogo da biblioteca. Uma classe que não existe, uma opção fora da lista permitida ou uma cor escrita direto no CSS fazem a verificação falhar. Assim, uma decisão visual nova precisa entrar primeiro na Membrane para depois aparecer aqui.
 
@@ -55,7 +56,7 @@ A camada verbal também é verificada. Na 3.0, o showcase ainda trazia um exempl
 
 ## Por que mostrar agora
 
-Acho que o sistema chegou a um ponto em que vale compartilhar. São 35 componentes, fontes auto-hospedadas e tokens com valores para o tema claro e o escuro. O build mede 274 pares de contraste em 14 componentes. Os testes rodam no Chromium, no Firefox e no WebKit, e cada mudança fica registrada no [histórico de versões](https://github.com/idcesares/The-Membrane-Palette/blob/master/CHANGELOG.md).
+Acho que o sistema chegou a um ponto em que vale compartilhar. São 35 componentes, fontes auto-hospedadas e tokens com valores para o tema claro e o escuro. O build mede 274 pares de contraste em 14 componentes. Os testes rodam no Chromium, no Firefox e no WebKit, e cada mudança fica registrada no [histórico de versões](https://github.com/idcesares/The-Membrane/blob/master/CHANGELOG.md).
 
 Também ficou claro o que ainda falta. Os testes manuais com leitor de tela não foram feitos, e o próprio repositório registra isso como pendente. Quatro componentes, o Combobox, o Chart, o Toast e o Menu, continuam em beta, porque a API deles ainda pode crescer.
 
@@ -67,11 +68,11 @@ Para usar a biblioteca numa página, basta um link:
 
 ```html
 <link rel="stylesheet"
-  href="https://cdn.jsdelivr.net/gh/idcesares/The-Membrane-Palette@3.1.2/membrane.css">
+  href="https://cdn.jsdelivr.net/gh/idcesares/The-Membrane@3.2.0/membrane.css">
 <button class="mp-button" type="button">Salvar rascunho</button>
 ```
 
-A Membrane também está na [vitrine de projetos do portfólio](/dev/#project-membrane-design-system). O código, a documentação e o guia para agentes estão no GitHub. Se você usar a Membrane num projeto seu, vou gostar de saber o que ficou de fora do mapa. [Repositório no GitHub](https://github.com/idcesares/The-Membrane-Palette) · [Referência dos componentes](https://membrane-palette.dcesares.dev/reference/).
+A Membrane também está na [vitrine de projetos do portfólio](/dev/#project-membrane-design-system). O código, a documentação e o guia para agentes estão no GitHub. Se você usar a Membrane num projeto seu, vou gostar de saber o que ficou de fora do mapa. [Repositório no GitHub](https://github.com/idcesares/The-Membrane) · [Referência dos componentes](https://membrane-palette.dcesares.dev/reference/).
 
 ---
 
