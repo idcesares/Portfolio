@@ -48,6 +48,27 @@ test('one idea switches between image, text and interface', async ({ page }) => 
   await expect(demo.locator('.forms-demo__kept')).toHaveCSS('opacity', '1');
 });
 
+test('the idea panel keeps its height, so the text below never moves', async ({ page }) => {
+  for (const width of [280, 412, 984]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(POST);
+    const demo = page.locator('#mesma-ideia');
+    const caption = demo.locator('figcaption');
+    const measure = async () => {
+      const box = await demo.boundingBox();
+      const cap = await caption.boundingBox();
+      return [Math.round(box!.height), Math.round(cap!.y - box!.y)];
+    };
+    const first = await measure();
+    for (const view of ['Texto', 'Interface']) {
+      await demo.getByText(view, { exact: true }).click();
+      expect(await measure(), `${view} at ${width}px`).toEqual(first);
+    }
+    await demo.getByRole('checkbox', { name: 'Manter a poça no mapa' }).check();
+    expect(await measure(), `ticked at ${width}px`).toEqual(first);
+  }
+});
+
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 

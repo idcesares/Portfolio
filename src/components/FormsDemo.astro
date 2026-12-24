@@ -16,35 +16,37 @@
 		</div>
 	</fieldset>
 
-	<div class="forms-demo__panel forms-demo__panel--image">
-		<svg class="forms-demo__drawing" viewBox="0 0 880 410" role="img" aria-labelledby="forms-demo-image-title">
-			<title id="forms-demo-image-title">Desenho de uma caminhada: uma linha à mão livre entre dois pontos, com uma poça marcada perto da primeira curva.</title>
-			<path class="forms-demo__wash" d="M14 249C82 128 212 211 322 111S549 19 693 78c116 48 187 156 150 239-41 90-148 23-272 24S442 419 288 394 0 349 14 249Z" />
-			<path class="forms-demo__gesture" d="M77 303c74-27 138-115 219-111 63 3 117 81 173 38 47-36 62-94 126-113 52-15 107 18 201 0" />
-			<path class="forms-demo__puddle" d="M272 116c45-21 90-6 101 22 9 26-42 39-71 34-39-6-74-36-30-56Zm15 22c13-8 26-10 44-7" />
-			<circle class="forms-demo__anchor" cx="77" cy="303" r="12" />
-			<circle class="forms-demo__anchor" cx="796" cy="117" r="12" />
-		</svg>
-	</div>
+	<div class="forms-demo__stage">
+		<div class="forms-demo__panel forms-demo__panel--image">
+			<svg class="forms-demo__drawing" viewBox="0 0 880 410" role="img" aria-labelledby="forms-demo-image-title">
+				<title id="forms-demo-image-title">Desenho de uma caminhada: uma linha à mão livre entre dois pontos, com uma poça marcada perto da primeira curva.</title>
+				<path class="forms-demo__wash" d="M14 249C82 128 212 211 322 111S549 19 693 78c116 48 187 156 150 239-41 90-148 23-272 24S442 419 288 394 0 349 14 249Z" />
+				<path class="forms-demo__gesture" d="M77 303c74-27 138-115 219-111 63 3 117 81 173 38 47-36 62-94 126-113 52-15 107 18 201 0" />
+				<path class="forms-demo__puddle" d="M272 116c45-21 90-6 101 22 9 26-42 39-71 34-39-6-74-36-30-56Zm15 22c13-8 26-10 44-7" />
+				<circle class="forms-demo__anchor" cx="77" cy="303" r="12" />
+				<circle class="forms-demo__anchor" cx="796" cy="117" r="12" />
+			</svg>
+		</div>
 
-	<div class="forms-demo__panel forms-demo__panel--text">
-		<p class="forms-demo__sentence">Na primeira curva do caminho tem uma poça. O mapa pode deixá-la de fora. O desenho guarda.</p>
-	</div>
+		<div class="forms-demo__panel forms-demo__panel--text">
+			<p class="forms-demo__sentence">Na primeira curva do caminho tem uma poça. O mapa pode deixá-la de fora. O desenho guarda.</p>
+		</div>
 
-	<div class="forms-demo__panel forms-demo__panel--interface">
-		<label class="mp-choice"><input class="mp-checkbox" type="checkbox" id="forms-keep-puddle" /> Manter a poça no mapa</label>
-		<svg class="forms-demo__map" viewBox="0 0 880 410" role="img" aria-labelledby="forms-demo-map-title">
-			<title id="forms-demo-map-title">Mapa da mesma caminhada em linhas retas sobre uma grade, entre os mesmos dois pontos.</title>
-			<path class="forms-demo__grid" d="M29 57h822M29 117h822M29 179h822M29 241h822M29 303h822M29 365h822M77 24v362m144-362v362M365 24v362m144-362v362M653 24v362M796 24v362" />
-			<path class="forms-demo__route" d="M77 303h144v-62h288V117h287" />
-			<rect class="forms-demo__kept" x="347" y="99" width="36" height="36" />
-			<circle class="forms-demo__anchor" cx="77" cy="303" r="12" />
-			<circle class="forms-demo__anchor" cx="796" cy="117" r="12" />
-		</svg>
-		<p class="forms-demo__status" aria-live="polite">
-			<span class="forms-demo__status--off">O mapa deixa a poça de fora.</span>
-			<span class="forms-demo__status--on">O mapa guarda a poça perto da primeira curva.</span>
-		</p>
+		<div class="forms-demo__panel forms-demo__panel--interface">
+			<label class="mp-choice"><input class="mp-checkbox" type="checkbox" id="forms-keep-puddle" /> Manter a poça no mapa</label>
+			<svg class="forms-demo__map" viewBox="0 0 880 410" role="img" aria-labelledby="forms-demo-map-title">
+				<title id="forms-demo-map-title">Mapa da mesma caminhada em linhas retas sobre uma grade, entre os mesmos dois pontos.</title>
+				<path class="forms-demo__grid" d="M29 57h822M29 117h822M29 179h822M29 241h822M29 303h822M29 365h822M77 24v362m144-362v362M365 24v362m144-362v362M653 24v362M796 24v362" />
+				<path class="forms-demo__route" d="M77 303h144v-62h288V117h287" />
+				<rect class="forms-demo__kept" x="347" y="99" width="36" height="36" />
+				<circle class="forms-demo__anchor" cx="77" cy="303" r="12" />
+				<circle class="forms-demo__anchor" cx="796" cy="117" r="12" />
+			</svg>
+			<p class="forms-demo__status" aria-live="polite">
+				<span class="forms-demo__status--off">O mapa deixa a poça de fora.</span>
+				<span class="forms-demo__status--on">O mapa guarda a poça perto da primeira curva.</span>
+			</p>
+		</div>
 	</div>
 
 	<figcaption id="forms-demo-caption">Uma ideia, três formas, as mesmas cores e fontes. Peça ilustrativa, feita a partir do passeio do showcase.</figcaption>
@@ -60,16 +62,24 @@
 		border-radius: var(--radius-lg);
 	}
 
+	/* All three panels share one grid cell, so the figure keeps the height of
+	   the tallest one and the text below never moves when the view changes. */
+	.forms-demo__stage {
+		display: grid;
+	}
+
 	.forms-demo__panel {
-		display: none;
+		grid-area: 1 / 1;
+		display: grid;
+		gap: var(--space-3);
 		align-content: center;
+		visibility: hidden;
 	}
 
 	.forms-demo:has(#forms-view-image:checked) .forms-demo__panel--image,
 	.forms-demo:has(#forms-view-text:checked) .forms-demo__panel--text,
 	.forms-demo:has(#forms-view-interface:checked) .forms-demo__panel--interface {
-		display: grid;
-		gap: var(--space-3);
+		visibility: visible;
 	}
 
 	.forms-demo svg {
@@ -136,17 +146,23 @@
 		padding-inline-start: var(--space-4);
 	}
 
+	/* Both readings share one cell too, so ticking the box never moves the page. */
 	.forms-demo__status {
+		display: grid;
 		margin: 0;
+	}
+
+	.forms-demo__status > span {
+		grid-area: 1 / 1;
 	}
 
 	.forms-demo__status--on,
 	.forms-demo:has(#forms-keep-puddle:checked) .forms-demo__status--off {
-		display: none;
+		visibility: hidden;
 	}
 
 	.forms-demo:has(#forms-keep-puddle:checked) .forms-demo__status--on {
-		display: inline;
+		visibility: visible;
 	}
 
 	.forms-demo figcaption {
