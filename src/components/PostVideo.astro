@@ -1,0 +1,107 @@
+---
+/**
+ * PostVideo - a silent, looping video inside a post, paused by a click or tap.
+ * It autoplays once in view, unless the reader prefers reduced motion.
+ * The caption carries the text description; the video itself is decorative.
+ */
+interface Props {
+	id: string;
+	src: string;
+	poster: string;
+	width: number;
+	height: number;
+	label: string;
+	orientation?: 'landscape' | 'portrait';
+}
+
+const { id, src, poster, width, height, label, orientation = 'landscape' } = Astro.props;
+---
+
+<figure id={id} class="post-video" data-post-video data-orientation={orientation} data-label={label} tabindex="-1">
+	<button class="post-video__toggle" type="button" aria-label={`Reproduzir ${label}`} disabled>
+		<video loop muted playsinline preload="none" width={width} height={height} poster={poster} aria-hidden="true">
+			<source src={src} type="video/mp4" />
+		</video>
+	</button>
+	<figcaption>
+		<slot />
+		<span data-video-hint hidden> Clique ou toque no vídeo para pausar ou retomar.</span>
+	</figcaption>
+</figure>
+
+<script>
+	const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+	document.querySelectorAll<HTMLElement>('[data-post-video]').forEach((figure) => {
+		const button = figure.querySelector('button');
+		const video = figure.querySelector('video');
+		const hint = figure.querySelector<HTMLElement>('[data-video-hint]');
+		const label = figure.dataset.label ?? 'vídeo';
+		if (!button || !video || !hint) return;
+
+		const play = () => video.play().catch(() => {});
+		const updateLabel = () => {
+			const text = `${video.paused ? 'Reproduzir' : 'Pausar'} ${label}`;
+			button.setAttribute('aria-label', text);
+			button.title = text;
+		};
+
+		button.disabled = false;
+		hint.hidden = false;
+		updateLabel();
+		video.addEventListener('play', updateLabel);
+		video.addEventListener('pause', updateLabel);
+
+		const autoplay = new IntersectionObserver(([entry]) => {
+			if (!entry?.isIntersecting) return;
+			autoplay.disconnect();
+			if (!motion.matches) void play();
+		}, { threshold: 0.25 });
+		autoplay.observe(video);
+
+		button.addEventListener('click', () => {
+			autoplay.disconnect();
+			if (video.paused) void play();
+			else video.pause();
+		});
+		motion.addEventListener('change', ({ matches }) => {
+			if (matches) video.pause();
+		});
+	});
+</script>
+
+<style>
+	.post-video {
+		scroll-margin-block-start: var(--space-6);
+	}
+
+	.post-video[data-orientation='portrait'] {
+		max-inline-size: 22rem;
+		margin-inline: auto;
+	}
+
+	.post-video__toggle {
+		display: block;
+		width: 100%;
+		padding: 0;
+		border: var(--border-width-thin) solid var(--color-border-default);
+		border-radius: var(--radius-lg);
+		background: transparent;
+		overflow: hidden;
+	}
+
+	.post-video__toggle:enabled {
+		cursor: pointer;
+	}
+
+	.post-video__toggle:focus-visible {
+		outline: var(--focus-ring);
+		outline-offset: var(--focus-ring-offset);
+	}
+
+	.post-video video {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+</style>

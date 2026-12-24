@@ -12,13 +12,19 @@ tags:
   - Desenvolvimento web
 ---
 
+import PostVideo from "../../components/PostVideo.astro";
+
 O mesmo arco pode virar um pôr do sol ou um guarda-chuva. Basta colocar ondas embaixo dele, ou chuva em volta. Gosto dessa sequência porque ela cabe em três quadros e resume uma pergunta que atravessa quase tudo o que eu faço. O que precisa vir junto para que outra pessoa consiga ver o que eu vi?
+
+<PostVideo id="filme-do-arco" src="/assets/blog_imgs/membrane-arco.mp4" poster="/assets/blog_imgs/membrane-arco-poster.webp" width={720} height={1280} orientation="portrait" label="o filme do arco">
+  Um dos filmes de estudo da Membrane: o arco vira um sol sobre as ondas e, depois, um guarda-chuva na chuva. Aqui ele aparece sem áudio. No showcase, o filme original tem som e legendas.
+</PostVideo>
 
 **The Membrane** é o jeito que encontrei de responder a essa pergunta com alguma organização. Eu queria dar forma ao modo como organizo as ideias, que é criativo e sistemático ao mesmo tempo. Na prática, isso significava sistematizar a criatividade: uma estrutura que deixasse a criação solta, sem prender cada peça a um formato, e que ainda assim mantivesse um fluxo visual inevitavelmente meu. Também queria que os agentes com quem trabalho pudessem pôr a expertise técnica deles dentro desse critério.
 
 Até aqui, ela se chamava The Membrane Palette. O nome fazia sentido quando o projeto era uma paleta de cores, mas hoje ela é o design system por trás deste portfólio: componentes, fontes, cores e também as regras de escrita que uso em texto, imagem e software. Uma paleta é só uma parte disso, então o nome ficou com a parte que explica o resto. O código é aberto, sob licença MIT.
 
-<p><a class="mp-button" href="https://membrane-palette.dcesares.dev/">Explorar a Membrane</a></p>
+<p><a className="mp-button" href="https://membrane-palette.dcesares.dev/">Explorar a Membrane</a></p>
 
 ## O que passa pela membrana
 
@@ -52,6 +58,12 @@ Os arquivos de perfil e de voz viajam na mesma pasta. Quem escreve neste site, s
 
 Quase tudo o que faço hoje começa como uma conversa com agentes. A ideia é construir espaços e produtos colaborativos em que pessoas e agentes trabalhem sobre a mesma base. Para isso funcionar, um agente precisa da mesma referência que eu daria a uma pessoa da equipe, só que num formato que ele consiga ler e conferir.
 
+Para este post, pedi a um agente uma peça nova, feita só com a Membrane 3.2.0. O vídeo mostra o caminho: a ideia escrita antes do código, o código, a verificação automática e o resultado, no tema claro e no escuro.
+
+<PostVideo id="processo" src="/assets/blog_imgs/membrane-processo.mp4" poster="/assets/blog_imgs/membrane-processo-poster.webp" width={1280} height={720} label="o vídeo do processo">
+  Sequência montada para este vídeo com material real: a ideia, o código e o resultado da verificação são os da peça ilustrativa O mesmo arco, gerada com a Membrane 3.2.0. Vídeo sem áudio.
+</PostVideo>
+
 Por isso a Membrane tem uma camada pensada para agentes. O `llms.txt` funciona como índice e reúne as regras da casa. O `manifest.json` descreve a API exata de cada componente: as classes válidas, as opções aceitas, os estados e exemplos de HTML prontos para copiar. O build falha se um exemplo da documentação usar uma classe, uma opção ou um token que o CSS não implementa.
 
 A camada verbal também é verificada. Na 3.0, o showcase ainda trazia um exemplo com meu nome ao lado de um curso fictício e de um número de pessoas formadas que nunca existiu. Era conteúdo de exemplo, mas estava perto demais do meu nome para ser lido como exemplo. Hoje o `check:verbal` reprova quando o nome aparece ao lado de um curso, de um público ou de uma métrica, e um teste prova que essa regra falha quando é quebrada.
@@ -70,7 +82,11 @@ Também ficou claro o que ainda falta. Os testes manuais com leitor de tela não
 
 ## Experimente
 
-No [passeio do showcase](https://membrane-palette.dcesares.dev/#drawings), você decide quais detalhes de um desenho entram no mapa: a poça, um banco ou a sombra de uma árvore. O desenho não muda. O mapa mostra o que você manteve, e a gravura que dá para baixar no final acompanha essas escolhas.
+No [passeio do showcase](https://membrane-palette.dcesares.dev/#drawings), você decide quais detalhes de um desenho entram no mapa: a poça, um banco ou a sombra de uma árvore. O desenho não muda. As escolhas também mudam as dobras de uma gravura que dá para baixar no final.
+
+<PostVideo id="passeio" src="/assets/blog_imgs/membrane-passeio.mp4" poster="/assets/blog_imgs/membrane-passeio-poster.webp" width={1280} height={720} label="o vídeo do passeio">
+  Gravação do showcase da Membrane 3.2.0, que está em inglês, com os cliques feitos por script: os três detalhes mantidos no mapa e, depois, as dobras da gravura. Vídeo sem áudio.
+</PostVideo>
 
 Para usar a biblioteca numa página, basta um link:
 
