@@ -1,0 +1,162 @@
+---
+/**
+ * FormsDemo - one idea (the puddle by the first bend of a walk) as an image,
+ * a sentence and a working control, all drawn from the same Membrane tokens.
+ * Radios and :has() only: it works without JavaScript and by keyboard.
+ */
+---
+
+<figure class="forms-demo" id="mesma-ideia" aria-labelledby="forms-demo-caption">
+	<fieldset class="mp-fieldset">
+		<legend class="mp-fieldset__legend">Ver a mesma ideia como</legend>
+		<div class="mp-cluster" data-gap="5">
+			<label class="mp-choice"><input class="mp-radio" type="radio" name="forms-view" id="forms-view-image" checked /> Imagem</label>
+			<label class="mp-choice"><input class="mp-radio" type="radio" name="forms-view" id="forms-view-text" /> Texto</label>
+			<label class="mp-choice"><input class="mp-radio" type="radio" name="forms-view" id="forms-view-interface" /> Interface</label>
+		</div>
+	</fieldset>
+
+	<div class="forms-demo__panel forms-demo__panel--image">
+		<svg class="forms-demo__drawing" viewBox="0 0 880 410" role="img" aria-labelledby="forms-demo-image-title">
+			<title id="forms-demo-image-title">Desenho de uma caminhada: uma linha à mão livre entre dois pontos, com uma poça marcada perto da primeira curva.</title>
+			<path class="forms-demo__wash" d="M14 249C82 128 212 211 322 111S549 19 693 78c116 48 187 156 150 239-41 90-148 23-272 24S442 419 288 394 0 349 14 249Z" />
+			<path class="forms-demo__gesture" d="M77 303c74-27 138-115 219-111 63 3 117 81 173 38 47-36 62-94 126-113 52-15 107 18 201 0" />
+			<path class="forms-demo__puddle" d="M272 116c45-21 90-6 101 22 9 26-42 39-71 34-39-6-74-36-30-56Zm15 22c13-8 26-10 44-7" />
+			<circle class="forms-demo__anchor" cx="77" cy="303" r="12" />
+			<circle class="forms-demo__anchor" cx="796" cy="117" r="12" />
+		</svg>
+	</div>
+
+	<div class="forms-demo__panel forms-demo__panel--text">
+		<p class="forms-demo__sentence">Na primeira curva do caminho tem uma poça. O mapa pode deixá-la de fora. O desenho guarda.</p>
+	</div>
+
+	<div class="forms-demo__panel forms-demo__panel--interface">
+		<label class="mp-choice"><input class="mp-checkbox" type="checkbox" id="forms-keep-puddle" /> Manter a poça no mapa</label>
+		<svg class="forms-demo__map" viewBox="0 0 880 410" role="img" aria-labelledby="forms-demo-map-title">
+			<title id="forms-demo-map-title">Mapa da mesma caminhada em linhas retas sobre uma grade, entre os mesmos dois pontos.</title>
+			<path class="forms-demo__grid" d="M29 57h822M29 117h822M29 179h822M29 241h822M29 303h822M29 365h822M77 24v362m144-362v362M365 24v362m144-362v362M653 24v362M796 24v362" />
+			<path class="forms-demo__route" d="M77 303h144v-62h288V117h287" />
+			<rect class="forms-demo__kept" x="347" y="99" width="36" height="36" />
+			<circle class="forms-demo__anchor" cx="77" cy="303" r="12" />
+			<circle class="forms-demo__anchor" cx="796" cy="117" r="12" />
+		</svg>
+		<p class="forms-demo__status" aria-live="polite">
+			<span class="forms-demo__status--off">O mapa deixa a poça de fora.</span>
+			<span class="forms-demo__status--on">O mapa guarda a poça perto da primeira curva.</span>
+		</p>
+	</div>
+
+	<figcaption id="forms-demo-caption">Uma ideia, três formas, as mesmas cores e fontes. Peça ilustrativa, feita a partir do passeio do showcase.</figcaption>
+</figure>
+
+<style>
+	.forms-demo {
+		display: grid;
+		gap: var(--space-4);
+		margin-block: var(--space-8);
+		padding: var(--space-5);
+		border: var(--border-width-thin) solid var(--color-border-default);
+		border-radius: var(--radius-lg);
+	}
+
+	.forms-demo__panel {
+		display: none;
+		align-content: center;
+	}
+
+	.forms-demo:has(#forms-view-image:checked) .forms-demo__panel--image,
+	.forms-demo:has(#forms-view-text:checked) .forms-demo__panel--text,
+	.forms-demo:has(#forms-view-interface:checked) .forms-demo__panel--interface {
+		display: grid;
+		gap: var(--space-3);
+	}
+
+	.forms-demo svg {
+		display: block;
+		inline-size: 100%;
+		block-size: auto;
+	}
+
+	.forms-demo__wash {
+		fill: var(--color-human-bg);
+	}
+
+	.forms-demo__gesture {
+		fill: none;
+		stroke: var(--color-human-text);
+		stroke-width: 6;
+		stroke-linecap: round;
+	}
+
+	.forms-demo__puddle {
+		fill: none;
+		stroke: var(--color-human-text);
+		stroke-width: 3;
+		stroke-dasharray: 8 6;
+	}
+
+	.forms-demo__anchor {
+		fill: var(--color-bg-primary);
+		stroke: var(--color-text-primary);
+		stroke-width: 4;
+	}
+
+	.forms-demo__grid {
+		fill: none;
+		stroke: var(--color-border-default);
+		stroke-width: 2;
+	}
+
+	.forms-demo__route {
+		fill: none;
+		stroke: var(--color-digital-text);
+		stroke-width: 6;
+		stroke-linejoin: round;
+	}
+
+	.forms-demo__kept {
+		fill: var(--color-bg-primary);
+		stroke: var(--color-human-text);
+		stroke-width: 4;
+		opacity: 0;
+		transition: opacity var(--duration-slow) var(--ease-in-out);
+	}
+
+	.forms-demo:has(#forms-keep-puddle:checked) .forms-demo__kept {
+		opacity: 1;
+	}
+
+	.forms-demo__sentence {
+		margin: 0;
+		font-family: var(--font-serif);
+		font-size: var(--text-h3);
+		line-height: var(--leading-subheading);
+		border-inline-start: var(--border-width-thick) solid var(--color-human-text);
+		padding-inline-start: var(--space-4);
+	}
+
+	.forms-demo__status {
+		margin: 0;
+	}
+
+	.forms-demo__status--on,
+	.forms-demo:has(#forms-keep-puddle:checked) .forms-demo__status--off {
+		display: none;
+	}
+
+	.forms-demo:has(#forms-keep-puddle:checked) .forms-demo__status--on {
+		display: inline;
+	}
+
+	.forms-demo figcaption {
+		color: var(--color-text-secondary);
+		font-size: var(--text-small);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.forms-demo__kept {
+			transition: none;
+		}
+	}
+</style>

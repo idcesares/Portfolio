@@ -76,7 +76,7 @@ const { id, src, poster, width, height, label, orientation = 'landscape' } = Ast
 	}
 
 	.post-video[data-orientation='portrait'] {
-		max-inline-size: 22rem;
+		max-inline-size: calc(var(--measure) / 1.8);
 		margin-inline: auto;
 	}
 
