@@ -37,3 +37,13 @@ for (const viewport of sizes) {
     }
   });
 }
+
+for (const viewport of sizes) {
+  test(`the Membrane post and the projects page fit a ${viewport.width} px foldable screen`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    for (const path of ['/blog/the-membrane/', '/dev/']) {
+      await page.goto(path);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width);
+    }
+  });
+}

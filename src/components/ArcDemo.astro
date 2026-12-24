@@ -1,0 +1,121 @@
+---
+/**
+ * ArcDemo - the same arc read three ways. The reader picks what comes with it
+ * (nothing, waves or rain) and the drawing and the sentence follow.
+ * Radios and :has() only: it works without JavaScript and by keyboard.
+ */
+---
+
+<figure class="arc-demo" id="o-mesmo-arco" aria-labelledby="arc-demo-caption">
+	<fieldset class="mp-fieldset">
+		<legend class="mp-fieldset__legend">O que vem junto do arco</legend>
+		<div class="mp-cluster" data-gap="5">
+			<label class="mp-choice"><input class="mp-radio" type="radio" name="arc-scene" id="arc-scene-arc" checked /> Só o arco</label>
+			<label class="mp-choice"><input class="mp-radio" type="radio" name="arc-scene" id="arc-scene-waves" /> Ondas</label>
+			<label class="mp-choice"><input class="mp-radio" type="radio" name="arc-scene" id="arc-scene-rain" /> Chuva</label>
+		</div>
+	</fieldset>
+
+	<svg class="arc-demo__drawing" viewBox="0 0 480 300" aria-hidden="true">
+		<path class="arc-demo__rain" d="M60 30l-14 34M130 18l-14 34M200 40l-14 34M300 22l-14 34M380 36l-14 34M440 20l-14 34M70 150l-14 34M420 160l-14 34M100 240l-14 34M400 250l-14 34" />
+		<path class="arc-demo__fill" d="M150 190 A90 90 0 0 1 330 190 Z" />
+		<path class="arc-demo__arc" d="M150 190 A90 90 0 0 1 330 190" />
+		<path class="arc-demo__handle" d="M240 100v150a24 24 0 0 1-48 0" />
+		<path class="arc-demo__waves" d="M110 200c22-12 44-12 65 0s44 12 65 0 44-12 65 0 44 12 65 0M110 222c22-12 44-12 65 0s44 12 65 0 44-12 65 0 44 12 65 0M110 244c22-12 44-12 65 0s44 12 65 0 44-12 65 0 44 12 65 0" />
+	</svg>
+
+	<div aria-live="polite">
+		<p class="arc-demo__reading arc-demo__reading--arc">Só o arco. Ainda não dá para saber o que ele é.</p>
+		<p class="arc-demo__reading arc-demo__reading--waves">Com ondas embaixo, o arco vira um sol se pondo.</p>
+		<p class="arc-demo__reading arc-demo__reading--rain">Com chuva em volta, o mesmo arco vira um guarda-chuva.</p>
+	</div>
+
+	<figcaption id="arc-demo-caption">O traço nunca muda. Escolha o que vem junto e compare as leituras.</figcaption>
+</figure>
+
+<style>
+	.arc-demo {
+		--arc-demo-arc: var(--color-human-text);
+		--arc-demo-weather: var(--color-digital-text);
+		display: grid;
+		gap: var(--space-4);
+		margin-block: var(--space-8);
+		padding: var(--space-5);
+		border: var(--border-width-thin) solid var(--color-border-default);
+		border-radius: var(--radius-lg);
+	}
+
+	.arc-demo__drawing {
+		display: block;
+		inline-size: 100%;
+		max-inline-size: calc(var(--measure) * 0.75);
+		block-size: auto;
+		margin-inline: auto;
+	}
+
+	.arc-demo__arc {
+		fill: none;
+		stroke: var(--arc-demo-arc);
+		stroke-width: 10;
+		stroke-linecap: round;
+	}
+
+	.arc-demo__fill {
+		fill: var(--arc-demo-arc);
+	}
+
+	.arc-demo__handle {
+		fill: none;
+		stroke: var(--color-text-primary);
+		stroke-width: 8;
+		stroke-linecap: round;
+	}
+
+	.arc-demo__waves,
+	.arc-demo__rain {
+		fill: none;
+		stroke: var(--arc-demo-weather);
+		stroke-width: 5;
+		stroke-linecap: round;
+	}
+
+	.arc-demo__fill,
+	.arc-demo__handle,
+	.arc-demo__waves,
+	.arc-demo__rain {
+		opacity: 0;
+		transition: opacity var(--duration-slow) var(--ease-in-out);
+	}
+
+	.arc-demo:has(#arc-scene-waves:checked) :is(.arc-demo__fill, .arc-demo__waves),
+	.arc-demo:has(#arc-scene-rain:checked) :is(.arc-demo__handle, .arc-demo__rain) {
+		opacity: 1;
+	}
+
+	.arc-demo__reading {
+		display: none;
+		margin: 0;
+		font-family: var(--font-serif);
+		font-size: var(--text-h4);
+	}
+
+	.arc-demo:has(#arc-scene-arc:checked) .arc-demo__reading--arc,
+	.arc-demo:has(#arc-scene-waves:checked) .arc-demo__reading--waves,
+	.arc-demo:has(#arc-scene-rain:checked) .arc-demo__reading--rain {
+		display: block;
+	}
+
+	.arc-demo figcaption {
+		color: var(--color-text-secondary);
+		font-size: var(--text-small);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.arc-demo__fill,
+		.arc-demo__handle,
+		.arc-demo__waves,
+		.arc-demo__rain {
+			transition: none;
+		}
+	}
+</style>

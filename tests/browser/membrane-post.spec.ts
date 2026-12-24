@@ -1,0 +1,93 @@
+import { expect, test, type Page } from '@playwright/test';
+
+const POST = '/blog/the-membrane/';
+
+test.beforeEach(async ({ context }) => {
+  await context.addInitScript(() => {
+    try { localStorage.setItem('cookie-consent', 'denied'); } catch { /* Storage is optional. */ }
+  });
+});
+
+async function arcReading(page: Page) {
+  return page.locator('#o-mesmo-arco .arc-demo__reading:visible').innerText();
+}
+
+test('the arc changes its reading with the keyboard', async ({ page }) => {
+  await page.goto(POST);
+  const arc = page.locator('#o-mesmo-arco');
+  await expect(arc.getByRole('radio', { name: 'Só o arco' })).toBeChecked();
+  expect(await arcReading(page)).toContain('Ainda não dá para saber');
+
+  await arc.getByRole('radio', { name: 'Só o arco' }).focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(arc.getByRole('radio', { name: 'Ondas' })).toBeChecked();
+  expect(await arcReading(page)).toContain('sol se pondo');
+  await expect(arc.locator('.arc-demo__waves')).toHaveCSS('opacity', '1');
+
+  await page.keyboard.press('ArrowRight');
+  expect(await arcReading(page)).toContain('guarda-chuva');
+  await expect(arc.locator('.arc-demo__rain')).toHaveCSS('opacity', '1');
+  await expect(arc.locator('.arc-demo__waves')).toHaveCSS('opacity', '0');
+});
+
+test('one idea switches between image, text and interface', async ({ page }) => {
+  await page.goto(POST);
+  const demo = page.locator('#mesma-ideia');
+  await expect(demo.getByRole('img', { name: /Desenho de uma caminhada/ })).toBeVisible();
+
+  await demo.getByText('Texto', { exact: true }).click();
+  await expect(demo.getByText('Na primeira curva do caminho tem uma poça.')).toBeVisible();
+  await expect(demo.getByRole('img', { name: /Desenho de uma caminhada/ })).toBeHidden();
+
+  await demo.getByText('Interface', { exact: true }).click();
+  const keep = demo.getByRole('checkbox', { name: 'Manter a poça no mapa' });
+  await expect(keep).toBeVisible();
+  await expect(demo.getByText('O mapa deixa a poça de fora.')).toBeVisible();
+  await keep.check();
+  await expect(demo.getByText('O mapa guarda a poça perto da primeira curva.')).toBeVisible();
+  await expect(demo.locator('.forms-demo__kept')).toHaveCSS('opacity', '1');
+});
+
+test('the idea panel keeps its height, so the text below never moves', async ({ page }) => {
+  for (const width of [280, 412, 984]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(POST);
+    const demo = page.locator('#mesma-ideia');
+    const caption = demo.locator('figcaption');
+    const measure = async () => {
+      const box = await demo.boundingBox();
+      const cap = await caption.boundingBox();
+      return [Math.round(box!.height), Math.round(cap!.y - box!.y)];
+    };
+    const first = await measure();
+    for (const view of ['Texto', 'Interface']) {
+      await demo.getByText(view, { exact: true }).click();
+      expect(await measure(), `${view} at ${width}px`).toEqual(first);
+    }
+    await demo.getByRole('checkbox', { name: 'Manter a poça no mapa' }).check();
+    expect(await measure(), `ticked at ${width}px`).toEqual(first);
+  }
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('both interactions still work', async ({ page }) => {
+    await page.goto(POST);
+    await page.locator('#o-mesmo-arco').getByText('Chuva', { exact: true }).click();
+    expect(await arcReading(page)).toContain('guarda-chuva');
+    await page.locator('#mesma-ideia').getByText('Texto', { exact: true }).click();
+    await expect(page.getByText('Na primeira curva do caminho tem uma poça.')).toBeVisible();
+  });
+});
+
+test('with reduced motion the drawings change without transitions and videos do not start', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(POST);
+  await expect(page.locator('#o-mesmo-arco .arc-demo__waves')).toHaveCSS('transition-duration', '0s');
+  await expect(page.locator('#mesma-ideia .forms-demo__kept')).toHaveCSS('transition-duration', '0s');
+  const video = page.locator('#processo video');
+  await video.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(800);
+  expect(await video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+});

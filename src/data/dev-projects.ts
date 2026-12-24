@@ -223,7 +223,7 @@ export const devProjects: DevProject[] = [
 		longDescription:
 			'Como transformar o que percebo em algo que outra pessoa possa experimentar? Na Membrane 3, você decide quais detalhes de um passeio entram no mapa e pode conferir o que ficou só no desenho. Os 35 componentes, as fontes e os tokens de cor do sistema também dão forma a este portfólio.',
 		img: '/assets/blog_imgs/membrane-palette.webp',
-		imgAlt: 'Showcase visual do design system The Membrane',
+		imgAlt: 'Três peças da Membrane: um arco aberto, o mesmo arco como sol sobre ondas e como guarda-chuva na chuva.',
 		techStack: [
 			{ name: 'Design Tokens' },
 			{ name: 'DTCG' },
