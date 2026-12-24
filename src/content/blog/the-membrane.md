@@ -14,7 +14,9 @@ tags:
 
 O mesmo arco pode virar um pôr do sol ou um guarda-chuva. Basta colocar ondas embaixo dele, ou chuva em volta. Gosto dessa sequência porque ela cabe em três quadros e resume uma pergunta que atravessa quase tudo o que eu faço. O que precisa vir junto para que outra pessoa consiga ver o que eu vi?
 
-**The Membrane** é o jeito que encontrei de responder a essa pergunta com alguma organização. Até aqui, ela se chamava The Membrane Palette. O nome fazia sentido quando o projeto era uma paleta de cores, mas hoje ele é o design system por trás deste portfólio: componentes, fontes, cores e também as regras de escrita que uso em texto, imagem e software. Uma paleta é só uma parte disso, então o nome ficou com a parte que explica o resto. O código é aberto, sob licença MIT.
+**The Membrane** é o jeito que encontrei de responder a essa pergunta com alguma organização. Eu queria dar forma ao modo como organizo as ideias, que é criativo e sistemático ao mesmo tempo. Na prática, isso significava sistematizar a criatividade: uma estrutura que deixasse a criação solta, sem prender cada peça a um formato, e que ainda assim mantivesse um fluxo visual inevitavelmente meu. Também queria que os agentes com quem trabalho pudessem pôr a expertise técnica deles dentro desse critério.
+
+Até aqui, ela se chamava The Membrane Palette. O nome fazia sentido quando o projeto era uma paleta de cores, mas hoje ela é o design system por trás deste portfólio: componentes, fontes, cores e também as regras de escrita que uso em texto, imagem e software. Uma paleta é só uma parte disso, então o nome ficou com a parte que explica o resto. O código é aberto, sob licença MIT.
 
 <p><a class="mp-button" href="https://membrane-palette.dcesares.dev/">Explorar a Membrane</a></p>
 
@@ -26,7 +28,7 @@ O sistema trabalha com dois registros sobre uma base neutra. O registro humano u
 
 ## De uma paleta a um sistema
 
-A Membrane chegou à versão 3 em dezembro. Cada versão resolveu um problema diferente:
+Tudo começou com a paleta, numa tentativa de criar designs reproduzíveis. A virada não aconteceu num momento só. Conforme fui estudando design systems e observando o que os agentes tornavam possível, fui entendendo como a proposta podia evoluir. As versões contam esse caminho:
 
 - **1.0, em janeiro:** os primeiros tokens de cor, tipografia, espaçamento e movimento.
 - **2.0, em julho:** todos os valores passaram a sair de um único arquivo JSON, no formato DTCG. O CSS virou resultado do build, com cores em OKLCH e modo escuro resolvido em cada token.
@@ -56,7 +58,13 @@ A camada verbal também é verificada. Na 3.0, o showcase ainda trazia um exempl
 
 ## Por que mostrar agora
 
-Acho que o sistema chegou a um ponto em que vale compartilhar. São 35 componentes, fontes auto-hospedadas e tokens com valores para o tema claro e o escuro. O build mede 274 pares de contraste em 14 componentes. Os testes rodam no Chromium, no Firefox e no WebKit, e cada mudança fica registrada no [histórico de versões](https://github.com/idcesares/The-Membrane/blob/master/CHANGELOG.md).
+No caminho, a Membrane me ajudou a entender como a minha própria cabeça funciona. Hoje consigo criar com ela interfaces criativas e orgânicas, que servem a quem usa e carregam um pouco da minha identidade. Ela também me dá um jeito de orientar sistemas inteligentes para que reflitam o que está na minha cabeça.
+
+A mesma ideia também pode ganhar outras formas. Eu me organizo com mais facilidade no visual e no audiovisual, e as regras de escrita, que moram no mesmo sistema que as cores, ajudam o que eu penso a virar texto sem deixar de ser meu. Assim, uma ideia ganha mais de uma perspectiva, para quem prefere ver e para quem prefere ler.
+
+Isso ainda está longe de pronto. Foram muitas iterações até aqui, e o processo continua, assim como a ideia que a gente faz de si mesmo.
+
+Mesmo assim, acho que o sistema chegou a um ponto em que vale compartilhar. São 35 componentes, fontes auto-hospedadas e tokens com valores para o tema claro e o escuro. O build mede 274 pares de contraste em 14 componentes. Os testes rodam no Chromium, no Firefox e no WebKit, e cada mudança fica registrada no [histórico de versões](https://github.com/idcesares/The-Membrane/blob/master/CHANGELOG.md).
 
 Também ficou claro o que ainda falta. Os testes manuais com leitor de tela não foram feitos, e o próprio repositório registra isso como pendente. Quatro componentes, o Combobox, o Chart, o Toast e o Menu, continuam em beta, porque a API deles ainda pode crescer.
 
