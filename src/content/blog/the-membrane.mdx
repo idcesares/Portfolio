@@ -43,10 +43,13 @@ Tudo começou com a paleta, numa tentativa de criar designs reproduzíveis. A vi
 - **2.2, em outubro:** a camada verbal ganhou três arquivos separados, um para fatos sobre mim, um para o jeito como escrevo e um para a aplicação pública da marca.
 - **3.0, em dezembro:** a definição da própria membrana mudou, e o showcase passou a ser algo que se faz, além de algo que se lê.
 - **3.2, também em dezembro:** o sistema passou a se chamar The Membrane, sem mudar nenhuma classe nem token.
+- **3.3, no fim de dezembro:** cada componente passou a nascer de uma raiz, algo que uma pessoa faz, e as sete raízes ganharam páginas para experimentar.
 
 A 2.2 nasceu de um problema bem concreto. Biografia, voz e exemplos fictícios moravam no mesmo lugar, e um agente que lesse o repositório podia tomar um exemplo ilustrativo como fato sobre mim. Separar `PROFILE.md`, `VOICE.md` e `BRAND-VOICE.md` resolveu isso. O primeiro diz o que é verdade, o segundo descreve como eu escrevo e o terceiro trata de como essa voz aparece em público.
 
 A 3.0 mexeu na ideia. Até ali, eu descrevia a membrana como uma zona de tradução entre um lado humano e um lado digital. Na versão 3, ela passou a ser a passagem de uma percepção para outra pessoa. A mudança parece pequena no texto, mas trocou os exemplos do sistema inteiro. Os componentes, que antes mostravam cursos e turmas, hoje mostram passeios, desenhos, fotografias e coleções.
+
+A 3.3 seguiu a mesma linha. Um botão, um campo ou um menu começa pelo que a pessoa faz com ele, e o resto vira pergunta: e se a resposta esperasse, e se o caminho deixasse migalhas? Logo depois, o motor por trás disso ganhou nome: [Osmose](https://membrane-palette.dcesares.dev/guides/osmosis.html). Uma pergunta, um material ou uma ideia entra, o que existe dos dois lados atravessa e uma forma começa. A primeira página dela põe duas fotografias lado a lado e desenha o espaço entre elas com as cores que as duas têm em comum. A Osmose já está no site e entra no pacote na próxima versão.
 
 ## Como ela organiza este portfólio
 
@@ -80,9 +83,9 @@ A mesma ideia também pode ganhar outras formas. Eu me organizo com mais facilid
 
 Isso ainda está longe de pronto. Foram muitas iterações até aqui, e o processo continua, assim como a ideia que a gente faz de si mesmo.
 
-Mesmo assim, acho que o sistema chegou a um ponto em que vale compartilhar. São 35 componentes, fontes auto-hospedadas e tokens com valores para o tema claro e o escuro. O build mede 274 pares de contraste em 14 componentes. Os testes rodam no Chromium, no Firefox e no WebKit, e cada mudança fica registrada no [histórico de versões](https://github.com/idcesares/The-Membrane/blob/master/CHANGELOG.md).
+Mesmo assim, acho que o sistema chegou a um ponto em que vale compartilhar. São 36 componentes, fontes auto-hospedadas e tokens com valores para o tema claro e o escuro. O build mede 302 combinações de contraste em 15 componentes. Os testes rodam no Chromium, no Firefox e no WebKit, e cada mudança fica registrada no [histórico de versões](https://github.com/idcesares/The-Membrane/blob/master/CHANGELOG.md).
 
-Também ficou claro o que ainda falta. Os testes manuais com leitor de tela não foram feitos, e o próprio repositório registra isso como pendente. Quatro componentes, o Combobox, o Chart, o Toast e o Menu, continuam em beta, porque a API deles ainda pode crescer.
+Também ficou claro o que ainda falta. Os testes manuais com leitor de tela não foram feitos, e o próprio repositório registra isso como pendente. Cinco componentes continuam em beta, porque a API deles ainda pode crescer: o Combobox, o Chart, o Toast, o Menu e o Figure, o mais novo.
 
 ## Experimente
 
@@ -92,11 +95,13 @@ No [passeio do showcase](https://membrane-palette.dcesares.dev/#drawings), você
   Gravação do showcase da Membrane 3.2.0, que está em inglês, com os cliques feitos por script: os três detalhes mantidos no mapa e, depois, as dobras da gravura. Vídeo sem áudio.
 </PostVideo>
 
+As [sete raízes](https://membrane-palette.dcesares.dev/guides/roots.html) também dão para experimentar: cada uma faz sete perguntas, que se combinam em 128 versões.
+
 Para usar a biblioteca numa página, basta um link:
 
 ```html
 <link rel="stylesheet"
-  href="https://cdn.jsdelivr.net/gh/idcesares/The-Membrane@3.2.0/membrane.css">
+  href="https://cdn.jsdelivr.net/gh/idcesares/The-Membrane@3.3.0/membrane.css">
 <button class="mp-button" type="button">Salvar rascunho</button>
 ```
 
