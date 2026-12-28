@@ -92,6 +92,9 @@ const first = namePassage('Isaac', 'você');
 		justify-self: center;
 	}
 
+	/* The letters in the middle sit on the card, not on the page. */
+	.name-osmosis :global(.osmosis-knot) { fill: var(--mp-card-bg); }
+
 	.name-osmosis .mp-field { max-width: 22rem; }
 	.name-osmosis .mp-field[hidden] { display: none; }
 	.name-osmosis .mp-button { align-self: flex-start; }
