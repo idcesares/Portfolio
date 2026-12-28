@@ -30,7 +30,8 @@ export function photoPassage(points: [PhotoPoints, PhotoPoints], ratios: [number
 export function colorName([l, a, b]: [number, number, number]): string {
 	const chroma = Math.hypot(a, b);
 	const hue = (Math.atan2(b, a) * 180 / Math.PI + 360) % 360;
-	if (chroma < 0.022) return l > 0.88 ? 'branco' : l > 0.66 ? 'cinza-claro' : l > 0.36 ? 'cinza' : 'preto';
+	const gray = l > 0.88 ? 'branco' : l > 0.66 ? 'cinza-claro' : l > 0.36 ? 'cinza' : 'preto';
+	if (chroma < 0.022) return gray;
 	const name = hue < 12 || hue >= 345 ? (l < 0.45 ? 'bordô' : 'rosa')
 		: hue < 38 ? (l < 0.42 ? 'bordô' : 'vermelho')
 		: hue < 66 ? (l < 0.55 ? 'marrom' : 'laranja')
@@ -38,5 +39,7 @@ export function colorName([l, a, b]: [number, number, number]): string {
 		: hue < 165 ? 'verde'
 		: hue < 215 ? 'verde-azulado'
 		: hue < 285 ? 'azul' : 'roxo';
+	// Below this the eye reads a gray with a hint of color, not the color itself.
+	if (chroma < 0.05) return `${gray} puxado para o ${name}`;
 	return l < 0.32 && name !== 'bordô' && name !== 'marrom' ? `${name} bem escuro` : name;
 }
