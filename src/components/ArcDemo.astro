@@ -1,14 +1,14 @@
 ---
 /**
  * ArcDemo - the same arc read three ways, as one Membrane Figure. The arc works
- * like a membrane: what comes with it decides what crosses. With waves, the
- * sun's light crosses into the water. With rain, the rain stops on the arc and
- * the ground under it stays dry.
+ * like a membrane: what comes with it decides what it becomes. With waves, it
+ * is a sun setting into the sea, its ends flush with the horizon. With rain,
+ * the rain stops on the arc and the ground under it stays dry.
  *
  * Without JavaScript, radios, :has() and the Figure already show every reading
  * complete. The script only adds finite gestures: the arc draws itself when it
- * arrives, a passage runs along it on each choice, and the sun sets, the light
- * spreads on the water or the rain falls and stops. Durations come from the
+ * arrives, a passage runs along it on each choice, and the sun fills from the
+ * horizon or the rain falls and stops. Durations come from the
  * Membrane tokens, so reduced motion shows the result at once.
  */
 
@@ -48,7 +48,6 @@ const landed = [176, 212, 252, 292, 318].map((x) => ({ x, y: Math.round(canopy(x
 			<g data-view="2" class="arc-demo__sea">
 				<path class="arc-demo__sun" d="M150 190 A90 90 0 0 1 330 190 Z" />
 				<path class="arc-demo__waves" d="M110 200c22-12 44-12 65 0s44 12 65 0 44-12 65 0 44 12 65 0M110 222c22-12 44-12 65 0s44 12 65 0 44-12 65 0 44 12 65 0M110 244c22-12 44-12 65 0s44 12 65 0 44-12 65 0 44 12 65 0" />
-				<path class="arc-demo__light" pathLength="1" d="M196 212h88M214 234h52M230 256h20" />
 			</g>
 
 			<g data-view="3" class="arc-demo__weather">
@@ -65,11 +64,11 @@ const landed = [176, 212, 252, 292, 318].map((x) => ({ x, y: Math.round(canopy(x
 
 	<div class="mp-figure__reading" aria-live="polite">
 		<p class="arc-demo__reading" data-view="1">Só o arco. Ainda não dá para saber o que ele é.</p>
-		<p class="arc-demo__reading" data-view="2">Com ondas embaixo, o arco vira um sol se pondo, e a luz atravessa para a água.</p>
+		<p class="arc-demo__reading" data-view="2">Com ondas embaixo, o arco vira um sol se pondo no mar.</p>
 		<p class="arc-demo__reading" data-view="3">Com chuva em volta, o mesmo arco vira um guarda-chuva, e a chuva para nele.</p>
 	</div>
 
-	<figcaption class="mp-figure__caption" id="arc-demo-caption">O traço nunca muda. O que vem junto decide o que atravessa o arco.</figcaption>
+	<figcaption class="mp-figure__caption" id="arc-demo-caption">O traço nunca muda. O que vem junto decide o que ele passa a ser.</figcaption>
 </figure>
 
 <style>
@@ -84,19 +83,22 @@ const landed = [176, 212, 252, 292, 318].map((x) => ({ x, y: Math.round(canopy(x
 
 	.arc-demo__sun { fill: var(--color-human-text); }
 	.arc-demo__waves { stroke: var(--color-digital-text); stroke-width: 5; }
-	.arc-demo__light { stroke: var(--color-human-text); stroke-width: 5; }
 
 	.arc-demo__drop { stroke: var(--color-digital-text); stroke-width: 5; }
 	.arc-demo__bead { fill: var(--color-digital-text); }
 	.arc-demo__handle { stroke: var(--color-text-primary); stroke-width: 8; }
 
-	.arc-demo :is(.arc-demo__sun, .arc-demo__waves, .arc-demo__drop, .arc-demo__bead, .arc-demo__light, .arc-demo__handle) {
+	.arc-demo :is(.arc-demo__sun, .arc-demo__waves, .arc-demo__drop, .arc-demo__bead, .arc-demo__handle) {
 		transform-box: fill-box;
 		transform-origin: center;
 	}
 
 	/* The sun fills the arc from the horizon up. */
 	.arc-demo .arc-demo__sun { transform-origin: center bottom; }
+
+	/* On the sea the arc's ends sit on the horizon, flush with the sun, instead
+	   of rounding past it. The arc alone and the umbrella keep round ends. */
+	.arc-demo:has(#arc-scene-waves:checked) :is(.arc-demo__arc, .arc-demo__passage) { stroke-linecap: butt; }
 </style>
 
 <script>
@@ -147,7 +149,6 @@ const landed = [176, 212, 252, 292, 318].map((x) => ({ x, y: Math.round(canopy(x
 				passage(slow);
 				move(svg.querySelector('.arc-demo__sun')!, [{ transform: 'scaleY(0)' }, { transform: 'none' }], slow * 2, slow / 2, token('--ease-in-out'));
 				move(svg.querySelector('.arc-demo__waves')!, [{ opacity: 0, transform: 'translateY(30%)' }, { opacity: 1, transform: 'none' }], slow * 2, slow / 2);
-				trace(svg.querySelector('.arc-demo__light')!, slow * 2, slow * 2);
 			} else if (view === '3') {
 				passage(slow);
 				all('.arc-demo__drop').forEach((drop, i) =>

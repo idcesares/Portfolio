@@ -50,6 +50,20 @@ test('the arc moves on each choice and settles complete, with rain stopping on i
   expect(under).toBe(0);
 });
 
+test('on the sea the sun ends flush with the horizon, with nothing below it', async ({ page }) => {
+  await page.goto(POST);
+  const arc = page.locator('#o-mesmo-arco');
+  const line = arc.locator('.arc-demo__arc');
+  await expect(line).toHaveCSS('stroke-linecap', 'round');
+  await arc.getByText('Ondas', { exact: true }).click();
+  // The ends are cut flat at the horizon, also while the sun is still rising.
+  await expect(line).toHaveCSS('stroke-linecap', 'butt');
+  await expect(arc.locator('.arc-demo__passage')).toHaveCSS('stroke-linecap', 'butt');
+  await expect(arc.locator('.arc-demo__light')).toHaveCount(0);
+  await arc.getByText('Só o arco', { exact: true }).click();
+  await expect(line).toHaveCSS('stroke-linecap', 'round');
+});
+
 test('the arc times its gestures from the tokens, also as the minified build writes them', async ({ page }) => {
   await page.goto(POST);
   const arc = page.locator('#o-mesmo-arco');
