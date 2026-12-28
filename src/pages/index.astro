@@ -11,6 +11,7 @@ import FeaturedTheme from '../components/FeaturedTheme.astro';
 import GridEnhanced from '../components/GridEnhanced.astro';
 import Icon from '../components/Icon.astro';
 import PortfolioPreviewEnhanced from '../components/PortfolioPreviewEnhanced.astro';
+import ProjectQuestions from '../components/ProjectQuestions.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import { devProjects } from '../data/dev-projects';
 import { SOURCES } from '../data/tech-signal-sources';
@@ -87,21 +88,7 @@ const featuredTheme = await getEntry('themes', 'ia-na-educacao');
 				href="/dev/"
 				cta="Explorar todos os projetos"
 			/>
-			<ul class="project-list">
-				{featuredProjects.map((project) => (
-					<li>
-						<h3 class="type-h3">
-							<a class="mp-link" data-variant="quiet" href={`/dev/#project-${project.id}`}>{project.title}</a>
-						</h3>
-						<p class="mp-text type-body-lg">{project.featuredQuestion}</p>
-						{project.demoUrl && (
-							<a class="mp-link" data-variant="standalone" href={project.demoUrl}>
-								{project.primaryActionLabel ?? 'Abrir projeto'}
-							</a>
-						)}
-					</li>
-				))}
-			</ul>
+			<ProjectQuestions projects={featuredProjects} />
 			<div class="mp-cluster">
 				<a class="mp-link" data-variant="standalone" href="/dev/#creative">Conhecer meu trabalho em fotografia e arte</a>
 			</div>
@@ -223,7 +210,6 @@ const featuredTheme = await getEntry('themes', 'ia-na-educacao');
 		filter: var(--photo-warmth);
 	}
 
-	.project-list,
 	.post-list {
 		list-style: none;
 		margin: 0;
@@ -231,7 +217,6 @@ const featuredTheme = await getEntry('themes', 'ia-na-educacao');
 		border-block-start: var(--border-default);
 	}
 
-	.project-list li,
 	.post-list li {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
@@ -239,20 +224,6 @@ const featuredTheme = await getEntry('themes', 'ia-na-educacao');
 		gap: var(--space-5);
 		padding-block: var(--space-6);
 		border-block-end: var(--border-default);
-	}
-
-	.project-list li {
-		grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(10.5rem, 0.65fr);
-	}
-
-	.project-list .mp-link[data-variant="standalone"] {
-		justify-self: end;
-	}
-
-	.project-list a {
-		display: inline-flex;
-		align-items: center;
-		min-height: var(--size-touch-target);
 	}
 
 	.post-list a {
@@ -309,10 +280,6 @@ const featuredTheme = await getEntry('themes', 'ia-na-educacao');
 		.home-hero__artwork { display: none; }
 		.home-hero__portrait { transform: scale(1.25); transform-origin: 50% 20%; }
 
-		.project-list .mp-link[data-variant="standalone"] { justify-self: start; }
-		.project-list li { padding-block: var(--space-4); }
-
-		.project-list li,
 		.post-list li {
 			grid-template-columns: minmax(0, 1fr);
 			gap: var(--space-2);
