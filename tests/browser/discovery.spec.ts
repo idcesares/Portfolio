@@ -28,7 +28,9 @@ test('the classroom example carries the chosen resource into the lesson prompt',
   await expect(activity).toContainText('duas notícias');
   await page.getByRole('radio', { name: 'Papel' }).press('ArrowRight');
   await expect(activity).toContainText('fonte original');
-  await page.getByRole('radio', { name: 'Projetor' }).check();
+  // The pill's label is what a pointer reaches; the native radio sits behind it.
+  await page.locator('.theme-feature label', { hasText: 'Projetor' }).click();
+  await expect(page.getByRole('radio', { name: 'Projetor' })).toBeChecked();
   await expect(activity).toContainText('manchete');
   await page.getByRole('link', { name: 'Montar o pedido à IA' }).click();
   await expect(page).toHaveURL(/\/temas\/ia-na-educacao\/\?recurso=projetor#simulador$/);
@@ -46,7 +48,8 @@ test('without scripts all three classroom activities remain readable', async ({ 
   try {
     await page.goto('/');
     await expect(page.locator('[data-activity]:visible')).toHaveCount(3);
-    await expect(page.getByRole('radio')).toHaveCount(0);
+    // The project questions further down keep their radios: they work without scripts.
+    await expect(page.locator('.theme-feature').getByRole('radio')).toHaveCount(0);
     await page.getByRole('link', { name: 'Montar o pedido à IA' }).click();
     await expect(page.locator('[data-prompt-part="recursos"]')).toContainText('Dois textos impressos');
   } finally {
@@ -58,17 +61,25 @@ test('mobile nav exposes the active destination and scrolls both ways', async ({
   await dismissConsent(page);
   await page.goto('/contact/');
   const nav = page.locator('.mp-navbar__nav');
+  const previous = nav.getByLabel('Mostrar links anteriores');
+  const next = nav.getByLabel('Mostrar próximos links');
+  // Seven links take three pages of three: two presses go from one end to the other.
   await expect(nav.locator('[aria-current]')).toBeInViewport({ ratio: 1 });
-  await nav.getByLabel('Mostrar links anteriores').click();
+  await previous.click();
+  await previous.click();
   await expect(nav.getByText('Início')).toBeInViewport({ ratio: 1 });
-  await nav.getByLabel('Mostrar próximos links').click();
+  await expect(previous).toBeDisabled();
+  await next.click();
+  await next.click();
   await expect(nav.getByText('Contato')).toBeInViewport({ ratio: 1 });
+  await expect(next).toBeDisabled();
   // Just below 390px, rounding the widest label used to drop a whole slot.
   await page.setViewportSize({ width: 375, height: 812 });
   await page.evaluate(() => document.fonts.ready);
-  await nav.getByLabel('Mostrar links anteriores').click();
+  await previous.click();
+  await previous.click();
   await expect(nav.getByText('Início')).toBeInViewport({ ratio: 1 });
-  await expect(nav.getByText('Blog')).toBeInViewport({ ratio: 1 });
+  await expect(nav.getByText('Pesquisa')).toBeInViewport({ ratio: 1 });
 });
 
 for (const path of ['/work/', '/blog/']) {

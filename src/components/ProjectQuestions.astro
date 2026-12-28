@@ -1,0 +1,123 @@
+---
+/**
+ * ProjectQuestions: the featured questions as one Membrane Figure. The sheet of
+ * paper stays; each pill changes what is written on it, the question and the links.
+ * Radios and :has() only: it works without JavaScript and by keyboard.
+ */
+import type { DevProject } from '../data/dev-projects';
+
+interface Props {
+	projects: DevProject[];
+}
+
+// One drawing per question, in the order the pills show them.
+const drawn = ['greenrisk', 'padline', 'membrane-design-system'];
+const projects = drawn.map((id) => {
+	const project = Astro.props.projects.find((item) => item.id === id);
+	if (!project?.featuredQuestion) throw new Error(`ProjectQuestions: falta a pergunta em destaque de "${id}"`);
+	return project;
+});
+---
+
+<figure class="mp-figure project-questions" data-layout="side" aria-labelledby="project-questions-caption">
+	<fieldset class="mp-fieldset">
+		<legend class="mp-fieldset__legend">Que pergunta você quer ver?</legend>
+		<div class="mp-choice-group">
+			{projects.map(({ title }, index) => (
+				<label class="mp-choice">
+					<input class="mp-radio" type="radio" name="project-question" checked={index === 0} /> {title}
+				</label>
+			))}
+		</div>
+	</fieldset>
+
+	<div class="mp-figure__art">
+		<svg viewBox="0 0 320 300" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+			<path class="sheet" d="M52 14H238L268 44V286H52Z" />
+			<path class="fold" d="M238 14V44H268" />
+
+			<!-- GreenRisk: one sentence of the report asks for a second reading. -->
+			<g data-view="1">
+				<path class="print" d="M76 62H214M76 84H244M76 106H226M76 172H244M76 194H204M76 216H238M76 238H176" />
+				<circle class="lens" cx="148" cy="138" r="46" />
+				<path class="human trace" pathLength="1" d="M108 138q10-14 20 0t20 0 20 0 20 0" />
+				<path class="digital trace" pathLength="1" d="M148 92a46 46 0 1 1-.1 0M181 171L222 212" />
+			</g>
+
+			<!-- Padline: one address, two people writing. -->
+			<g data-view="2">
+				<rect class="bar" x="70" y="58" width="180" height="26" rx="13" />
+				<path class="print" d="M86 71H150M158 71H182" />
+				<path class="human trace" pathLength="1" d="M76 118H196M76 142H168" />
+				<path class="human" d="M176 131V153" />
+				<path class="digital trace" pathLength="1" d="M76 186H226M76 210H132" />
+				<path class="digital" d="M140 199V221" />
+			</g>
+
+			<!-- The Membrane: the puddle is in the drawing and missing from the map. -->
+			<g data-view="3">
+				<path class="human trace" pathLength="1" d="M80 132c18-7 32-34 52-33 15 1 28 20 42 9 11-9 15-23 30-27 12-3 25 4 40 0" />
+				<path class="human puddle" d="M136 74c11-5 22-1 24 6 2 6-10 10-17 8-9-1-18-9-7-14Z" />
+				<path class="grid" d="M80 174H244M80 204H244M80 234H244M80 264H244M80 174V264M121 174V264M162 174V264M203 174V264M244 174V264" />
+				<path class="digital trace" pathLength="1" d="M80 264H121V234H162V204H203V174H244" />
+				<path class="ends" d="M80 132h.1M244 81h.1M80 264h.1M244 174h.1" />
+			</g>
+		</svg>
+	</div>
+
+	<div class="mp-figure__reading" aria-live="polite">
+		{projects.map((project, index) => (
+			<div class="mp-stack" data-gap="4" data-view={index + 1}>
+				<p>{project.featuredQuestion}</p>
+				<div class="mp-cluster project-questions__links" data-gap="4">
+					{project.demoUrl && (
+						<a class="mp-button" data-variant="secondary" href={project.demoUrl}>{project.primaryActionLabel ?? 'Abrir projeto'}</a>
+					)}
+					<a class="mp-link" href={`/dev/#project-${project.id}`}>Sobre o projeto<span class="mp-visually-hidden">{` ${project.title}`}</span></a>
+				</div>
+			</div>
+		))}
+	</div>
+
+	<figcaption class="mp-figure__caption" id="project-questions-caption">A folha é a mesma. O que muda é a pergunta.</figcaption>
+</figure>
+
+<style>
+	.project-questions {
+		--mp-figure-art-height: 24rem;
+	}
+
+	.project-questions__links { font-family: var(--font-sans); }
+	.project-questions__links .mp-link {
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--size-touch-target);
+		font-size: var(--text-body);
+	}
+
+	.sheet { fill: var(--color-bg-elevated); stroke: var(--color-border-emphasis); stroke-width: 2; }
+	.fold { stroke: var(--color-border-emphasis); stroke-width: 2; }
+	.print { stroke: var(--color-border-emphasis); stroke-width: 5; }
+	.bar { stroke: var(--color-border-input); stroke-width: 2; }
+	.grid { stroke: var(--color-border-default); stroke-width: 1.5; }
+	.lens { fill: var(--color-bg-elevated); }
+	.human { stroke: var(--color-human-text); stroke-width: 5; }
+	.digital { stroke: var(--color-digital-text); stroke-width: 5; }
+	.puddle { fill: var(--color-human-bg); stroke-width: 2.5; }
+	.ends { stroke: var(--color-text-primary); stroke-width: 11; }
+
+	/* The chosen drawing is made again in front of the reader. Still, it is already complete. */
+	@media (prefers-reduced-motion: no-preference) {
+		.project-questions:has(label:nth-of-type(1) > :checked) [data-view="1"] .trace,
+		.project-questions:has(label:nth-of-type(2) > :checked) [data-view="2"] .trace,
+		.project-questions:has(label:nth-of-type(3) > :checked) [data-view="3"] .trace {
+			stroke-dasharray: 1 1;
+			animation: trace calc(var(--duration-slower) * 2) var(--ease-in-out) backwards;
+		}
+	}
+
+	@keyframes trace {
+		from { stroke-dashoffset: 1; }
+		to { stroke-dashoffset: 0; }
+	}
+</style>

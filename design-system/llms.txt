@@ -1,4 +1,4 @@
-# The Membrane Palette
+# The Membrane
 
 > Membrane translates Isaac D’Césares’ point of view across subjects and media. Start with what caught his attention, who will receive the piece and which detail or decision to preserve. Curiosity → Connection → Possibility can happen in one image. Give a familiar task a direct route. The membrane is the passage between what Isaac notices and what someone else can experience for themselves; [Why Membrane exists](docs/VISION.md) explains the principle.
 
@@ -9,7 +9,7 @@ For writing, start with [Voice](VOICE.md). For a collection, read [Brand voice](
 Rules for generating UI with this system:
 
 - For claims about Isaac, read `PROFILE.md`; for writing behavior and register adaptation, read `VOICE.md`; for public brand expression, read `BRAND-VOICE.md`; for visual/UI behavior, read `DESIGN-SYSTEM.md`. Never infer biography from examples.
-- Load `https://cdn.jsdelivr.net/gh/idcesares/The-Membrane-Palette@3.1.1/membrane.css` (tokens + base + components). Load `https://cdn.jsdelivr.net/gh/idcesares/The-Membrane-Palette@3.1.1/components/membrane.js` when you use Tabs, Menu, Combobox or Toast (they need it for keyboard behavior or rendering), Tooltip Escape-dismiss, or dialog invoker fallbacks.
+- Load `https://cdn.jsdelivr.net/gh/idcesares/The-Membrane@3.3.0/membrane.css` (tokens + base + components). Load `https://cdn.jsdelivr.net/gh/idcesares/The-Membrane@3.3.0/components/membrane.js` when you use Tabs, Menu, Combobox or Toast (they need it for keyboard behavior or rendering), Tooltip Escape-dismiss, or dialog invoker fallbacks.
 - Don't add a Google Fonts (or any other font) link: `membrane.css` already declares self-hosted Fraunces, Instrument Sans and JetBrains Mono.
 - [Choose the form](docs/composition/generative.md#choose-the-form) for what the reader wants to do. When the format is open, a sentence may suffice. Keep a control if removing it costs the reader a useful choice or discovery.
 - Try component and layout defaults (`.mp-button`, `.mp-field`, `.mp-container`, `.mp-stack`, `.mp-cluster`, `.mp-grid`) with real content before writing CSS.
@@ -17,6 +17,7 @@ Rules for generating UI with this system:
 - Across websites, illustrations, series, film and print, use [Living Membrane](docs/composition/living.md). Decide what stays recognizable, what can change, what causes it, who sets the pace and where the piece rests. Preserve creative freedom, including stillness. For requested animation deliver playable motion, a still and an accessible account of the idea. Keep interactive outcomes available with reduced motion.
 - For photography, social posts, Stories, carousels, profile covers and print, use [art direction](docs/composition/art-direction.md). Infer the brief from the request. Preserve source material, facts and identity. Choose the composition for the intended experience, adapt each surface and inspect the exported file. The [studies](examples/art-direction.html) are examples, never a menu of required layouts.
 - For [generated HTML](docs/composition/generative.md), state the idea in `<meta name="membrane-idea" content="…">`, load only Membrane, transmit nothing, color SVG with tokens, then run `npm run check:generated -- <file>`. If content arrives in stages, show what’s useful early and preserve choices and focus as the rest arrives.
+- Components have [roots](docs/composition/generative.md#let-a-component-grow), [seven in all](docs/composition/roots.md). When the action itself carries the idea of a piece, ask three *what ifs* that come from its material, place and person, build the one that surprises you and still answers the request, and show it working. For a familiar task, use the component as it is.
 - For complete tasks, use [experience patterns](docs/patterns/README.md): forms, states/recovery, component choices, adaptive layout, data explanations and optional AI interactions. [Accessibility evidence](docs/accessibility/README.md) distinguishes automated coverage from unperformed manual checks.
 - For original artwork, use the [visual language](docs/visual-language/README.md) and [SVG catalog](brand/visuals/catalog.json): organic gesture with precise structure. Choose icons, illustration, diagrams and decorative fields by their job; select artwork for its actual surface and retain meaningful text equivalents.
 - For [liveness through interaction](docs/composition/generative.md#liveness-through-interaction), ask what one gesture can reveal. Let a detail of the artwork or artifact respond, then settle. Preserve the result with reduced motion. The Portfolio examples show four ways a drawing can answer.
@@ -24,7 +25,7 @@ Rules for generating UI with this system:
 - States come from semantic HTML/ARIA (`disabled`, `aria-invalid="true"`, `aria-current="page"`, `aria-selected`, `aria-busy`), never from extra classes.
 - In custom CSS use semantic tokens only (`--color-text-primary`, `--color-bg-secondary`, `--color-action-primary`, `--space-6`, `--text-h2`). Never hex values, never Tier 1 primitives like `--color-terracotta`.
 - Registers: `data-tone="human"` (warm), `"digital"` (precise), neutral by default, and `"passage"` (tag, card, text, quote) for the one place where a reading changes, such as a detail a map leaves out or a line beside its translation. Passage adds no hue; it is not a status or a general accent.
-- At most one primary (terracotta) button per view. Cream not white, charcoal not black.
+- At most one primary (terracotta) button per view, and none when the choice is the reader’s own judgment. Cream not white, charcoal not black.
 - Charts use `--color-chart-1`…`-6` in order (never cycled); status meaning uses status tokens with a label.
 - Custom motion uses the composites: `--transition-enter` on the open state, `--transition-exit` on the closed one, `--transition-state` for toggles. Animate opacity, transforms, colors and box-shadow (never layout properties), put hover effects inside `@media (hover: hover)`, and remove movement under `prefers-reduced-motion`.
 - Writing Tailwind? Import `tokens/membrane-tailwind.css` and use only `mp-` utilities (`bg-mp-surface`, `text-mp-fg`, `bg-mp-primary`); off-brand classes like `bg-blue-500` don't exist.
@@ -52,13 +53,14 @@ Rules for generating UI with this system:
 - [Field](components/field/README.md): Wraps one form control with its label, hint and error message; Fieldset groups related controls under a legend.
 - [Input](components/input/README.md): One class for text inputs, textareas and selects, with a ≥3:1 control boundary, visible focus ring, and invalid/disabled/read-only states.
 - [Combobox](components/combobox/README.md): A text input that suggests options as you type — accent-insensitive filtering, arrow-key navigation and a result count for screen readers, via membrane.js.
-- [Choice](components/choice/README.md): Checkbox and radio controls drawn in the brand style, inside a clickable .mp-choice label row with optional description.
+- [Choice](components/choice/README.md): Checkbox and radio controls drawn in the brand style, inside a clickable .mp-choice label row with optional description. Short radios can share one row as pills.
 - [Switch](components/switch/README.md): An on/off toggle for settings that take effect immediately — a native checkbox with role="switch".
 - [Card](components/card/README.md): A contained unit — overline, serif title, body, footer, optional media — with standard, featured and flat variants and an accessible whole-card link.
 - [Tag](components/tag/README.md): A pill that names a topic or category by register — human (terracotta), digital (teal), passage (a terracotta-to-teal boundary) or neutral. Can be a link, a toggle, or removable.
 - [Badge](components/badge/README.md): A compact, uppercase, non-interactive label for status and metadata — info, success, warning, error, or a register tone.
 - [Avatar](components/avatar/README.md): A person as a warm-filtered photo or Fraunces initials; digital tone uses monospace for bots and systems. Groups overlap.
 - [Quote](components/quote/README.md): Blockquote with attribution in Fraunces italic; the pull variant renders the brand's signature phrases large and centered.
+- [Figure](components/figure/README.md): A drawing with its caption, and room for one question that changes the drawing and the sentence under it. Works without JavaScript.
 - [Code](components/code/README.md): Inline code, keyboard keys, and always-dark code blocks with gate-checked syntax colors that also style Prism and highlight.js output.
 - [Divider](components/divider/README.md): A fading hairline between sections — or a full-width solid rule inside panels. Prefer whitespace first.
 - [Table](components/table/README.md): Data tables with a quiet uppercase header, tabular numerals, end-aligned numbers, compact/striped/interactive variants and a scrolling frame.
@@ -77,7 +79,7 @@ Rules for generating UI with this system:
 - [Tabs](components/tabs/README.md): WAI-ARIA tabs — underline or pill (segmented) style; aria-selected drives the visuals, membrane.js adds click and arrow-key behavior.
 - [Accordion](components/accordion/README.md): Expandable sections on native <details>/<summary> — no script, keyboard-ready, exclusive with a shared name, animated where supported.
 - [Pagination](components/pagination/README.md): Numbered page links with previous/next; aria-current marks the current page (teal pill), and narrow containers collapse to previous · current · next.
-- [Steps](components/steps/README.md): Progress through an ordered sequence — course modules, onboarding, a multi-page form — vertical or horizontal, with complete, current and upcoming steps.
+- [Steps](components/steps/README.md): Progress through an ordered sequence — a route, onboarding, a multi-page form — vertical or horizontal, with complete, current and upcoming steps.
 - [Menu](components/menu/README.md): A list of actions in a native popover — opened by a popovertarget button, light-dismissed by the browser, arrow-key navigable with membrane.js.
 
 ## Optional
@@ -91,6 +93,12 @@ Rules for generating UI with this system:
 - [Resource explorer](examples/resource-explorer.html): English/pt-BR search, filtering, adaptive list/detail, cancellation and recoverable local sample states
 - [Form journey](examples/form-journey.html): English/pt-BR validation, review/edit, simulated failure/retry and local confirmation; nothing transmitted
 - [Visual language specimen](examples/visual-language.html): original motifs, website opening, presentation cover, teaching card and editable light/dark SVGs
+- [Respond, a root taken far](examples/root-respond.html): one request, seven *what ifs* that combine into 128 answers and the tree they grow; drag, press or keyboard; illustrative street and class
+- [Go, a root taken far](examples/root-go.html): places on a small map as links, a way back and seven *what ifs* that combine into 128 paths; press or keyboard; illustrative town
+- [Read, a root taken far](examples/root-read.html): one paragraph that stays whole and seven *what ifs* that combine into 128 readings; each word is a button; illustrative text and readers
+- [Follow, a root taken far](examples/root-follow.html): a photograph coming up in a tray, stop and continue at any point and seven *what ifs* that combine into 128 waits; press or keyboard; illustrative photograph and company
+- [Open, a root taken far](examples/root-open.html): a door pulled open by hand, by keyboard or with one button, whoever is behind it and seven *what ifs* that combine into 128 doors; illustrative house
+- [Gather, a root taken far](examples/root-gather.html): a guard and the rain brought together by hand, by keyboard or with one button until they become an umbrella, and seven *what ifs* that combine into 128 distances; illustrative scene
 - [Tailwind v4 theme](tokens/membrane-tailwind.css): mp- utilities mapped onto the semantic tokens
 - [Resolved tokens (JSON)](tokens/tokens.resolved.json): every token's light and dark value as plain hex, for charting libraries and native apps
 - [Live showcase](https://membrane-palette.dcesares.dev/): writing, compositions, installation, the component gallery and token search
