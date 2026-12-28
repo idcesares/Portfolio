@@ -100,6 +100,8 @@ const landed = [176, 212, 252, 292, 318].map((x) => ({ x, y: Math.round(canopy(x
 </style>
 
 <script>
+	import { cssTime } from '../utils/css-time';
+
 	// Finite gestures over a drawing that is already complete. Nothing loops and
 	// nothing runs while the figure is still.
 	const root = document.querySelector<HTMLElement>('#o-mesmo-arco');
@@ -108,7 +110,8 @@ const landed = [176, 212, 252, 292, 318].map((x) => ({ x, y: Math.round(canopy(x
 	if (root && svg) {
 		const calm = matchMedia('(prefers-reduced-motion: reduce)');
 		const token = (name: string) => getComputedStyle(root).getPropertyValue(name).trim();
-		const ms = (name: string) => parseFloat(token(name)) || 0;
+		// The production CSS serves "600ms" as ".6s", so read the unit too.
+		const ms = (name: string) => cssTime(token(name));
 		const all = (selector: string) => [...svg.querySelectorAll<SVGElement>(selector)];
 		const reading = (view: string) => root.querySelector<HTMLElement>(`.arc-demo__reading[data-view="${view}"]`);
 

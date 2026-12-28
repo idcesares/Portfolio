@@ -50,6 +50,20 @@ test('the arc moves on each choice and settles complete, with rain stopping on i
   expect(under).toBe(0);
 });
 
+test('the arc times its gestures from the tokens, also as the minified build writes them', async ({ page }) => {
+  await page.goto(POST);
+  const arc = page.locator('#o-mesmo-arco');
+  await arc.scrollIntoViewIfNeeded();
+  // The production CSS rewrites 600ms as .6s and 400ms as .4s. The gestures must last as long either way.
+  for (const [slower, slow] of [['600ms', '400ms'], ['.6s', '.4s']]) {
+    await arc.evaluate((el, [a, b]) => { el.style.setProperty('--duration-slower', a); el.style.setProperty('--duration-slow', b); }, [slower, slow]);
+    await arc.getByText('Só o arco', { exact: true }).click();
+    await arc.getByText('Ondas', { exact: true }).click();
+    const longest = await arc.evaluate((el) => Math.max(0, ...el.getAnimations({ subtree: true }).map((a) => Number(a.effect?.getTiming().duration) || 0)));
+    expect(longest, `with --duration-slower: ${slower}`).toBe(1200);
+  }
+});
+
 test('one idea switches between image, text and interface', async ({ page }) => {
   await page.goto(POST);
   const demo = page.locator('#mesma-ideia');
