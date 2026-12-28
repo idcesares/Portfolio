@@ -34,7 +34,7 @@ test('the angle experiment and credentials work with the keyboard without script
   }
 
   // The machine view is a native disclosure that shows the same Person node as the head.
-  const machine = record.getByText('Ler a ficha como os buscadores leem');
+  const machine = record.locator('summary', { hasText: 'Ler a ficha como os buscadores leem' });
   const code = record.locator('pre code');
   await expect(code).toBeHidden();
   await machine.press('Enter');
@@ -99,15 +99,21 @@ test('the gallery opens with the photographs in the same order as the essay', as
   }
 });
 
-test('the speaker bios are the approved ones and copy as plain text', async ({ page, context, browserName }) => {
-  test.skip(browserName !== 'chromium', 'clipboard permissions are Chromium-only here');
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  await page.goto('/about/');
-  const bio = page.getByRole('region', { name: 'Para me apresentar' });
-  const portuguese = bio.locator('figure[lang="pt-BR"]');
-  await expect(portuguese.locator('pre code')).toContainText('pesquisador, educador e desenvolvedor');
-  await portuguese.getByRole('button', { name: 'Copiar bio, Português' }).click();
-  // The click returns before the clipboard is written.
-  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toContain("Isaac D'Césares é pesquisador");
-  await expect(bio.getByRole('link', { name: 'Baixar retrato' })).toHaveAttribute('download', 'isaac-dcesares.webp');
+test.describe('with scripts', () => {
+  // The rest of this file runs without them, and copying needs one.
+  test.use({ javaScriptEnabled: true });
+
+  test('the speaker bios are the approved ones and copy as plain text', async ({ page, context, browserName }) => {
+    test.skip(browserName !== 'chromium', 'clipboard permissions are Chromium-only here');
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.addInitScript(() => localStorage.setItem('cookie-consent', 'denied'));
+    await page.goto('/about/');
+    const bio = page.getByRole('region', { name: 'Para me apresentar' });
+    const portuguese = bio.locator('figure[lang="pt-BR"]');
+    await expect(portuguese.locator('pre code')).toContainText('pesquisador, educador e desenvolvedor');
+    await portuguese.getByRole('button', { name: 'Copiar bio, Português' }).click();
+    // The click returns before the clipboard is written.
+    await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toContain("Isaac D'Césares é pesquisador");
+    await expect(bio.getByRole('link', { name: 'Baixar retrato' })).toHaveAttribute('download', 'isaac-dcesares.webp');
+  });
 });
