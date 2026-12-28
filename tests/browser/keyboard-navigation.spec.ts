@@ -5,7 +5,7 @@ test('on phones every navbar link stays reachable and the current page is marked
   await page.goto('/blog/');
   const nav = page.getByRole('navigation', { name: 'Navegação principal' });
   const links = nav.getByRole('link');
-  await expect(links).toHaveCount(6);
+  await expect(links).toHaveCount(7);
   // The Membrane navbar scrolls its link row instead of hiding it behind a menu.
   for (const link of await links.all()) {
     await link.focus();

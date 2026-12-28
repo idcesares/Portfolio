@@ -18,7 +18,8 @@ test('the angle experiment and credentials work with the keyboard without script
 
   // The record and the trajectory are plain text: no script, no disclosure to open.
   const record = page.getByRole('region', { name: 'Em poucas linhas' });
-  await expect(record.getByText('Mestrando em Ciência da Computação no PPGI/UFRJ', { exact: false })).toBeVisible();
+  // The machine-readable record below repeats this sentence, so read the panel itself.
+  await expect(record.getByRole('definition').filter({ hasText: 'Mestrando em Ciência da Computação no PPGI/UFRJ' })).toBeVisible();
   const trajectory = page.getByRole('region', { name: 'Trajetória' });
   await expect(trajectory.getByText('Especialização em Inovação em Engenharia de Software')).toBeVisible();
 
@@ -106,6 +107,7 @@ test('the speaker bios are the approved ones and copy as plain text', async ({ p
   const portuguese = bio.locator('figure[lang="pt-BR"]');
   await expect(portuguese.locator('pre code')).toContainText('pesquisador, educador e desenvolvedor');
   await portuguese.getByRole('button', { name: 'Copiar bio, Português' }).click();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("Isaac D'Césares é pesquisador");
+  // The click returns before the clipboard is written.
+  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toContain("Isaac D'Césares é pesquisador");
   await expect(bio.getByRole('link', { name: 'Baixar retrato' })).toHaveAttribute('download', 'isaac-dcesares.webp');
 });
