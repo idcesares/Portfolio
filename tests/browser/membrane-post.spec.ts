@@ -22,12 +22,13 @@ test('the arc changes its reading with the keyboard', async ({ page }) => {
   await page.keyboard.press('ArrowRight');
   await expect(arc.getByRole('radio', { name: 'Ondas' })).toBeChecked();
   expect(await arcReading(page)).toContain('sol se pondo');
-  await expect(arc.locator('.arc-demo__waves')).toHaveCSS('opacity', '1');
+  await expect(arc.locator('svg [data-view="2"]')).toHaveCSS('visibility', 'visible');
+  await expect(arc.locator('svg [data-view="3"]')).toHaveCSS('visibility', 'hidden');
 
   await page.keyboard.press('ArrowRight');
   expect(await arcReading(page)).toContain('guarda-chuva');
-  await expect(arc.locator('.arc-demo__rain')).toHaveCSS('opacity', '1');
-  await expect(arc.locator('.arc-demo__waves')).toHaveCSS('opacity', '0');
+  await expect(arc.locator('svg [data-view="3"]')).toHaveCSS('visibility', 'visible');
+  await expect(arc.locator('svg [data-view="2"]')).toHaveCSS('visibility', 'hidden');
 });
 
 test('one idea switches between image, text and interface', async ({ page }) => {
@@ -84,7 +85,8 @@ test.describe('without JavaScript', () => {
 test('with reduced motion the drawings change without transitions and videos do not start', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(POST);
-  await expect(page.locator('#o-mesmo-arco .arc-demo__waves')).toHaveCSS('transition-duration', '0s');
+  await page.locator('#o-mesmo-arco').getByText('Ondas', { exact: true }).click();
+  await expect(page.locator('#o-mesmo-arco svg [data-view="2"]')).toHaveCSS('animation-name', 'none');
   await expect(page.locator('#mesma-ideia .forms-demo__kept')).toHaveCSS('transition-duration', '0s');
   const video = page.locator('#processo video');
   await video.scrollIntoViewIfNeeded();

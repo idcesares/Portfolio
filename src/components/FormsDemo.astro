@@ -6,10 +6,10 @@
  */
 ---
 
-<figure class="forms-demo" id="mesma-ideia" aria-labelledby="forms-demo-caption">
+<figure class="mp-figure forms-demo" id="mesma-ideia" aria-labelledby="forms-demo-caption">
 	<fieldset class="mp-fieldset">
 		<legend class="mp-fieldset__legend">Ver a mesma ideia como</legend>
-		<div class="mp-cluster" data-gap="5">
+		<div class="mp-choice-group">
 			<label class="mp-choice"><input class="mp-radio" type="radio" name="forms-view" id="forms-view-image" checked /> Imagem</label>
 			<label class="mp-choice"><input class="mp-radio" type="radio" name="forms-view" id="forms-view-text" /> Texto</label>
 			<label class="mp-choice"><input class="mp-radio" type="radio" name="forms-view" id="forms-view-interface" /> Interface</label>
@@ -49,17 +49,14 @@
 		</div>
 	</div>
 
-	<figcaption id="forms-demo-caption">Uma ideia, três formas, as mesmas cores e fontes. Peça ilustrativa, feita a partir do passeio do showcase.</figcaption>
+	<figcaption class="mp-figure__caption" id="forms-demo-caption">Uma ideia, três formas, as mesmas cores e fontes. Peça ilustrativa, feita a partir do passeio do showcase.</figcaption>
 </figure>
 
 <style>
+	/* The frame, the pills and the caption come from the Membrane Figure. The
+	   panels below are this demo's own, since one of them holds a checkbox. */
 	.forms-demo {
-		display: grid;
-		gap: var(--space-4);
 		margin-block: var(--space-8);
-		padding: var(--space-5);
-		border: var(--border-width-thin) solid var(--color-border-default);
-		border-radius: var(--radius-lg);
 	}
 
 	/* All three panels share one grid cell, so the figure keeps the height of
@@ -163,11 +160,6 @@
 
 	.forms-demo:has(#forms-keep-puddle:checked) .forms-demo__status--on {
 		visibility: visible;
-	}
-
-	.forms-demo figcaption {
-		color: var(--color-text-secondary);
-		font-size: var(--text-small);
 	}
 
 	@media (prefers-reduced-motion: reduce) {
