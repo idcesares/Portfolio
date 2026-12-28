@@ -76,7 +76,8 @@ test('the five strokes pivot together and can reverse mid-turn', async ({ page }
   expect(frame.opening).toBeGreaterThan(1);
   for (const length of frame.lengths) expect(length).toBeCloseTo(frame.stride);
   for (const gap of frame.gaps) expect(gap).toBeCloseTo(0);
-  await example.getByRole('radio', { name: '72°' }).check();
+  await example.locator('label', { hasText: '72°' }).click();
+  await expect(example.getByRole('radio', { name: '72°' })).toBeChecked();
   await expect.poll(() => drawing.evaluate(svg => svg.getAnimations({ subtree: true }).length)).toBe(0);
   await expect(example.getByRole('status')).toHaveText('Pentágono', { useInnerText: true });
 });

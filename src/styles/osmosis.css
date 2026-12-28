@@ -5,7 +5,5 @@
 .osmosis-halo { fill: none; stroke: var(--color-text-primary); }
 .osmosis-hang { fill: none; stroke-width: 1.4; }
 .osmosis-drop { stroke: var(--color-text-primary); stroke-opacity: 0.35; stroke-width: 0.8; }
-.osmosis-letter { fill: var(--color-text-primary); font-family: var(--font-serif); text-anchor: middle; }
-.osmosis-knot { fill: var(--color-bg-primary); }
 .osmosis-ring-out { fill: none; stroke: var(--color-text-primary); stroke-width: 5; }
 .osmosis-ring { fill: none; stroke: var(--color-bg-primary); stroke-width: 2.4; }

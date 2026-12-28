@@ -127,6 +127,8 @@ O site é uma execução do **[The Membrane](https://github.com/idcesares/The-Me
 O mesmo comando atualiza as ilustrações usadas na abertura e nos projetos em `public/assets/membrane-visuals/`, com arquivos claros e escuros da mesma revisão.
 O registro `data-tone="passage"` sinaliza uma mudança que o leitor pode acompanhar. Na página inicial, a escolha de material altera uma atividade de leitura e segue para o simulador pelo parâmetro `recurso`. Sem JavaScript, as três propostas ficam disponíveis para comparação. Ver [princípios de composição da versão 3](https://github.com/idcesares/The-Membrane/blob/v3.3.0/docs/composition/creative-latitude.md).
 
+Na home, os projetos em destaque usam a Figure da Membrane (`src/components/ProjectQuestions.astro`): cada pergunta tem um desenho. Em Sobre, `src/components/PhotoOsmosis.astro` desenha, no build, as cores que duas fotografias têm em comum. Ele usa a Osmosis, o motor generativo da Membrane, copiada em `src/utils/osmosis.mjs` porque ainda não faz parte da distribuição 3.3.0. Quando uma versão trouxer o arquivo, inclua-o em `scripts/sync-membrane.mjs` e apague a cópia.
+
 O portfólio mantém a versão aprovada de `design-system/PROFILE.md` para as informações biográficas e o SEO.
 
 Documentação:

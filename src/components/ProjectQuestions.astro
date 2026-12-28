@@ -32,7 +32,7 @@ const projects = drawn.map((id) => {
 	</fieldset>
 
 	<div class="mp-figure__art">
-		<svg viewBox="0 0 320 300" aria-hidden="true">
+		<svg viewBox="0 0 320 300" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 			<path class="sheet" d="M52 14H238L268 44V286H52Z" />
 			<path class="fold" d="M238 14V44H268" />
 
@@ -93,12 +93,6 @@ const projects = drawn.map((id) => {
 		align-items: center;
 		min-height: var(--size-touch-target);
 		font-size: var(--text-body);
-	}
-
-	svg path, svg rect, svg circle {
-		fill: none;
-		stroke-linecap: round;
-		stroke-linejoin: round;
 	}
 
 	.sheet { fill: var(--color-bg-elevated); stroke: var(--color-border-emphasis); stroke-width: 2; }

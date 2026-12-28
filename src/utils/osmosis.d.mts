@@ -2,16 +2,13 @@
 export interface Point {
 	x: number;
 	y: number;
-	/** OKLab color, or [1 - ink, 0, 0] for a letter. */
+	/** OKLab color. */
 	c: [number, number, number];
 	css?: string;
-	ch?: string;
 	weight?: number;
-	/** Where a letter falls along the passage, from 0 to 1. */
-	v?: number;
 }
 export interface Material {
-	kind: 'photo' | 'word';
+	kind: 'photo';
 	cells: Point[];
 	picks: Point[];
 	w: number;
@@ -31,8 +28,6 @@ export interface DrawState {
 }
 
 export function readPhoto(px: ArrayLike<number>, w: number, h: number, many?: number): Material;
-export function readWord(text: string): Material;
 export function partner(p: Point, other: Material, used: Point[]): Point | null;
 export function cross(a: Material, b: Material): Crossing;
-export function seat(x: Crossing, W: number): Crossing;
 export function draw(id: string, a: Material, b: Material, x: Crossing, L: Layout, state: DrawState, brought?: Brought[]): { under: string; over: string };

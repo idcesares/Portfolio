@@ -28,7 +28,9 @@ test('the classroom example carries the chosen resource into the lesson prompt',
   await expect(activity).toContainText('duas notícias');
   await page.getByRole('radio', { name: 'Papel' }).press('ArrowRight');
   await expect(activity).toContainText('fonte original');
-  await page.getByRole('radio', { name: 'Projetor' }).check();
+  // The pill's label is what a pointer reaches; the native radio sits behind it.
+  await page.locator('.theme-feature label', { hasText: 'Projetor' }).click();
+  await expect(page.getByRole('radio', { name: 'Projetor' })).toBeChecked();
   await expect(activity).toContainText('manchete');
   await page.getByRole('link', { name: 'Montar o pedido à IA' }).click();
   await expect(page).toHaveURL(/\/temas\/ia-na-educacao\/\?recurso=projetor#simulador$/);
