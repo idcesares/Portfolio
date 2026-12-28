@@ -1,0 +1,325 @@
+---
+/**
+ * FormsDemo - one idea (the puddle by the first bend of a walk) as an image,
+ * a sentence and a working control, all drawn from the same Membrane tokens.
+ *
+ * What the three forms share crosses from one to the next. The walk is the
+ * thread: the hand-drawn line, the bar beside the sentence, the route on the
+ * map. The puddle is what crosses: the dashed outline in the drawing, the
+ * marked word in the sentence, and on the map a puddle that finds no place on
+ * the route, so it waits beside it until the reader keeps it.
+ *
+ * Radios, a checkbox and :has() already show every form complete, without
+ * JavaScript and by keyboard. The script only adds finite gestures on each
+ * change: the form that leaves fades, the puddle travels from where it was to
+ * where it lands (a carrier outline crosses between the two, so it never
+ * passes over the sentence), and the thread draws itself again. Durations come from the
+ * Membrane tokens, so reduced motion shows the result at once.
+ */
+const puddle = 'M272 116c45-21 90-6 101 22 9 26-42 39-71 34-39-6-74-36-30-56Zm15 22c13-8 26-10 44-7';
+---
+
+<figure class="mp-figure forms-demo" id="mesma-ideia" aria-labelledby="forms-demo-caption">
+	<fieldset class="mp-fieldset">
+		<legend class="mp-fieldset__legend">Ver a mesma ideia como</legend>
+		<div class="mp-choice-group">
+			<label class="mp-choice"><input class="mp-radio" type="radio" name="forms-view" id="forms-view-image" value="image" checked /> Imagem</label>
+			<label class="mp-choice"><input class="mp-radio" type="radio" name="forms-view" id="forms-view-text" value="text" /> Texto</label>
+			<label class="mp-choice"><input class="mp-radio" type="radio" name="forms-view" id="forms-view-interface" value="interface" /> Interface</label>
+		</div>
+	</fieldset>
+
+	<div class="forms-demo__stage">
+		<svg class="forms-demo__carrier" viewBox="252 106 128 72" aria-hidden="true"><path d={puddle} /></svg>
+		<div class="forms-demo__panel" data-form="image">
+			<svg class="forms-demo__drawing" viewBox="0 0 880 410" role="img" aria-labelledby="forms-demo-image-title">
+				<title id="forms-demo-image-title">Desenho de uma caminhada: uma linha à mão livre entre dois pontos, com uma poça marcada perto da primeira curva.</title>
+				<path class="forms-demo__wash" d="M14 249C82 128 212 211 322 111S549 19 693 78c116 48 187 156 150 239-41 90-148 23-272 24S442 419 288 394 0 349 14 249Z" />
+				<path class="forms-demo__thread forms-demo__gesture" pathLength="1" d="M77 303c74-27 138-115 219-111 63 3 117 81 173 38 47-36 62-94 126-113 52-15 107 18 201 0" />
+				<path class="forms-demo__puddle" d={puddle} />
+				<circle class="forms-demo__anchor" cx="77" cy="303" r="12" />
+				<circle class="forms-demo__anchor" cx="796" cy="117" r="12" />
+			</svg>
+		</div>
+
+		<div class="forms-demo__panel" data-form="text">
+			<div class="forms-demo__quote">
+				<span class="forms-demo__thread forms-demo__bar" aria-hidden="true"></span>
+				<p class="forms-demo__sentence">Na primeira curva do caminho tem uma <span class="forms-demo__puddle forms-demo__word">poça</span>. O mapa pode deixá-la de fora. O desenho guarda.</p>
+			</div>
+		</div>
+
+		<div class="forms-demo__panel" data-form="interface">
+			<label class="mp-choice"><input class="mp-checkbox" type="checkbox" id="forms-keep-puddle" /> Manter a poça no mapa</label>
+			<svg class="forms-demo__map" viewBox="0 0 880 410" role="img" aria-labelledby="forms-demo-map-title">
+				<title id="forms-demo-map-title">Mapa da mesma caminhada em linhas retas sobre uma grade, entre os mesmos dois pontos, com a poça ao lado.</title>
+				<path class="forms-demo__grid" d="M29 57h822M29 117h822M29 179h822M29 241h822M29 303h822M29 365h822M77 24v362m144-362v362M365 24v362m144-362v362M653 24v362M796 24v362" />
+				<path class="forms-demo__thread forms-demo__route" pathLength="1" d="M77 303h144v-62h288V117h287" />
+				<g class="forms-demo__puddle forms-demo__landing">
+					<g class="forms-demo__kept"><path d={puddle} /></g>
+				</g>
+				<circle class="forms-demo__anchor" cx="77" cy="303" r="12" />
+				<circle class="forms-demo__anchor" cx="796" cy="117" r="12" />
+			</svg>
+			<p class="forms-demo__status" aria-live="polite">
+				<span class="forms-demo__status--off">O mapa deixa a poça de fora.</span>
+				<span class="forms-demo__status--on">O mapa guarda a poça perto da primeira curva.</span>
+			</p>
+		</div>
+	</div>
+
+	<figcaption class="mp-figure__caption" id="forms-demo-caption">Uma ideia, três formas, as mesmas cores e fontes. Peça ilustrativa, feita a partir do passeio do showcase.</figcaption>
+</figure>
+
+<style>
+	/* The frame, the pills and the caption come from the Membrane Figure. The
+	   panels below are this demo's own, since one of them holds a checkbox. */
+	.forms-demo {
+		margin-block: var(--space-8);
+	}
+
+	/* All three panels share one grid cell, so the figure keeps the height of
+	   the tallest one and the text below never moves when the view changes. */
+	.forms-demo__stage {
+		display: grid;
+		position: relative;
+	}
+
+	/* The outline that crosses between forms. It only shows while it moves. */
+	.forms-demo__carrier {
+		position: absolute;
+		inset: 0 auto auto 0;
+		z-index: 1;
+		visibility: hidden;
+		pointer-events: none;
+		overflow: visible;
+	}
+
+	.forms-demo__carrier path {
+		fill: none;
+		stroke: var(--color-human-text);
+		stroke-width: var(--border-width-thick);
+		stroke-dasharray: 8 6;
+		vector-effect: non-scaling-stroke;
+	}
+
+	.forms-demo__panel {
+		grid-area: 1 / 1;
+		display: grid;
+		gap: var(--space-3);
+		align-content: center;
+		visibility: hidden;
+	}
+
+	.forms-demo:has(#forms-view-image:checked) [data-form='image'],
+	.forms-demo:has(#forms-view-text:checked) [data-form='text'],
+	.forms-demo:has(#forms-view-interface:checked) [data-form='interface'] {
+		visibility: visible;
+	}
+
+	.forms-demo svg {
+		display: block;
+		inline-size: 100%;
+		block-size: auto;
+	}
+
+	.forms-demo__wash {
+		fill: var(--color-human-bg);
+	}
+
+	.forms-demo__gesture {
+		fill: none;
+		stroke: var(--color-human-text);
+		stroke-width: 6;
+		stroke-linecap: round;
+	}
+
+	/* The puddle looks the same in every form: a dashed line in the warm colour. */
+	svg .forms-demo__puddle,
+	.forms-demo__kept path {
+		fill: none;
+		stroke: var(--color-human-text);
+		stroke-width: 3;
+		stroke-dasharray: 8 6;
+	}
+
+	.forms-demo__anchor {
+		fill: var(--color-bg-primary);
+		stroke: var(--color-text-primary);
+		stroke-width: 4;
+	}
+
+	.forms-demo__grid {
+		fill: none;
+		stroke: var(--color-border-default);
+		stroke-width: 2;
+	}
+
+	.forms-demo__route {
+		fill: none;
+		stroke: var(--color-digital-text);
+		stroke-width: 6;
+		stroke-linejoin: round;
+	}
+
+	.forms-demo :is(.forms-demo__landing, .forms-demo__kept) {
+		transform-box: fill-box;
+		transform-origin: center;
+	}
+
+	/* On the map the puddle has no place on the route, so it waits beside it, in
+	   the empty corner. Kept, it moves to the first bend. */
+	.forms-demo__kept {
+		transform: translate(-190px, -60px);
+		transition: transform var(--duration-slower) var(--ease-in-out);
+	}
+
+	.forms-demo__kept path {
+		fill: var(--color-bg-primary);
+	}
+
+	.forms-demo:has(#forms-keep-puddle:checked) .forms-demo__kept {
+		transform: translate(-20px, 131px) scale(0.8);
+	}
+
+	.forms-demo__quote {
+		display: grid;
+		grid-template-columns: var(--border-width-thick) 1fr;
+		gap: var(--space-4);
+	}
+
+	.forms-demo__bar {
+		background: var(--color-human-text);
+		transform-origin: top;
+	}
+
+	.forms-demo__sentence {
+		margin: 0;
+		font-family: var(--font-serif);
+		font-size: var(--text-h3);
+		line-height: var(--leading-subheading);
+	}
+
+	/* From a phone up, the sentence takes the room the map leaves around it. On
+	   the narrowest screens it stays smaller, so the frame does not grow. */
+	@media (width >= 24rem) {
+		.forms-demo__sentence {
+			font-size: var(--text-h2);
+		}
+	}
+
+	.forms-demo__word {
+		display: inline-block;
+		color: var(--color-human-text);
+		text-decoration: underline dashed var(--color-human-text);
+		text-decoration-thickness: var(--border-width-thick);
+		text-underline-offset: 0.2em;
+	}
+
+	/* Both readings share one cell too, so ticking the box never moves the page. */
+	.forms-demo__status {
+		display: grid;
+		margin: 0;
+	}
+
+	.forms-demo__status > span {
+		grid-area: 1 / 1;
+	}
+
+	.forms-demo__status--on,
+	.forms-demo:has(#forms-keep-puddle:checked) .forms-demo__status--off {
+		visibility: hidden;
+	}
+
+	/* inherit, not visible, so the reading still hides with its panel. */
+	.forms-demo:has(#forms-keep-puddle:checked) .forms-demo__status--on {
+		visibility: inherit;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.forms-demo__kept {
+			transition: none;
+		}
+	}
+</style>
+
+<script>
+	import { cssTime } from '../utils/css-time';
+
+	// Finite gestures over forms that are already complete. Nothing loops and
+	// nothing runs while the figure is still.
+	const root = document.querySelector<HTMLElement>('#mesma-ideia');
+
+	if (root) {
+		const calm = matchMedia('(prefers-reduced-motion: reduce)');
+		const token = (name: string) => getComputedStyle(root).getPropertyValue(name).trim();
+		// The production CSS serves "600ms" as ".6s", so read the unit too.
+		const ms = (name: string) => cssTime(token(name));
+		const panel = (form: string) => root.querySelector<HTMLElement>(`[data-form="${form}"]`)!;
+		const part = (form: string, name: string) => panel(form).querySelector<Element>(`.forms-demo__${name}`)!;
+
+		const stop = () => {
+			for (const animation of root.getAnimations({ subtree: true })) animation.cancel();
+		};
+
+		const stage = root.querySelector<HTMLElement>('.forms-demo__stage')!;
+		const carrier = root.querySelector<SVGElement>('.forms-demo__carrier')!;
+
+		// The puddle leaves where it was in the last form and lands where it sits in
+		// this one. Its outline crosses between the two, then the puddle of the new
+		// form takes its place.
+		const travel = (from: Element, to: Element, duration: number) => {
+			const origin = stage.getBoundingClientRect();
+			const box = (element: Element) => {
+				const r = element.getBoundingClientRect();
+				return { left: `${r.x - origin.x}px`, top: `${r.y - origin.y}px`, width: `${r.width}px`, height: `${r.height}px` };
+			};
+			const a = box(from);
+			const b = box(to);
+			const easing = token('--ease-in-out');
+			carrier.animate(
+				[{ ...a, visibility: 'visible', opacity: 1 }, { ...b, visibility: 'visible', opacity: 1, offset: 0.85 }, { ...b, visibility: 'visible', opacity: 0 }],
+				{ duration, easing },
+			);
+			from.animate([{ opacity: 0 }, { opacity: 0 }], { duration: duration * 0.85 });
+			to.animate([{ opacity: 0 }, { opacity: 0, offset: 0.8 }, { opacity: 1 }], { duration, easing });
+		};
+
+		// The thread draws itself again in the new form.
+		const draw = (thread: Element, duration: number, delay: number) => {
+			const frames: Keyframe[] = thread instanceof SVGElement
+				? [{ strokeDasharray: '1 1', strokeDashoffset: 1 }, { strokeDasharray: '1 1', strokeDashoffset: 0 }]
+				: [{ transform: 'scaleY(0)' }, { transform: 'none' }];
+			thread.animate(frames, { duration, delay, easing: token('--ease-in-out'), fill: 'backwards' });
+		};
+
+		let shown = root.querySelector<HTMLInputElement>('input[name="forms-view"]:checked')?.value ?? 'image';
+
+		for (const radio of root.querySelectorAll<HTMLInputElement>('input[name="forms-view"]')) {
+			radio.addEventListener('change', () => {
+				if (!radio.checked) return;
+				const from = shown;
+				const to = radio.value;
+				shown = to;
+				stop();
+				const slow = ms('--duration-slower');
+				const quick = ms('--duration-slow');
+				if (calm.matches || !slow || from === to) return;
+
+				// The form that leaves fades out instead of vanishing.
+				panel(from).animate(
+					[{ visibility: 'visible', opacity: 1 }, { visibility: 'visible', opacity: 0 }],
+					{ duration: quick, easing: token('--ease-out') },
+				);
+				panel(to).animate([{ opacity: 0 }, { opacity: 1 }], { duration: quick, easing: token('--ease-out') });
+				travel(part(from, 'puddle'), part(to, 'puddle'), slow * 2);
+				draw(part(to, 'thread'), slow * 2, quick / 2);
+			});
+		}
+
+		// Leaving the screen or asking for less motion settles everything at once.
+		new IntersectionObserver(([entry]) => { if (!entry?.isIntersecting) stop(); }).observe(root);
+		calm.addEventListener('change', stop);
+		document.addEventListener('visibilitychange', stop);
+	}
+</script>

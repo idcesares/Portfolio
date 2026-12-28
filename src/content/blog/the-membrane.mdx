@@ -1,0 +1,65 @@
+---
+title: "The Membrane: o design system que pensa como eu"
+description: "O design system de código aberto que organiza meu portfólio, minha escrita e o trabalho com agentes de IA, com peças para experimentar no próprio post."
+publishDate: 2026-12-28T12:00:00-03:00
+updatedDate: 2026-12-28T12:00:00-03:00
+img: ../../assets/covers/the-membrane.webp
+img_alt: "Três peças da Membrane lado a lado: um arco aberto com a pergunta O que você vê?, o mesmo arco como um sol sobre ondas e, por fim, como um guarda-chuva na chuva."
+tags:
+  - Design system
+  - Código aberto
+  - Agentes de IA
+  - Desenvolvimento web
+---
+
+import PostVideo from "../../components/PostVideo.astro";
+import ArcDemo from "../../components/ArcDemo.astro";
+import FormsDemo from "../../components/FormsDemo.astro";
+
+O mesmo arco pode virar um pôr do sol ou um guarda-chuva. Depende do que vem junto, e dá para experimentar aqui embaixo.
+
+<ArcDemo />
+
+Gosto desse exemplo porque ele resume um exercício de imaginação que atravessa quase tudo o que eu faço: traduzir a minha perspectiva para outra pessoa. O que precisa vir junto para que ela consiga ver o que eu vi?
+
+A **Membrane** é o jeito que encontrei de organizar esse exercício. Eu queria dar forma ao jeito como organizo as minhas ideias, que tem um lado criativo e um lado sistemático ao mesmo tempo. Na prática, era tentar sistematizar a criatividade, com uma estrutura em que o que eu crio não ficasse preso a um formato e, mesmo assim, guardasse um fluxo visual inevitavelmente meu. Também queria que os agentes com quem trabalho pudessem pôr a expertise técnica deles dentro desse critério.
+
+<p><a className="mp-button" href="https://membrane-palette.dcesares.dev/">Explorar a Membrane</a></p>
+
+## Da paleta ao jeito de pensar
+
+Começou como uma paleta de cores, numa tentativa de criar designs reproduzíveis. À medida que fui andando, observando o que os agentes tornavam possível e estudando um pouco mais sobre design systems, fui entendendo como a proposta podia evoluir. Hoje ela reúne cores, fontes, componentes e as regras de escrita que uso em texto, imagem e código, e dá forma a este portfólio e ao meu site de fotografia, o [art.dcesares.dev](https://art.dcesares.dev/). O [histórico de versões](https://github.com/idcesares/The-Membrane/blob/master/CHANGELOG.md) guarda o caminho inteiro.
+
+Este site é um dos lugares em que ela mais aparece. Uma cor nova precisa existir primeiro na Membrane para depois entrar aqui, e a verificação do site reprova quando uma cor entra no CSS sem passar por ela.
+
+O que achei mais interessante é que ela foi me ajudando a entender como a minha mente funciona. Hoje consigo criar com ela interfaces criativas e orgânicas, que servem a quem usa e carregam um pouco da minha identidade. Ela também me dá um jeito de orientar sistemas inteligentes para que reflitam o que está na minha cabeça.
+
+## Quando um exemplo parece fato
+
+Desde outubro, o que é verdade sobre mim mora num arquivo próprio, o `PROFILE.md`, separado do jeito como escrevo e dos exemplos ilustrativos. Um agente que lê o repositório precisa saber a diferença, ou repete um exemplo inventado como se fosse a minha biografia.
+
+Mesmo com essa separação, o showcase da versão 3.0 ainda trazia o meu nome ao lado de um curso fictício e de um número de pessoas formadas que nunca existiu. Era conteúdo de exemplo, perto demais do meu nome para ser lido assim. Hoje os exemplos dos componentes mostram passeios e desenhos, e a verificação `check:verbal` reprova o build quando o meu nome aparece ao lado de um curso, de um público ou de uma métrica. Ela pega esse tipo de deslize, mas decidir o que entra no `PROFILE.md` continua sendo comigo.
+
+## Uma ideia, várias formas
+
+Começo quase tudo como uma conversa com agentes, para que a gente possa construir espaços e produtos colaborativos que sejam potentes. Para este post, pedi a um agente uma peça nova, feita só com a Membrane 3.2.0, e o vídeo acompanha o caminho dela, da ideia escrita antes do código até o resultado verificado, no tema claro e no escuro.
+
+<PostVideo id="processo" src="/assets/blog_imgs/membrane-processo.mp4" poster="/assets/blog_imgs/membrane-processo-poster.webp" width={1280} height={720} label="o vídeo do processo">
+  Sequência montada para este vídeo com material real: a ideia, os trechos de código e o resultado da verificação são os da peça ilustrativa O mesmo arco, gerada com a Membrane 3.2.0. Vídeo sem áudio.
+</PostVideo>
+
+A mesma ideia pode ganhar outras formas. Eu me organizo com mais facilidade no visual e no audiovisual, e ter as regras de escrita no mesmo sistema das cores me ajuda a levar uma ideia para o texto sem que ela deixe de ser minha. Aqui, a poça de um passeio aparece como imagem, como texto e como interface.
+
+<FormsDemo />
+
+No arco do começo, o que vem junto decide o que ele passa a ser. A Membrane chama esse jeito de gerar de Osmose: duas coisas se encostam, e o que elas têm em comum vira forma. Na página [Sobre](/about/#photography), duas fotografias minhas passam pelo mesmo processo, e as cores que as duas dividem cruzam de uma para a outra.
+
+## Ainda em processo
+
+Isso está longe de pronto. Já foram muitas iterações, e o processo continua, como a própria ideia que a gente faz de si mesmo. Os testes manuais com leitor de tela ainda não foram feitos, e cinco dos 36 componentes seguem em beta.
+
+O código é aberto, sob licença MIT, e o [repositório no GitHub](https://github.com/idcesares/The-Membrane) tem a documentação, o guia para agentes e o link para instalar. A Membrane também está na [vitrine de projetos do portfólio](/dev/#project-membrane-design-system).
+
+---
+
+*Este artigo teve apoio de IA generativa na redação. Os fatos sobre a Membrane vêm do repositório e do histórico de versões.*

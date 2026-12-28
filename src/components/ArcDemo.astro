@@ -1,0 +1,185 @@
+---
+/**
+ * ArcDemo - the same arc read three ways, as one Membrane Figure. The arc works
+ * like a membrane: what comes with it decides what it becomes. With waves, it
+ * is a sun setting into the sea, its ends flush with the horizon. With rain,
+ * the rain stops on the arc and the ground under it stays dry.
+ *
+ * Without JavaScript, radios, :has() and the Figure already show every reading
+ * complete. The script only adds finite gestures: the arc draws itself when it
+ * arrives, a passage runs along it on each choice, and the sun fills from the
+ * horizon or the rain falls and stops. Durations come from the
+ * Membrane tokens, so reduced motion shows the result at once.
+ */
+
+// The canopy: where a drop meets the arc (centre 240,190, radius 90).
+const canopy = (x: number) => 190 - Math.sqrt(Math.max(0, 90 ** 2 - (x - 240) ** 2));
+const fall = (x: number, y: number) => `M${x + 9} ${y - 24}L${x} ${y}`;
+
+// Drops still falling, around the arc and above it. None fall under it.
+const loose = [
+	[52, 78], [94, 150], [66, 246], [118, 212], [128, 96],
+	[392, 84], [432, 176], [414, 262], [362, 226], [352, 120],
+	[206, 44], [272, 34], [318, 70], [170, 62],
+];
+// Drops that reached the canopy and stopped there.
+const landed = [176, 212, 252, 292, 318].map((x) => ({ x, y: Math.round(canopy(x)) - 5 }));
+---
+
+<figure class="mp-figure arc-demo" id="o-mesmo-arco" aria-labelledby="arc-demo-caption">
+	<fieldset class="mp-fieldset">
+		<legend class="mp-fieldset__legend">O que vem junto do arco</legend>
+		<div class="mp-choice-group">
+			<label class="mp-choice"><input class="mp-radio" type="radio" name="arc-scene" id="arc-scene-arc" value="1" checked /> Só o arco</label>
+			<label class="mp-choice"><input class="mp-radio" type="radio" name="arc-scene" id="arc-scene-waves" value="2" /> Ondas</label>
+			<label class="mp-choice"><input class="mp-radio" type="radio" name="arc-scene" id="arc-scene-rain" value="3" /> Chuva</label>
+		</div>
+	</fieldset>
+
+	<div class="mp-figure__art">
+		<svg viewBox="0 0 480 300" fill="none" stroke-linecap="round" aria-hidden="true">
+			<defs>
+				<linearGradient id="arc-demo-passage" x1="150" y1="0" x2="330" y2="0" gradientUnits="userSpaceOnUse">
+					<stop offset="0" class="arc-demo__stop-start" />
+					<stop offset="1" class="arc-demo__stop-end" />
+				</linearGradient>
+			</defs>
+
+			<g data-view="2" class="arc-demo__sea">
+				<path class="arc-demo__sun" d="M150 190 A90 90 0 0 1 330 190 Z" />
+				<path class="arc-demo__waves" d="M110 200c22-12 44-12 65 0s44 12 65 0 44-12 65 0 44 12 65 0M110 222c22-12 44-12 65 0s44 12 65 0 44-12 65 0 44 12 65 0M110 244c22-12 44-12 65 0s44 12 65 0 44-12 65 0 44 12 65 0" />
+			</g>
+
+			<g data-view="3" class="arc-demo__weather">
+				{loose.map(([x, y]) => <path class="arc-demo__drop" d={fall(x, y)} />)}
+				{landed.map(({ x, y }) => <path class="arc-demo__drop arc-demo__drop--landed" d={fall(x, y)} />)}
+				{landed.map(({ x, y }) => <circle class="arc-demo__bead" cx={x} cy={y - 3} r="4" />)}
+				<path class="arc-demo__handle" pathLength="1" d="M240 100v150a24 24 0 0 1-48 0" />
+			</g>
+
+			<path class="arc-demo__arc" pathLength="1" d="M150 190 A90 90 0 0 1 330 190" />
+			<path class="arc-demo__passage" pathLength="1" d="M150 190 A90 90 0 0 1 330 190" />
+		</svg>
+	</div>
+
+	<div class="mp-figure__reading" aria-live="polite">
+		<p class="arc-demo__reading" data-view="1">Só o arco. Ainda não dá para saber o que ele é.</p>
+		<p class="arc-demo__reading" data-view="2">Com ondas embaixo, o arco vira um sol se pondo no mar.</p>
+		<p class="arc-demo__reading" data-view="3">Com chuva em volta, o mesmo arco vira um guarda-chuva, e a chuva para nele.</p>
+	</div>
+
+	<figcaption class="mp-figure__caption" id="arc-demo-caption">O traço nunca muda. O que vem junto decide o que ele passa a ser.</figcaption>
+</figure>
+
+<style>
+	.arc-demo {
+		margin-block: var(--space-8);
+	}
+
+	.arc-demo__arc { stroke: var(--color-human-text); stroke-width: 10; }
+	.arc-demo__passage { stroke: url(#arc-demo-passage); stroke-width: 10; opacity: 0; }
+	.arc-demo__stop-start { stop-color: var(--color-passage-start); }
+	.arc-demo__stop-end { stop-color: var(--color-passage-end); }
+
+	.arc-demo__sun { fill: var(--color-human-text); }
+	.arc-demo__waves { stroke: var(--color-digital-text); stroke-width: 5; }
+
+	.arc-demo__drop { stroke: var(--color-digital-text); stroke-width: 5; }
+	.arc-demo__bead { fill: var(--color-digital-text); }
+	.arc-demo__handle { stroke: var(--color-text-primary); stroke-width: 8; }
+
+	.arc-demo :is(.arc-demo__sun, .arc-demo__waves, .arc-demo__drop, .arc-demo__bead, .arc-demo__handle) {
+		transform-box: fill-box;
+		transform-origin: center;
+	}
+
+	/* The sun fills the arc from the horizon up. */
+	.arc-demo .arc-demo__sun { transform-origin: center bottom; }
+
+	/* On the sea the arc's ends sit on the horizon, flush with the sun, instead
+	   of rounding past it. The arc alone and the umbrella keep round ends. */
+	.arc-demo:has(#arc-scene-waves:checked) :is(.arc-demo__arc, .arc-demo__passage) { stroke-linecap: butt; }
+</style>
+
+<script>
+	import { cssTime } from '../utils/css-time';
+
+	// Finite gestures over a drawing that is already complete. Nothing loops and
+	// nothing runs while the figure is still.
+	const root = document.querySelector<HTMLElement>('#o-mesmo-arco');
+	const svg = root?.querySelector('svg');
+
+	if (root && svg) {
+		const calm = matchMedia('(prefers-reduced-motion: reduce)');
+		const token = (name: string) => getComputedStyle(root).getPropertyValue(name).trim();
+		// The production CSS serves "600ms" as ".6s", so read the unit too.
+		const ms = (name: string) => cssTime(token(name));
+		const all = (selector: string) => [...svg.querySelectorAll<SVGElement>(selector)];
+		const reading = (view: string) => root.querySelector<HTMLElement>(`.arc-demo__reading[data-view="${view}"]`);
+
+		const stop = () => {
+			for (const animation of root.getAnimations({ subtree: true })) animation.cancel();
+		};
+
+		const move = (element: Element, frames: Keyframe[], duration: number, delay = 0, easing = token('--ease-out')) =>
+			element.animate(frames, { duration, delay, easing, fill: 'backwards' });
+
+		const trace = (element: Element, duration: number, delay = 0) =>
+			move(element, [{ strokeDasharray: '1 1', strokeDashoffset: 1 }, { strokeDasharray: '1 1', strokeDashoffset: 0 }], duration, delay, token('--ease-in-out'));
+
+		// The membrane: a passage runs along the arc each time something new comes with it.
+		const passage = (slow: number) =>
+			move(svg.querySelector('.arc-demo__passage')!, [
+				{ opacity: 1, strokeDasharray: '0.3 1', strokeDashoffset: 1.3 },
+				{ opacity: 1, strokeDasharray: '0.3 1', strokeDashoffset: 0, offset: 0.85 },
+				{ opacity: 0, strokeDasharray: '0.3 1', strokeDashoffset: 0 },
+			], slow * 2, 0, token('--ease-in-out'));
+
+		const play = (view: string) => {
+			stop();
+			if (calm.matches) return;
+			const slow = ms('--duration-slower');
+			const quick = ms('--duration-slow');
+			if (!slow) return;
+
+			const words = reading(view);
+			if (words) move(words, [{ opacity: 0, transform: 'translateY(0.25em)' }, { opacity: 1, transform: 'none' }], quick, slow / 2);
+
+			if (view === '2') {
+				passage(slow);
+				move(svg.querySelector('.arc-demo__sun')!, [{ transform: 'scaleY(0)' }, { transform: 'none' }], slow * 2, slow / 2, token('--ease-in-out'));
+				move(svg.querySelector('.arc-demo__waves')!, [{ opacity: 0, transform: 'translateY(30%)' }, { opacity: 1, transform: 'none' }], slow * 2, slow / 2);
+			} else if (view === '3') {
+				passage(slow);
+				all('.arc-demo__drop').forEach((drop, i) =>
+					move(drop, [{ opacity: 0, transform: 'translate(12%, -260%)' }, { opacity: 1, transform: 'none' }], slow * 2, (i % 7) * (quick / 3), token('--ease-in')),
+				);
+				all('.arc-demo__bead').forEach((bead, i) =>
+					move(bead, [{ opacity: 0, transform: 'scale(0)' }, { opacity: 1, transform: 'scale(1.6)', offset: 0.6 }, { opacity: 1, transform: 'none' }], quick, slow * 2 + i * (quick / 4), token('--ease-spring')),
+				);
+				trace(svg.querySelector('.arc-demo__handle')!, slow * 2, slow);
+			} else {
+				trace(svg.querySelector('.arc-demo__arc')!, slow * 2);
+			}
+		};
+
+		for (const radio of root.querySelectorAll<HTMLInputElement>('input[name="arc-scene"]')) {
+			radio.addEventListener('change', () => radio.checked && play(radio.value));
+		}
+
+		// The arc draws itself once, when the reader arrives at it.
+		const arrive = new IntersectionObserver(([entry]) => {
+			if (!entry?.isIntersecting) return;
+			arrive.disconnect();
+			const chosen = root.querySelector<HTMLInputElement>('input[name="arc-scene"]:checked');
+			if (!calm.matches && ms('--duration-slower')) trace(svg.querySelector('.arc-demo__arc')!, ms('--duration-slower') * 2);
+			if (chosen && chosen.value !== '1') play(chosen.value);
+		}, { threshold: 0.4 });
+		arrive.observe(root);
+
+		// Leaving the screen or asking for less motion settles everything at once.
+		new IntersectionObserver(([entry]) => { if (!entry?.isIntersecting) stop(); }).observe(root);
+		calm.addEventListener('change', stop);
+		document.addEventListener('visibilitychange', stop);
+	}
+</script>

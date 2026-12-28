@@ -17,6 +17,7 @@ const PAGES = [
   '/deals/',
   '/meme/',
   '/blog/base64-encoder-decoder/',
+  '/blog/the-membrane/',
   '/work/papert-mindstorms-construcionismo-aprendizagem-criativa/',
   '/rota-que-nao-existe/',
 ];
