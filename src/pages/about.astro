@@ -291,7 +291,7 @@ const multiAgent = RESEARCH_FRONTS.find(({ name }) => name === 'Sistemas multiag
 				<p>Experimente com este desenho. São cinco traços do mesmo tamanho. O que acontece se você mudar só o ângulo de cada giro?</p>
 				<fieldset class="mp-fieldset">
 					<legend class="mp-fieldset__legend">Giro à direita depois de cada traço</legend>
-					<div class="mp-cluster" data-gap="6">
+					<div class="mp-choice-group">
 						<label class="mp-choice"><input class="mp-radio" type="radio" id="turn-72" name="giro" value="72" checked />72°</label>
 						<label class="mp-choice"><input class="mp-radio" type="radio" id="turn-144" name="giro" value="144" />144°</label>
 					</div>
@@ -604,8 +604,6 @@ const multiAgent = RESEARCH_FRONTS.find(({ name }) => name === 'Sistemas multiag
 
 	.chapter .mp-link { font-size: inherit; }
 	.chapter a[data-variant="standalone"] { width: fit-content; font-size: var(--text-body); }
-
-	.experiment .mp-choice { align-items: center; min-height: var(--size-touch-target); }
 
 	.experiment__result {
 		width: min(100%, 16rem);
