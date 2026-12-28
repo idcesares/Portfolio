@@ -2,8 +2,8 @@
 title: "Melhores IAs para estudar e fazer TCC em 2027"
 publishDate: 2025-01-23 19:00:00
 updatedDate: 2026-12-08 00:00:00
-img: https://i.ytimg.com/vi/q4E5oi0qAb4/sddefault.jpg
-img_alt: 'Duas estudantes olhando o celular, com o texto "5 I.As que todo universitário precisa ter!".'
+img: ../../assets/covers/pergunta-argumento.webp
+img_alt: 'Fios ligam as sete letras comuns a “pergunta” e “argumento”. As letras “p”, “m” e “o” ficam sem par.'
 description: "IAs para estudar e apoiar o TCC em 2027: o que cada uma faz, planos gratuitos e de estudante no Brasil e como usar com integridade acadêmica."
 tags:
     - Inteligência Artificial
@@ -36,16 +36,16 @@ faq:
 
 Toda vez que apresento ferramentas de IA para universitários, a primeira pergunta é se pode usar. Quando o curso permite, vem a segunda, que é mais interessante: qual ferramenta faz sentido para o que eu preciso fazer agora?
 
-Testei as ferramentas deste guia pensando nessa segunda pergunta. O critério foi o que cada uma ajuda você a fazer com o material de estudo, seja entender um conceito, confrontar duas fontes ou testar um protótipo. A tabela abaixo é um ponto de partida. Se você está no TCC, a seção logo depois dela trata das regras e de como registrar o uso.
+Testei as ferramentas deste guia pensando nessa segunda pergunta. O critério foi o que cada uma ajuda você a fazer com o material de estudo, seja entender um conceito, confrontar duas fontes ou testar um protótipo. Na tabela, escolha uma tarefa para ir direto aos exemplos. Se você está no TCC, comece pelas [regras de uso e pelo registro do que fez com a IA](#como-usar-ia-no-tcc). Para comparar custos, veja os [planos gratuitos e descontos para estudantes](#planos-gratuitos-e-descontos-para-estudantes-no-brasil).
 
 | Tarefa | Ferramenta | Limite |
 | --- | --- | --- |
-| Entender um conceito, praticar para uma prova ou revisar um texto seu | ChatGPT, Gemini ou Claude | Fatos e referências precisam ser conferidos na fonte |
-| Fazer perguntas sobre artigos, apostilas ou slides | Gemini Notebook (antigo NotebookLM) | Pode interpretar mal um trecho, por isso vale abrir as citações |
-| Mapear um assunto e encontrar fontes na web | Perplexity | A resposta é tão boa quanto as fontes que ele encontrou |
-| Buscar evidências em artigos científicos | Consensus | Cobre pouco da produção brasileira |
-| Organizar anotações, tarefas e cronogramas | Notion | O plano não conhece o seu ritmo, você ajusta |
-| Prototipar uma interface ou praticar programação | v0 | O código pode rodar e ainda assim estar errado |
+| [Entender um conceito, praticar para uma prova ou revisar um texto seu](#chatgpt-gemini-ou-claude-o-assistente-que-você-já-usa) | ChatGPT, Gemini ou Claude | Fatos e referências precisam ser conferidos na fonte |
+| [Fazer perguntas sobre artigos, apostilas ou slides](#gemini-notebook-antigo-notebooklm-quando-o-material-já-está-com-você) | Gemini Notebook (antigo NotebookLM) | Pode interpretar mal um trecho, por isso vale abrir as citações |
+| [Mapear um assunto e encontrar fontes na web](#perplexity-quando-você-precisa-de-resposta-com-fonte-rastreável) | Perplexity | A resposta é tão boa quanto as fontes que ele encontrou |
+| [Buscar evidências em artigos científicos](#consensus-e-a-literatura-revisada-por-pares) | Consensus | Cobre pouco da produção brasileira |
+| [Organizar anotações, tarefas e cronogramas](#notion-para-organizar-a-rotina-de-estudos) | Notion | O plano não conhece o seu ritmo, você ajusta |
+| [Prototipar uma interface ou praticar programação](#v0-para-quem-estuda-programação) | v0 | O código pode rodar e ainda assim estar errado |
 
 ## Como usar IA no TCC
 
