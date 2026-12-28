@@ -1,0 +1,163 @@
+---
+/**
+ * PhotoOsmosis: two whole photographs and, between them, the colors they share.
+ * Osmosis draws it at build time, so the drawing is complete without scripts.
+ * With them, a touch on a photograph sends that color to look for its match.
+ */
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import sharp from 'sharp';
+import '../styles/osmosis.css';
+import { DETAIL, photoPassage, type PhotoPoints } from '../utils/photo-passage';
+
+interface Photo { src: string; alt: string; width: number; height: number }
+interface Props { photos: [Photo, Photo] }
+
+const { photos } = Astro.props;
+
+async function read({ src, width, height }: Photo): Promise<PhotoPoints> {
+	const scale = DETAIL / Math.max(width, height);
+	const w = Math.round(width * scale);
+	const h = Math.round(height * scale);
+	const file = await readFile(resolve('public', `.${src}`));
+	const pixels = await sharp(file).resize(w, h, { fit: 'fill' }).toColourspace('srgb').removeAlpha().raw().toBuffer();
+	return { w, h, pixels: pixels.toString('base64') };
+}
+
+const points: [PhotoPoints, PhotoPoints] = [await read(photos[0]), await read(photos[1])];
+const ratios: [number, number] = [photos[0].width / photos[0].height, photos[1].width / photos[1].height];
+const passage = photoPassage(points, ratios);
+const { A, S, B, W, H } = passage.layout;
+const threads = passage.crossing.pairs.length;
+---
+
+<div class="photo-osmosis mp-stack" data-gap="3" data-points={JSON.stringify(points)} data-ratios={JSON.stringify(ratios)}>
+	<div class="photo-osmosis__stage" style={`--a: ${A.w}fr; --s: ${S.w}fr; --b: ${B.w}fr`}>
+		{photos.map(({ src, alt, width, height }, side) => (
+			<div class="photo-osmosis__photo">
+				<img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+				<button type="button" data-side={side} aria-label={`Chamar uma cor da ${side ? 'segunda' : 'primeira'} foto`} hidden></button>
+			</div>
+		))}
+		<svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true" set:html={passage.draw(1)} />
+	</div>
+	<p class="mp-text type-small" data-tone="muted">
+		Os {threads} fios entre as duas fotos são as cores que elas têm em comum. O que não achou par ficou no meio do caminho.
+		<span data-invite hidden>Toque numa das fotos e a cor daquele ponto vai procurar uma parecida na outra.</span>
+	</p>
+	<p class="type-body photo-osmosis__status" role="status"></p>
+</div>
+
+<script>
+	import { partner, type Brought } from '../utils/osmosis.mjs';
+	import { colorName, photoPassage } from '../utils/photo-passage';
+
+	const root = document.querySelector<HTMLElement>('.photo-osmosis');
+	const stage = root?.querySelector<HTMLElement>('.photo-osmosis__stage');
+	const svg = stage?.querySelector('svg');
+	const status = root?.querySelector('[role="status"]');
+
+	if (root && stage && svg && status) {
+		const passage = photoPassage(JSON.parse(root.dataset.points!), JSON.parse(root.dataset.ratios!));
+		const calm = matchMedia('(prefers-reduced-motion: reduce)');
+		const next = [0, 0];
+		let brought: Brought[] = [];
+		let at = 1;
+		let frame = 0;
+		let last = 0;
+
+		const paint = () => { svg.innerHTML = passage.draw(at, brought); };
+		const step = (now: number) => {
+			const time = Math.min(50, now - last);
+			last = now;
+			at = Math.min(1, at + time / 2600);
+			for (const color of brought) color.t = Math.min(1, color.t + time / 900);
+			paint();
+			frame = at < 1 || brought.some(({ t }) => t < 1) ? requestAnimationFrame(step) : 0;
+		};
+		const go = () => {
+			if (calm.matches) {
+				at = 1;
+				for (const color of brought) color.t = 1;
+				paint();
+			} else if (!frame) {
+				last = performance.now();
+				frame = requestAnimationFrame(step);
+			}
+		};
+
+		for (const button of stage.querySelectorAll('button')) {
+			const side = button.dataset.side === '1' ? 1 : 0;
+			const mine = side ? passage.b : passage.a;
+			const other = side ? passage.a : passage.b;
+			button.hidden = false;
+			button.addEventListener('click', (event) => {
+				const box = button.getBoundingClientRect();
+				const cell = (from: number, size: number, count: number) => Math.min(count - 1, Math.max(0, Math.floor((from / size) * count)));
+				// A key press has no place, so each one calls the next color.
+				const p = event.detail
+					? mine.cells[cell(event.clientY - box.top, box.height, mine.h) * mine.w + cell(event.clientX - box.left, box.width, mine.w)]
+					: mine.picks[next[side]++ % mine.picks.length];
+				const q = partner(p, other, []);
+				const color: Brought = q ? { a: side ? q : p, b: side ? p : q, side, t: 0 } : { a: p, side, t: 0 };
+				brought = [...brought, color].slice(-4);
+				const name = colorName(p.c);
+				status.textContent = q
+					? `Você chamou um ${name}. A outra foto tem um parecido, e ele atravessou.`
+					: `Você chamou um ${name}. A outra foto não tem nada igual, e ele parou no meio.`;
+				go();
+			});
+		}
+		root.querySelector<HTMLElement>('[data-invite]')!.hidden = false;
+
+		// The threads cross as the reader arrives, unless they are already on screen.
+		if (!calm.matches && stage.getBoundingClientRect().top > innerHeight) {
+			at = 0;
+			paint();
+			const arrive = new IntersectionObserver(([entry]) => {
+				if (!entry?.isIntersecting) return;
+				arrive.disconnect();
+				go();
+			}, { threshold: 0.35 });
+			arrive.observe(stage);
+		}
+	}
+</script>
+
+<style>
+	.photo-osmosis__stage {
+		position: relative;
+		display: grid;
+		grid-template-columns: minmax(0, var(--a)) minmax(0, var(--s)) minmax(0, var(--b));
+	}
+
+	.photo-osmosis__photo { position: relative; grid-row: 1; }
+	.photo-osmosis__photo:nth-child(2) { grid-column: 3; }
+
+	.photo-osmosis__photo img { display: block; width: 100%; height: auto; }
+
+	.photo-osmosis__stage > svg {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		pointer-events: none;
+	}
+
+	button {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		cursor: crosshair;
+		touch-action: manipulation;
+	}
+
+	button[hidden] { display: none; }
+	button:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-ring-offset); }
+
+	/* Keep the page still while the sentence changes. */
+	.photo-osmosis__status { min-height: 2lh; }
+</style>

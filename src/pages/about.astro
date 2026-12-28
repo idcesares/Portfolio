@@ -7,6 +7,7 @@ import Portrait from '../assets/about/autorretrato.webp';
 import Workshop from '../assets/covers/aprendizagem-criativa-firjan.webp';
 import ContactCTA from '../components/ContactCTA.astro';
 import Icon from '../components/Icon.astro';
+import PhotoOsmosis from '../components/PhotoOsmosis.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import {
 	ACADEMIC_IDS,
@@ -103,11 +104,17 @@ const bios = [
 const photographs = [
 	{
 		slug: 'saude-cobblestone-alley',
+		src: '/assets/about/saude-cobblestone-alley.webp',
 		alt: 'Pessoas caminham por uma rua de pedra na Saúde, entre sobrados, fios e um toldo listrado.',
+		width: 575,
+		height: 1024,
 	},
 	{
 		slug: 'cobblestone-low-angle-run',
+		src: '/assets/about/cobblestone-low-angle-run.webp',
 		alt: 'Vista rente ao chão. Os paralelepípedos ocupam o primeiro plano e uma pessoa aparece ao longe, diante de um prédio claro.',
+		width: 575,
+		height: 1024,
 	},
 ];
 const comparison = new URL('diptych', SOCIAL_LINKS.photography);
@@ -393,11 +400,7 @@ const multiAgent = RESEARCH_FRONTS.find(({ name }) => name === 'Sistemas multiag
 				<p class="type-h3"><em>Onde o seu olhar parou?</em></p>
 			</div>
 			<div class="mp-stack" data-gap="4">
-				<div class="photography__pair">
-					{photographs.map(({ slug, alt }) => (
-						<img src={`/assets/about/${slug}.webp`} alt={alt} width="575" height="1024" loading="lazy" decoding="async" />
-					))}
-				</div>
+				<PhotoOsmosis photos={[photographs[0], photographs[1]]} />
 				<div class="mp-cluster" data-gap="5">
 					<a class="mp-link" data-variant="standalone" href={comparison.href}>Montar outro par de fotos</a>
 					<a class="mp-link" href={SOCIAL_LINKS.photography}>Ver a galeria</a>
@@ -632,18 +635,6 @@ const multiAgent = RESEARCH_FRONTS.find(({ name }) => name === 'Sistemas multiag
 	.experiment .star { display: none; }
 	.experiment:has(#turn-144:checked) .pentagon { display: none; }
 	.experiment:has(#turn-144:checked) .star { display: inline; }
-
-	.photography__pair {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: var(--space-3);
-	}
-
-	.photography__pair img {
-		width: 100%;
-		height: auto;
-		border-radius: var(--radius-sm);
-	}
 
 	.photography .mp-cluster a { display: inline-flex; align-items: center; min-height: var(--size-touch-target); }
 	/* Índice dos capítulos: a lista de abas da Membrane, presa logo abaixo da
