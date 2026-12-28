@@ -93,7 +93,28 @@ test('one idea switches between image, text and interface', async ({ page }) => 
   await expect(demo.getByText('O mapa deixa a poça de fora.')).toBeVisible();
   await keep.check();
   await expect(demo.getByText('O mapa guarda a poça perto da primeira curva.')).toBeVisible();
-  await expect(demo.locator('.forms-demo__kept')).toHaveCSS('opacity', '1');
+  // Kept, the puddle leaves its corner and sits at the first bend of the route.
+  await expect.poll(() => demo.locator('.forms-demo__kept').evaluate((g) => getComputedStyle(g).transform)).toContain('0.8');
+  // The map's reading leaves with the map.
+  await demo.getByText('Texto', { exact: true }).click();
+  await expect(demo.getByText('O mapa guarda a poça perto da primeira curva.')).toBeHidden();
+});
+
+test('the puddle crosses from one form to the next, and the walk draws itself again', async ({ page }) => {
+  await page.goto(POST);
+  const demo = page.locator('#mesma-ideia');
+  await demo.scrollIntoViewIfNeeded();
+  // In the sentence the puddle is the marked word; on the map it waits beside the route.
+  await expect(demo.locator('.forms-demo__word')).toHaveText('poça');
+  for (const [view, from] of [['Texto', '.forms-demo__word'], ['Interface', '.forms-demo__landing'], ['Imagem', 'svg path.forms-demo__puddle']] as const) {
+    await demo.getByText(view, { exact: true }).click();
+    const moving = await demo.locator(from).evaluate((el) => el.getAnimations().length);
+    expect(moving, `${view}: the puddle travels`).toBeGreaterThan(0);
+    await expect.poll(() => demo.evaluate((el) => el.getAnimations({ subtree: true }).length), { timeout: 8000 }).toBe(0);
+  }
+  // Straight from the drawing to the map works too.
+  await demo.getByText('Interface', { exact: true }).click();
+  expect(await demo.locator('.forms-demo__route').evaluate((el) => el.getAnimations().length)).toBeGreaterThan(0);
 });
 
 test('the idea panel keeps its height, so the text below never moves', async ({ page }) => {
