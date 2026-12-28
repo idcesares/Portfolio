@@ -31,6 +31,25 @@ test('the arc changes its reading with the keyboard', async ({ page }) => {
   await expect(arc.locator('svg [data-view="2"]')).toHaveCSS('visibility', 'hidden');
 });
 
+test('the arc moves on each choice and settles complete, with rain stopping on it', async ({ page }) => {
+  await page.goto(POST);
+  const arc = page.locator('#o-mesmo-arco');
+  await arc.scrollIntoViewIfNeeded();
+  await arc.getByText('Chuva', { exact: true }).click();
+  expect(await arc.evaluate((el) => el.getAnimations({ subtree: true }).length)).toBeGreaterThan(0);
+  await expect.poll(() => arc.evaluate((el) => el.getAnimations({ subtree: true }).length), { timeout: 8000 }).toBe(0);
+  await expect(arc.locator('.arc-demo__handle')).toHaveCSS('opacity', '1');
+  // Nothing falls under the arc: every drop between its ends stops above it.
+  const under = await arc.locator('.arc-demo__drop').evaluateAll((drops) =>
+    drops.filter((drop) => {
+      const box = (drop as SVGGraphicsElement).getBBox();
+      const x = box.x;
+      return x > 150 && x < 330 && box.y + box.height > 190 - Math.sqrt(Math.max(0, 8100 - (x - 240) ** 2));
+    }).length,
+  );
+  expect(under).toBe(0);
+});
+
 test('one idea switches between image, text and interface', async ({ page }) => {
   await page.goto(POST);
   const demo = page.locator('#mesma-ideia');
@@ -86,7 +105,7 @@ test('with reduced motion the drawings change without transitions and videos do 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(POST);
   await page.locator('#o-mesmo-arco').getByText('Ondas', { exact: true }).click();
-  await expect(page.locator('#o-mesmo-arco svg [data-view="2"]')).toHaveCSS('animation-name', 'none');
+  expect(await page.locator('#o-mesmo-arco').evaluate((el) => el.getAnimations({ subtree: true }).length)).toBe(0);
   await expect(page.locator('#mesma-ideia .forms-demo__kept')).toHaveCSS('transition-duration', '0s');
   const video = page.locator('#processo video');
   await video.scrollIntoViewIfNeeded();
