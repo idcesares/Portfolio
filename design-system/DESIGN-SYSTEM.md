@@ -1,5 +1,5 @@
 # Isaac D'Césares — Brand Design System
-> **Version 3.1 · December 2026**
+> **Version 3.3 · December 2026**
 > *The visual translation of the brand essence into a coherent, reproducible system.*
 
 ---
@@ -12,7 +12,7 @@ This design system is the **visual and interactive authority** for the Isaac D'C
 
 **For developers:** Link `membrane.css` (tokens + base + components) and build with the component library in `components/` (§6). The CSS custom properties in `tokens/design-tokens.css` are **generated** from `tokens/membrane.tokens.json`; edit the JSON source and run `npm run build:system`. When you write your own CSS, consume Tier 2 semantic tokens (`--color-action-primary`, `--color-text-tertiary`, etc.), never Tier 1 primitives (`--color-terracotta`) or raw color values — the component build enforces exactly this rule on the library itself.
 
-**For AI agents:** Start from `llms.txt` and `components/manifest.json` for the UI API. Read `PROFILE.md` before making claims about Isaac, `VOICE.md` for writing behavior and register adaptation, and `BRAND-VOICE.md` for public-facing brand expression. Use this document as the visual/UI constraint: validate output against Section 1 (Principles), Section 2 (Color), Section 3 (Typography) and Section 6 (Components) at minimum, and §11.4 for a ready-made constraint block.
+**For AI agents:** Start from `llms.txt` and `components/manifest.json` for the UI API. Read `PROFILE.md` before making claims about Isaac, `VOICE.md` for writing behavior and register adaptation, and `BRAND-VOICE.md` for public-facing brand expression. Use this document as the visual/UI constraint: validate output against Section 1 (Principles), Section 2 (Color), Section 3 (Typography), Section 4 (Spacing) and Section 6 (Components) at minimum, and §11.4 for a ready-made constraint block.
 
 **The test for visual output:** Is the chosen register meaningful for the content? Where something changes between two readings, does the passage make that change easy to see? Is it warm without being casual and precise without being cold? For factual and verbal output, use the authority hierarchy above rather than inferring from visual principles.
 
@@ -47,7 +47,7 @@ The design carries the warmth, light, and materiality of Rio de Janeiro without 
 
 ## 2. Color System
 
-### 2.1 The Membrane Palette — Concept
+### 2.1 The Membrane — Concept
 
 **The membrane is the passage between what Isaac notices and what someone else can experience for themselves.** The color system gives that passage a canvas, two registers to work with and a way to mark the crossing itself:
 
@@ -352,6 +352,8 @@ All spacing derives from a **4px base unit** (`0.25rem`). This creates a consist
 | `--space-24` | `6rem` | 96px | Hero spacing, large breathing room |
 | `--space-32` | `8rem` | 128px | Maximum section gap (desktop) |
 
+**Space states a relationship.** Keep the gap inside a group visibly smaller than the gap around it. Equal gaps say that things are equals. A larger gap starts a new thought or gives one thing more weight, so spend it where it counts. Try space first, then a line, then a container. Break this on purpose when the piece asks for it, and be able to say why.
+
 ### 4.3 Layout Grid
 
 **Container widths:**
@@ -463,9 +465,9 @@ Shadows are warm-tinted (not pure black) to maintain the warmth principle.
 ### 6.1 Using the library
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/idcesares/The-Membrane-Palette@3.1.1/membrane.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/idcesares/The-Membrane@3.3.0/membrane.css">
 <!-- Needed for Tabs, Menu, Combobox and Toast; adds tooltip Escape and dialog fallbacks: -->
-<script src="https://cdn.jsdelivr.net/gh/idcesares/The-Membrane-Palette@3.1.1/components/membrane.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/idcesares/The-Membrane@3.3.0/components/membrane.js" defer></script>
 ```
 
 No framework, no build step for consumers; `tokens/base.css` (inside `membrane.css`) also sets zero-specificity page defaults — canvas, text color, body font, `box-sizing` — so a page needs no CSS of its own. Complete pages to copy live in `examples/` (§16.3).
@@ -493,7 +495,7 @@ No framework, no build step for consumers; `tokens/base.css` (inside `membrane.c
 | Layout | [Layout](components/layout/README.md) (container, stack, cluster, grid, section, surface), [Text](components/text/README.md), [Prose](components/prose/README.md) |
 | Actions | [Button](components/button/README.md), [Link](components/link/README.md) (incl. skip link) |
 | Forms | [Field](components/field/README.md) (incl. fieldset), [Input](components/input/README.md) (input, textarea, select), [Combobox](components/combobox/README.md)<sup>β</sup>, [Choice](components/choice/README.md) (checkbox, radio), [Switch](components/switch/README.md) |
-| Content | [Card](components/card/README.md), [Tag](components/tag/README.md), [Badge](components/badge/README.md), [Avatar](components/avatar/README.md), [Quote](components/quote/README.md), [Code](components/code/README.md), [Divider](components/divider/README.md), [Table](components/table/README.md), [Stat](components/stat/README.md), [Chart](components/chart/README.md)<sup>β</sup>, [Icon](components/icon/README.md) |
+| Content | [Card](components/card/README.md), [Tag](components/tag/README.md), [Badge](components/badge/README.md), [Avatar](components/avatar/README.md), [Quote](components/quote/README.md), [Figure](components/figure/README.md)<sup>β</sup>, [Code](components/code/README.md), [Divider](components/divider/README.md), [Table](components/table/README.md), [Stat](components/stat/README.md), [Chart](components/chart/README.md)<sup>β</sup>, [Icon](components/icon/README.md) |
 | Feedback | [Alert](components/alert/README.md), [Progress](components/progress/README.md) (incl. spinner), [Skeleton](components/skeleton/README.md), [Empty state](components/empty-state/README.md), [Toast](components/toast/README.md)<sup>β</sup>, [Tooltip](components/tooltip/README.md), [Dialog](components/dialog/README.md) |
 | Navigation | [Navbar](components/navbar/README.md), [Breadcrumb](components/breadcrumb/README.md), [Tabs](components/tabs/README.md), [Accordion](components/accordion/README.md), [Pagination](components/pagination/README.md), [Steps](components/steps/README.md), [Menu](components/menu/README.md)<sup>β</sup> |
 
@@ -501,7 +503,7 @@ No framework, no build step for consumers; `tokens/base.css` (inside `membrane.c
 
 ### 6.4 Brand rules the components encode
 
-1. **One terracotta action per view.** The default button is `--color-action-primary`; alternatives are `secondary` (teal outline) or `ghost`.
+1. **One terracotta action per view.** The default button is `--color-action-primary`; alternatives are `secondary` (teal outline) or `ghost`. When the choice is the reader’s own judgment, such as two readings of one photograph, use none.
 2. **Teal for controls and navigation.** Checked checkboxes, radios and switches, progress bars and links use the digital register, so they never compete with the primary action.
 3. **Register tones.** Tags, badges, avatars, alerts and cards take `data-tone="human"` (terracotta family) or `data-tone="digital"` (teal family) to say which side of the membrane the content belongs to.
 4. **Pills for actions and topics, soft rectangles for containers.** Buttons and tags use `--radius-full`; inputs `--radius-sm`; cards `--radius-lg`; dialogs `--radius-xl`.
@@ -660,7 +662,7 @@ Because a transition runs with the timing of the state it is heading *to*, an ov
 
 **Hover is a pointer thing.** Hover-only effects (button fills, card lift) sit inside `@media (hover: hover)` so a tap on a touch screen doesn't leave them stuck on. Focus styles never depend on hover.
 
-**Loading thresholds.** Show nothing for waits under ~300ms; a spinner (or `aria-busy` on the button) for short waits with no known shape; skeletons when the layout of the incoming content is known; a determinate `<progress>` whenever progress is measurable. A loader that appears should stay at least ~500ms so it doesn't flicker.
+**Loading thresholds.** These are Membrane's own choice, to adjust against real waits. Show nothing for waits under ~300ms; a spinner (or `aria-busy` on the button) for short waits with no known shape; skeletons when the layout of the incoming content is known; a determinate `<progress>` whenever progress is measurable. A loader that appears should stay at least ~500ms so it doesn't flicker.
 
 ### 8.6 Reduced Motion
 
@@ -741,7 +743,7 @@ A two-letter monogram `dc` set in Fraunces Bold, lowercase, with tight tracking 
 
 ### 10.3 Files
 
-The marks are outlined SVGs in `brand/` (generated by `scripts/render-brand-marks.py` from Fraunces 700, `WONK` 1, HarfBuzz-kerned). They need no font, and their viewBox is the ink bounds, so add clear space (§10.4) yourself. Download them from the showcase's Brand marks section or the CDN (`…/The-Membrane-Palette@3.1.1/brand/<file>`).
+The marks are outlined SVGs in `brand/` (generated by `scripts/render-brand-marks.py` from Fraunces 700, `WONK` 1, HarfBuzz-kerned). They need no font, and their viewBox is the ink bounds, so add clear space (§10.4) yourself. Download them from the showcase's Brand marks section or the CDN (`…/The-Membrane@3.3.0/brand/<file>`).
 
 | File | Mark | Use on |
 |------|------|--------|
@@ -853,6 +855,7 @@ UI CONSTRAINTS (when generating HTML/CSS):
 - States come from HTML/ARIA (disabled, aria-invalid, aria-current, aria-selected, aria-pressed, aria-busy, [open]), never classes
 - Custom CSS uses semantic tokens only (--color-text-*, --color-bg-*, --color-action-*, --space-*, --text-*)
 - At most one primary (terracotta) button per view
+- The gap inside a group is smaller than the gap around it; try space before a line, and a line before a box
 
 VERBAL AUTHORITY:
 - PROFILE.md decides what is true about Isaac
@@ -1205,6 +1208,12 @@ Full pages composed from the library live in `examples/` and are linted on every
 | Form journey | [`examples/form-journey.html`](examples/form-journey.html) | Bilingual validation, retained answers, review/edit and local failure/retry/confirmation |
 | Language readiness | [`examples/language-ready.html`](examples/language-ready.html) | Text-bearing components in pt-BR: generated labels, `Intl` number and date formats, longer strings at phone width |
 | Visual language | [`examples/visual-language.html`](examples/visual-language.html) | Organic/structural artwork, website opening, presentation cover, teaching card and SVG downloads |
+| Respond | [`examples/root-respond.html`](examples/root-respond.html) | One root taken far: a frame on a street, seven *what ifs* that combine and the tree they grow; illustrative street and class |
+| Go | [`examples/root-go.html`](examples/root-go.html) | Another root taken far: a walk on a small map, places as links, a way back and seven *what ifs* about the path; illustrative town |
+| Read | [`examples/root-read.html`](examples/root-read.html) | Another root taken far: one paragraph that stays whole while its words rise, turn into drawings, pile up as a chart or meet another language; illustrative text and readers |
+| Follow | [`examples/root-follow.html`](examples/root-follow.html) | Another root taken far: a photograph coming up in a tray, a wait that can be stopped at any point and seven *what ifs* about waiting; illustrative photograph and company |
+| Open | [`examples/root-open.html`](examples/root-open.html) | Another root taken far: a door that opens as far as it is pulled, whoever is behind it and seven *what ifs* about opening; illustrative house |
+| Gather | [`examples/root-gather.html`](examples/root-gather.html) | The last root taken far: two things, the distance between them and seven *what ifs* about being close; two Portuguese words that become a third; illustrative scene |
 
 Start new pages by copying the closest pattern.
 

@@ -1,11 +1,73 @@
 # Changelog
 
-All notable changes to The Membrane Palette follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format.
+All notable changes to The Membrane (formerly The Membrane Palette) follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format.
 Versioning follows semantic conventions: breaking token renames or removals increment the major version.
 
 ---
 
 ## [Unreleased]
+
+## [3.3.0] — 2026-12-26
+
+Every component now grows from a root, something a person does, and all seven roots can be played with. The library gains Figure and radio pills. Classes, tokens and behaviors keep their names, so existing 3.x integrations need no markup changes. The chosen pill tab looks different: it is now teal.
+
+### Added
+
+- **Gather has a page of its own.** [Gather](examples/root-gather.html), the last of the seven roots, starts with a guard on one side and the rain on the other. In Portuguese they are *guarda* and *chuva*. Bring them together and they become an umbrella, *guarda-chuva*. Seven questions change what being close does. The distance can change what things are, make room for whoever arrives, have a line that holds the water, say who is with whom, make two pictures one, remember they were once one or pull one toward the other. They combine into 128 distances. The Layout, Card and Divider guides now tell their root and ask questions of their own.
+- **Open has a page of its own.** [Open](examples/root-open.html) is a house with a door you can pull as slowly as you like. Ajar, there is an eye in the dark. Open, the light comes on and it was the cat. Seven questions change what opening is. The door can let you peek, change with the hour, let out whoever is inside, keep another door, fold like paper, remember what you saw or know you. They combine into 128 doors, and nothing is lost in between: while someone is outside, the door waits for them. The Dialog, Menu, Tabs, Accordion and Tooltip guides now tell their root and ask questions of their own.
+- **Follow has a page of its own.** [Follow](examples/root-follow.html) lets a photograph come up in a tray, and you can stop it whenever you like. Seven questions change what a wait is. It can be the photograph itself, say what you can already do, start where you touch, show the place of what is missing, go too far, tell you when it is stuck or have company. They combine into 128 waits, and it only ever says what is ready. The Progress, Skeleton, Alert, Toast, Empty state and Steps guides now tell their root and ask questions of their own.
+- **Read has a page of its own.** [Read](examples/root-read.html) keeps one paragraph whole and lets its words do more. Press a few and another sentence rises out of it. Seven questions change what a text is. It can hold another sentence, become what it says, meet Portuguese word by word, count its own letters, show what was crossed out, keep who read it before or light up where you read. They combine into 128 readings. The twelve guides that share this root now tell it and ask questions of their own.
+- **Go has a page of its own.** [Go](examples/root-go.html) asks where to now, and pressing a place on a small map walks you there. Seven questions change what a path is. It can remember you, leave crumbs, get lost and find things, fold the map, move the sun, cross someone else’s or keep every stop. They combine into 128 paths, and the way back is always there. The Link, Navbar, Breadcrumb and Pagination guides now tell their root and ask questions of their own.
+- **Respond has a page of its own.** The button was the only root anyone could play with. [Respond](examples/root-respond.html) starts from one request, what would you keep from this street, and asks seven questions about what an answer is. It can show who it leaves out, stretch, light the evening, ask something back, keep the earlier ones on a clothesline, wait for the class or change language. They combine into 128 answers. The Choice, Field, Input, Combobox and Switch guides now tell their root and ask questions of their own.
+- **Seven roots.** The premise had one worked example, the button, so an agent asked for a field or a menu had nowhere to start. [Seven roots](docs/composition/roots.md) sorts the components by what a person does and gives each one what it keeps and a couple of questions. The guides now also say what space means: the gap inside a group is smaller than the gap around it.
+- **Components can grow.** The guides invited original drawings and pages but told agents never to redraw a button, so a piece whose whole idea was one action still got the standard answer. [Why Membrane exists](docs/VISION.md#one-root-many-universes) now says that each component grows from a root, something a person does, and that everything past the root is a question. [Let a component grow](docs/composition/generative.md#let-a-component-grow) follows one button through seven *what ifs*, and `AGENTS.md`, `CLAUDE.md` and `llms.txt` tell an agent how to start. The library and its classes are unchanged.
+- **Buttons for a choice that belongs to the reader.** The rule asked for at most one terracotta button and never said when to use none, so one side of an open question tended to get the color. The Button README, the component guide and the specification now ask for two answers of equal weight, with an example.
+- **Figure** (beta, the 36th component). Seven places on Isaac’s sites ask a question, change a drawing and say what changed, and each one rebuilt the frame, the spacing and the link between the choice and the sentence. `.mp-figure` keeps those parts together and leaves the drawing to you. It works with [radio pills](components/choice/README.md#pills-tabs-or-tags) and no JavaScript, and a choice never moves the page.
+- **Radio pills.** Picking one short option to change what is already on screen was rebuilt by hand in seven groups across Isaac’s sites, each with its own colors. Wrap `.mp-choice` radios in `.mp-choice-group` and they share one row. They stay native radios, so the keyboard, forms and validation keep working, and the chosen pill uses the teal that already marks a checked control. The [Choice guide](components/choice/README.md#pills-tabs-or-tags) says when to reach for pills, tabs or tags.
+- **Three things in the showcase answer the reader.** The page explained the system and showed it, but most of what it showed held still. Now a [button](showcase/index.html#one-root) brings night, and seven questions grow 128 versions of it from the same root. [Change one word](showcase/index.html#voice) and the rest of the sentence follows it. [Step in the puddle](showcase/index.html#puddle) the map left out and the street carries the water home. All three work with a keyboard, give the same result with reduced motion and show a complete drawing without JavaScript. The code lives in `showcase/assets/roots.mjs` and `roots.css`, outside the library.
+
+### Changed
+
+- **The showcase gave up two specimens to make room.** The motion study and its breathing preview stay in the [visual language page](examples/visual-language.html#motion-study), where they started. The progress specimen went, since the gallery already shows each of its parts.
+- **The chosen pill tab is teal.** It was cream on sand, a contrast of about 1.3, so a shadow was the only sign of which view was open. It now uses the teal of the radio pills, at 3:1 or more against its track in both themes, and the build checks that. Its label has a knob of its own, `--mp-tabs-fg-on-selected`. If you override `--mp-tabs-bg-selected`, check the label on your color too. The chosen pill also shows in forced colors now, where it used to disappear. Underline tabs are unchanged.
+- **People can take it back.** The brand voice names the ability to undo a choice, and no pattern said when to offer it. [Let people take it back](docs/patterns/states-and-recovery.md#let-people-take-it-back) does: offer undo when the action can be put back exactly, and ask first when it can't.
+- **The review rubric shows what a miss looks like.** Each check in the [rubric](docs/composition/rubric.md) gains an example of failing it, because a miss is often easier to recognize than a success.
+- **Agents check the spacing too.** The specification asked them to validate principles, color, type and components, and skipped spacing. Section 4 is now on that list.
+- The README figures count 36 components, and the social card says The Membrane.
+
+### Fixed
+
+- **Two references said more than their sources do.** The component guide credited Atlassian with weighing the cost of an interruption, which its page doesn't discuss. The loading guide cited Fluent beside a 300ms threshold, and Fluent waits a full second. Both now say which part is Membrane's own choice.
+- **Underline tabs no longer carry a tiny vertical scrollbar.** Browsers with classic scrollbars, such as Chrome on Windows, drew one at the end of the row. The row still scrolls sideways when the tabs don't fit.
+
+## [3.2.0] — 2026-12-23
+
+The system is now called The Membrane, and it lives at `idcesares/The-Membrane`. It grew from a color palette into a system for writing, images and software, so the name drops "Palette". Classes, tokens, hooks and the JavaScript API are unchanged, and the old repository and CDN addresses keep working, so existing 3.x integrations need no markup changes.
+
+### Changed
+
+- **The name is The Membrane.** Titles, docs, generated file headers, `llms.txt`, the manifest and token `name` fields, the showcase and the reference pages say The Membrane. The showcase JSON-LD keeps "The Membrane Palette" as an alternate name.
+- **The repository is `idcesares/The-Membrane`, and the package is `@idcesares/the-membrane`.** Every CDN snippet in the README, docs, examples, `llms.txt`, the manifest and the reference pages loads `membrane.css` and its sibling files from `cdn.jsdelivr.net/gh/idcesares/The-Membrane`, pinned to `3.2.0`. GitHub redirects the old repository address, and jsDelivr serves identical files under both names, so pages pinned to `The-Membrane-Palette@3.x` keep working. The package was never published to npm. A git dependency can keep its old key until it moves to this release; from `v3.2.0` on, `package.json` names the package `@idcesares/the-membrane`.
+- **The generated-piece checker accepts both CDN prefixes**, so pieces written before the rename still pass, and `npm run test:build` fails if a doc teaches the old address.
+- **Unchanged on purpose:** `membrane-palette.dcesares.dev`, the `mp-*` classes, the `--mp-*` knobs, `data-mp-*` hooks and `window.MembranePalette.toast()`.
+- The social card source reads "The Membrane"; `showcase/assets/idcesares-social-design-system-og.png` still shows the old name until `npm run render:social` is run and the PNG committed.
+
+## [3.1.2] — 2026-12-20
+
+Component samples now come from the same walk as the rest of Membrane, the reference pages share the showcase header, and two sliders say what their value means. Existing 3.1 integrations need no markup changes.
+
+### Changed
+
+- **Component samples follow the walk, not the classroom.** Since 3.0 the Tag, Card and Text examples used walks, drawings, photographs and collections, but 22 other component READMEs still sampled courses, cohorts and syllabi. Those READMEs feed the gallery, the reference pages and `llms.txt`, so agents copied the classroom back into new pieces. They now share one sample world, and `npm run check:verbal` fails when a component sample describes a course offering. The workshop, research and dashboard compositions keep their own subjects. Markup and classes are unchanged; only sample text and example ids moved (`#combo-start`, `#menu-collection`, `#dialog-notes`, `#progress-route`).
+- **The reference pages share the showcase header.** They now carry the dc monogram, Isaac's name as the way home and the dark mode switch, so a reader who arrives from the showcase recognizes where they are and can go back.
+- [Accessibility evidence](docs/accessibility/README.md) lists the 3.1 additions (the print after the walk, the tracing study and the art direction studies) with their automated coverage and their manual scenarios, still `not-tested`.
+- Showcase prose uses fewer em dashes, following `VOICE.md`.
+
+### Fixed
+
+- **The two sliders say what their value means.** "Shape the folds" and "Trace by hand" announced only a number. They now set `aria-valuetext` ("25 of 100 through one swell of the folds", "64% of the line traced").
+- **The phone overflow check ignored the vertical scrollbar.** It compared the page width with `window.innerWidth`, which includes a classic scrollbar, so a page could scroll sideways by the scrollbar's width and still pass. It now compares with the document's client width.
+- **3.0.0 entry.** The CDN line said the snippets pinned to 2.2.0, and the entry had two Fixed sections. Both are corrected below.
 
 ## [3.1.1] — 2026-12-20
 
@@ -88,20 +150,18 @@ Pages pinned to `@2.2.0` or `@2` keep working unchanged.
 - **One definition of the membrane.** README, DESIGN-SYSTEM §2.1 and §2.5, AGENTS, CLAUDE, `llms.txt` and the membrane figure now use the definition from BRAND-VOICE. The "translation zone" wording and the "pedagogical" human register are gone; the register table gains the passage row. The README and `llms.txt` link to [`docs/VISION.md`](docs/VISION.md), which was built into the site but linked from nowhere.
 - **Sample content follows the new direction.** Tag, Card and Text examples use photographs, walks, drawings and collections instead of pedagogy and AI-literacy courses. The showcase type specimen's code line and its composed specimen no longer describe a course.
 
-### Fixed
-
-- **Fictional claims attached to Isaac's name.** The showcase specimen presented "AI Literacy for Educators · with Isaac D'Césares · 6 weeks" beside "Educators trained 3,214". The Stat, Chart and Dialog examples repeated the 3,214 figure, and the article example carried Isaac's byline on an illustrative essay. `PROFILE.md` forbids illustrative metrics and offerings presented as his record. The samples now use a sample host, a sample author and a sample collection, and the extended verbal guard keeps it that way.
-
 - Skeletons breathe in place over a 3.2-second opacity cycle. Reduced motion narrows the change in opacity.
 
 - Browser CI uses Ubuntu 24.04, which is supported by the pinned Playwright release; the moving `ubuntu-latest` label now selects an unsupported Ubuntu 26.04 host.
 - Action labels now prioritize a concise, clear verb phrase over a universal three-word limit; translation and enlarged-text readability determine when additional words are necessary.
 - Presentation printing uses a named landscape page and deck-scoped navigation rules. Workshop and research pages keep the reader's paper settings and their header/footer.
 - The 30-word slide limit is now an editorial starting point. Evidence canvases can retain necessary method, source and limitation text when hierarchy and readable type are preserved.
-- Public CDN install snippets pin to release `2.2.0` (git tag `v2.2.0`) instead of the default branch. `@2` remains the optional compatible range. See [`docs/RELEASING.md`](docs/RELEASING.md).
+- Public CDN install snippets pin to the release tag instead of the default branch (`@3.0.0` from this release). `@3` remains the optional compatible range. See [`docs/RELEASING.md`](docs/RELEASING.md).
 - Published OBSERVED examples in `VOICE.md` keep their sentence shape and replace names, internal systems, and non-public operational detail with `[redacted]`.
 
 ### Fixed
+
+- **Fictional claims attached to Isaac's name.** The showcase specimen presented "AI Literacy for Educators · with Isaac D'Césares · 6 weeks" beside "Educators trained 3,214". The Stat, Chart and Dialog examples repeated the 3,214 figure, and the article example carried Isaac's byline on an illustrative essay. `PROFILE.md` forbids illustrative metrics and offerings presented as his record. The samples now use a sample host, a sample author and a sample collection, and the extended verbal guard keeps it that way.
 
 - **Success-tone progress bar** measured 2.91:1 against its track in light mode (WCAG 1.4.11 needs 3:1 for the value of a progress bar). It now uses `--color-success-text` (4.49:1); dark mode is unchanged.
 - **Warning alert icon** used `--color-warning` (2.1:1 on the light wash), which the spec already forbids on light surfaces. The icon now uses `--color-warning-text` through the new `--mp-alert-icon` knob; the amber accent stripe stays, as decoration that repeats the title and icon.

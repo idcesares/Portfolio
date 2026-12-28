@@ -2,11 +2,11 @@
 
 Atualizado em 13 de dezembro de 2026. Site: https://www.dcesares.dev/.
 
-Este é o documento único de estado e prioridades. Ele substitui a análise de 2 de outubro (`site-review.md`), que descrevia a fase anterior (pré-2.2): correção de acessibilidade, desempenho e curadoria. A base agora é a Membrane 2.2.0 e a fase é outra: consolidar a base nova, medir o que ela entrega e abrir o site para parcerias internacionais.
+Este é o documento único de estado e prioridades. Ele substitui a análise de 2 de outubro (`site-review.md`), que descrevia a fase anterior (pré-2.2): correção de acessibilidade, desempenho e curadoria. A base agora é a Membrane 3.3.0 e a fase é outra: consolidar a base nova, medir o que ela entrega e abrir o site para parcerias internacionais.
 
 ## Onde estamos
 
-- **Base:** o site roda sobre a Membrane 2.2.0 (`design-system/membrane.lock.json`), com componentes `mp-*`, fontes auto-hospedadas e checagem de conformidade (`pnpm check:membrane`).
+- **Base:** o site roda sobre a Membrane 3.3.0 (`design-system/membrane.lock.json`), com componentes `mp-*`, fontes auto-hospedadas e checagem de conformidade (`pnpm check:membrane`).
 - **Identidade pública:** Pesquisador · Educador · Desenvolvedor. Fatos sobre Isaac vêm de `design-system/PROFILE.md`, voz de `VOICE.md` e `BRAND-VOICE.md`. O PR #127 já trouxe "Desenvolvedor" ao hero.
 - **Propósito e público:** apresentar a atuação para educadores, pesquisadores e parceiros, com três caminhos claros: conhecer a pessoa, explorar a produção, entrar em contato.
 - **Áreas:** Home e Sobre, Trabalhos, Blog, Dev, Tech Signal (79 fontes, 62 feeds, OPML), Contato.
@@ -74,7 +74,7 @@ São resultados de laboratório, com rede e CPU simuladas. Não representam Core
 - Feeds do NYT (`rss.nytimes.com/.../Technology.xml`) e do ChinAI (`chinai.substack.com/feed`): HTTP 200, XML RSS com 20 itens cada. Os cadastros ficam como estão. A data de curadoria do Tech Signal não foi alterada, porque a conferência cobriu só esses dois feeds.
 - Suíte de navegador completa (60 testes, inclusive axe nos dois temas) aprovada, com o novo teste de carregamento da listagem de Trabalhos.
 
-- A Palette 2.2.0 está fixada no commit `7a67fd1` da `master` (`design-system/membrane.lock.json`), um commit só de documentação e `manifest.json` depois da tag `v2.2.0` (que aponta para `0bdbc24`, o pin anterior). Para trocar o commit pela tag quando houver um release que inclua `7a67fd1`, rodar `pnpm sync:membrane --ref <tag>`.
+- A Membrane 3.3.0 está fixada no commit `2787e1a` (`design-system/membrane.lock.json`), o mesmo da tag `v3.3.0`. Para atualizar, rodar `pnpm sync:membrane --ref <tag>`, ou `--from <pasta>` num clone que esteja na tag.
 
 ## Regras que não mudam
 

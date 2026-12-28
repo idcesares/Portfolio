@@ -23,7 +23,7 @@ const cover = getThemeCover(await getThemeWork(theme));
 		</p>
 		<fieldset class="mp-fieldset" hidden>
 			<legend class="mp-fieldset__legend">O que você tem na sala?</legend>
-			<div class="mp-cluster" data-gap="5">
+			<div class="mp-choice-group">
 				{lessonResources.map(({ id, label }, index) => (
 					<label class="mp-choice">
 						<input class="mp-radio" type="radio" name="recurso" value={id} checked={index === 0} />
@@ -96,8 +96,7 @@ const cover = getThemeCover(await getThemeWork(theme));
 
 	.theme-feature .type-label { width: fit-content; }
 
-	.theme-feature .mp-link,
-	.mp-choice {
+	.theme-feature .mp-link {
 		display: inline-flex;
 		align-items: center;
 		min-height: var(--size-touch-target);
