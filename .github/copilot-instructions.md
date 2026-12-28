@@ -16,8 +16,9 @@
 
 - TypeScript estrito; sempre declarar `interface Props { }` em componentes. Manter naming PascalCase para componentes. Evitar adicionar deps novas; preferir utilitários existentes.
 - Frontmatter obrigatório: `title`, `description`, `publishDate`, `updatedDate` (coerção para Date), `tags[]`, `img`, `img_alt?`. Imagens em `public/assets/blog_imgs/` com caminhos absolutos (`/assets/...`); usar `loading="lazy"` e `decoding="async"` (exceto heróis críticos).
+- Hard rule: o site vive ligado à The Membrane, e o que é do design system nasce primeiro nela. Texto completo em [`AGENTS.md`](../AGENTS.md#hard-rules).
 - Styling: componentes `mp-*` da Membrane primeiro (opções `data-*` do manifest, estado por ARIA); CSS próprio só com tokens semânticos, nunca primitivos nem cores cruas. `pnpm check:membrane` valida. Não quebrar identidade visual.
-- Markdown: Code highlighting via `rehype-pretty-code` (tema Dracula). Reading time calculado pelo plugin `remark-reading-time` (PT-BR).
+- Markdown: Code highlighting via `rehype-pretty-code` (cores dos tokens `--code-*` da Membrane). Reading time calculado pelo plugin `remark-reading-time` (PT-BR).
 - Performance/SEO: Vercel Analytics + Speed Insights ativos. Manter RSS em `/rss.xml` e sitemap automático. Partytown para GTM.
 
 ## Fluxo de desenvolvimento

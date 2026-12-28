@@ -78,6 +78,7 @@ São resultados de laboratório, com rede e CPU simuladas. Não representam Core
 
 ## Regras que não mudam
 
+- O site vive ligado à The Membrane, e o que é do design system nasce primeiro nela. A regra completa está em [AGENTS.md](../AGENTS.md#hard-rules).
 - A experiência funciona em mobile, com teclado e com movimento reduzido. Busca, filtros e tema continuam utilizáveis com armazenamento do navegador restrito.
 - A vitrine da home acompanha a atuação de Isaac, não só a data de publicação.
 - Os feeds do NYT e do ChinAI falharam por bloqueio de rede no ambiente de auditoria, o que não prova que estejam quebrados. Os cadastros ficam até haver evidência.

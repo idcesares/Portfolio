@@ -8,6 +8,30 @@ Este é o **portfólio profissional de tecnologia educacional** do Isaac D'Césa
 
 **Quando usar este agente**: Para desenvolver features, corrigir bugs, adicionar conteúdo, otimizar performance, ou manter a arquitetura do portfólio. **Não-objetivos**: Mudanças que comprometam a identidade visual, performance ou acessibilidade.
 
+## Hard rules
+
+Valem para todo agente, em toda tarefa. Mudar uma delas é decisão do Isaac.
+
+### O site vive ligado à The Membrane
+
+O portfólio é uma das grandes representações do que o Isaac constrói, e o design system em que ele roda faz parte disso. Por isso os dois andam ligados.
+
+1. **O que é do sistema nasce na Membrane.** Token, componente, opção, fonte, marca ou comportamento que serviria a outra peça entra primeiro em [The-Membrane](https://github.com/idcesares/The-Membrane), sai numa versão e só então chega aqui, com `pnpm sync:membrane --ref <tag>`.
+2. **A distribuição não se edita aqui.** `design-system/` e `public/assets/membrane-visuals/` só mudam pelo sync. A exceção é `design-system/PROFILE.md`, que o portfólio mantém como fonte factual aprovada.
+3. **No site fica o que é do site:** conteúdo, composição das páginas e ajustes locais feitos com tokens semânticos e com as variáveis `--mp-*` dos componentes.
+4. **Faltou algo no sistema?** Pare e proponha ao Isaac a mudança na Membrane. Não crie uma versão local para seguir em frente.
+5. **Cópia adiantada é temporária.** Só vale para código que já está na Membrane e espera a próxima versão. O topo do arquivo diz a origem, o commit e quando ele sai, e ninguém o edita aqui. Hoje existe uma, `src/utils/osmosis.mjs`: quando uma versão trouxer a Osmose, inclua o arquivo no sync e apague a cópia.
+
+**O que `pnpm check:membrane` barra**, no `pnpm check` e na CI: classe `mp-*` ou `type-*` que não existe, opção `data-*` fixa fora do manifest e, no CSS do site, cor crua, token primitivo, depreciado ou desconhecido.
+
+**O que ele não vê e depende de você:**
+
+- edição manual na distribuição ou na cópia da Osmose;
+- componente ou token criado no site que deveria nascer na Membrane;
+- classe `mp-*` redesenhada no CSS do site, além de um ajuste local;
+- cor crua em `style=""`, SVG ou JavaScript, e medida, duração ou fonte solta no CSS;
+- versão da Membrane atrás da última publicada.
+
 ## Layout do Repositório
 
 ```
@@ -330,9 +354,9 @@ img_alt: "Alt text descritivo" # opcional, mas recomendado
 - Experimental SVGO optimization para SVGs
 
 **Font Loading**: 
-- Non-blocking via `media="print" onload` pattern
-- Preconnect para Google Fonts
-- `font-display: swap` habilitado
+- Fontes da Membrane, auto-hospedadas em `design-system/fonts/` e carregadas por `membrane.css`, com fallbacks métricos
+- `MainHead.astro` faz preload das duas faces do topo da página
+- Nada de Google Fonts nem de outra origem externa
 
 **SEO**: 
 - Meta tags via `astro-seo`
@@ -373,4 +397,4 @@ img_alt: "Alt text descritivo" # opcional, mas recomendado
 - Manter sincronizado com `README.md` 
 - PRs que alteram workflow devem atualizar seções relevantes
 
-_Atualizado em: 06/07/2026 — Este `AGENTS.md` é documentação viva; mantenha-o coeso com README/CI._
+_Atualizado em: 28/12/2026 — Este `AGENTS.md` é documentação viva; mantenha-o coeso com README/CI._
