@@ -1,0 +1,105 @@
+---
+/**
+ * NameOsmosis: the visitor's name under Isaac's, and the letters both have
+ * crossing between them. The name never leaves the page unless they write.
+ * Without scripts, the drawing shows "Isaac" and "você".
+ */
+import '../styles/osmosis.css';
+import { NAME_VIEWBOX, namePassage, tellShared } from '../utils/name-passage';
+import Icon from './Icon.astro';
+
+interface Props { email: string }
+
+const { email } = Astro.props;
+const first = namePassage('Isaac', 'você');
+---
+
+<section class="mp-card name-osmosis" data-tone="passage" aria-labelledby="names-title">
+	<div class="mp-stack name-osmosis__copy" data-gap="4">
+		<h2 class="type-h1" id="names-title">O que os nossos nomes têm em comum?</h2>
+		<div class="mp-field" data-name-field hidden>
+			<label class="mp-field__label" for="your-name">Seu nome</label>
+			<input class="mp-input" id="your-name" type="text" maxlength="18" autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="your-name-hint" />
+			<p class="mp-field__hint" id="your-name-hint">Ele não sai desta página. As letras que aparecem nos dois se encontram no meio.</p>
+		</div>
+		<p class="type-h3 name-osmosis__status" role="status">{tellShared(first.shared)}</p>
+		<a class="mp-button" data-variant="secondary" href={`mailto:${email}?subject=${encodeURIComponent('Você e Isaac')}`}>
+			Continuar por email
+			<Icon icon="send" />
+		</a>
+	</div>
+	<svg viewBox={NAME_VIEWBOX} aria-hidden="true" set:html={first.draw(1)} />
+</section>
+
+<script>
+	import { namePassage, tellShared } from '../utils/name-passage';
+
+	const root = document.querySelector<HTMLElement>('.name-osmosis');
+	const field = root?.querySelector<HTMLElement>('[data-name-field]');
+	const input = field?.querySelector('input');
+	const status = root?.querySelector('[role="status"]');
+	const link = root?.querySelector<HTMLAnchorElement>('a[href^="mailto:"]');
+	const svg = root?.querySelector<SVGSVGElement>(':scope > svg');
+
+	if (field && input && status && link && svg) {
+		const calm = matchMedia('(prefers-reduced-motion: reduce)');
+		const address = link.href.split('?')[0];
+		let passage = namePassage('Isaac', 'você');
+		let at = 1;
+		let frame = 0;
+		let last = 0;
+		let quiet = 0;
+
+		const step = (now: number) => {
+			at = Math.min(1, at + Math.min(50, now - last) / 1600);
+			last = now;
+			svg.innerHTML = passage.draw(at);
+			frame = at < 1 ? requestAnimationFrame(step) : 0;
+		};
+		const show = () => {
+			const name = input.value.trim();
+			passage = namePassage('Isaac', name || 'você');
+			at = calm.matches ? 1 : Math.min(at, 0.35);
+			svg.innerHTML = passage.draw(at);
+			if (at < 1 && !frame) {
+				last = performance.now();
+				frame = requestAnimationFrame(step);
+			}
+			link.href = `${address}?subject=${encodeURIComponent(`${name || 'Você'} e Isaac`)}`;
+			// Say it once, when the typing pauses.
+			clearTimeout(quiet);
+			quiet = window.setTimeout(() => { status.textContent = tellShared(passage.shared); }, 500);
+		};
+		input.addEventListener('input', show);
+		field.hidden = false;
+		// The browser may keep a name typed before a reload.
+		if (input.value) show();
+	}
+</script>
+
+<style>
+	.name-osmosis {
+		display: grid;
+		gap: var(--space-6);
+		align-items: center;
+	}
+
+	.name-osmosis > svg {
+		display: block;
+		width: 100%;
+		max-width: 34rem;
+		height: auto;
+		justify-self: center;
+	}
+
+	.name-osmosis .mp-field { max-width: 22rem; }
+	.name-osmosis .mp-field[hidden] { display: none; }
+	.name-osmosis .mp-button { align-self: flex-start; }
+
+	/* Room for a long list of letters, so typing never moves the page. */
+	.name-osmosis__status { min-height: 2lh; }
+
+	@media (width >= 48rem) {
+		.name-osmosis { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--space-10); }
+	}
+</style>

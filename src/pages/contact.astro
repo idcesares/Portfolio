@@ -5,6 +5,7 @@ import { Image } from 'astro:assets';
 import portrait from '../assets/portrait.webp';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon, { type IconName } from '../components/Icon.astro';
+import NameOsmosis from '../components/NameOsmosis.astro';
 import { SOCIAL_LINKS, AUTHOR_EMAIL, getPersonId, getSiteStructuredData } from '../utils/seo';
 
 const email = AUTHOR_EMAIL;
@@ -211,6 +212,8 @@ const structuredData = [
 				}
 			</ul>
 		</section>
+
+		<NameOsmosis email={email} />
 
 		<section class="mp-card final-cta" data-variant="featured" aria-labelledby="final-title" data-animate>
 			<p class="mp-card__overline">Próximo passo</p>
