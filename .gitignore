@@ -42,3 +42,7 @@ docker-compose.override.yml
 
 # Serena
 .serena
+
+# Local agent tooling (installed skills, code index)
+.agents/
+.codegraph/
